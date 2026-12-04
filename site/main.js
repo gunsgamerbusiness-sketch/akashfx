@@ -123,9 +123,9 @@ if (S1) {
              alt: g.querySelector('.xc-art').alt, label: g.getAttribute('aria-label'), fill: +g.dataset.fill || 0,
              badge: g.querySelector('.xc-live').outerHTML, tier: (g.querySelector('.xc-tier') || {}).outerHTML || '', txt: g.querySelector('.xc-txt').innerHTML }; };
   const grid = [...document.querySelectorAll('.season-cards .xc-grid[data-href]')];
-  const live = grid.find(g => !g.querySelector('.xc-cd'));
-  // second face = the upcoming project that starts first
-  const soon = grid.filter(g => g.querySelector('.xc-cd')).sort((a, b) => new Date(a.querySelector('.xc-cd').dataset.countdown) - new Date(b.querySelector('.xc-cd').dataset.countdown))[0];
+  const live = grid.find(g => !g.dataset.start);
+  // second face = the upcoming project that starts first (upcoming grid cards carry data-start)
+  const soon = grid.filter(g => g.dataset.start).sort((a, b) => new Date(a.dataset.start) - new Date(b.dataset.start))[0];
   if (!live) return;
   const faces = [faceOf(live), ...(soon ? [faceOf(soon)] : [])];
   faces[0].label = card.getAttribute('aria-label');          // the live face keeps the popup / page behaviour

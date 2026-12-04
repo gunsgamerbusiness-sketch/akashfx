@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, 'site')
 REG = json.load(open(os.path.join(HERE, 'projects.json'), encoding='utf-8'))['projects']
 TPL = open(os.path.join(HERE, 'templates', 'project.html'), encoding='utf-8').read()
-V = dict(V_STYLE=33, V_HERO=55, V_TIERHERO=46, V_THEMES=2, V_MAIN=37, V_PROJECT=6, V_PAGE=11, V_ABOUT=1)
+V = dict(V_STYLE=33, V_HERO=55, V_TIERHERO=46, V_THEMES=2, V_MAIN=38, V_PROJECT=6, V_PAGE=11, V_ABOUT=1)
 
 TIERS = {  # name: (number, card class, theme colour)
     'silver': (1, 'xc-silver', '#0A0C10'), 'gold': (2, 'xc-gold', '#0A0804'), 'emerald': (3, '', '#050B08'),
@@ -89,10 +89,7 @@ def body(p, pad='        ', lazy=''):
         txt = [title, '<p class="xc-cs">Coming soon</p>']
     elif st == 'upcoming':
         txt = [title, '<div class="xc-bar beat"><i class="xc-fill"></i><i class="xc-knob"></i></div>',
-               f'<div class="xc-ends"><span>0%</span><span>{g}%</span></div>',
-               f'<div class="xc-cd" data-countdown="{p["start"]}">',
-               '  <div><b data-cd="d">--</b><span>D</span></div><div><b data-cd="h">--</b><span>H</span></div>',
-               '  <div><b data-cd="m">--</b><span>M</span></div><div><b data-cd="s">--</b><span>S</span></div>', '</div>']
+               f'<div class="xc-ends"><span>0%</span><span>{g}%</span></div>']   # no countdown on cards: the page shows it
     else:
         now = p.get('finalPct' if st == 'ended' else 'nowPct') or 0
         txt = [title, '<div class="xc-bar"><i class="xc-fill"></i><i class="xc-knob"></i></div>',
@@ -125,7 +122,7 @@ def card(p):
                 + body(p) + '      </div>\n' + tail)
     if st == 'upcoming':
         return (f'    <!-- {n} (upcoming, countdown) -->\n'
-                f'    <div class="xc xc-grid {xc} reveal" data-href="{page_of(p)}" role="link" tabindex="0" aria-label="Project {n} (upcoming)">\n      <div class="xc-body">\n'
+                f'    <div class="xc xc-grid {xc} reveal" data-href="{page_of(p)}" data-start="{p["start"]}" role="link" tabindex="0" aria-label="Project {n} (upcoming)">\n      <div class="xc-body">\n'
                 + body(p) + '      </div>\n' + tail)
     if st == 'running':
         return (f'    <!-- {n} (running) -->\n'
