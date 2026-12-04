@@ -23,7 +23,7 @@
   const tierPill = `<span class="th-pill">${gem}TIER ${P.tierNo} · ${P.tier.toUpperCase()}</span>`;
   const season = P.season ? P.season.toUpperCase() + ' · ' : '';
   const ddCell = P.oneLoss ? '<div><dt>Stop rule</dt><dd><em class="dr">One loss</em></dd></div>'
-                           : `<div><dt>Overall drawdown = stop</dt><dd><em class="dr">${P.maxDD}%</em></dd></div>`;
+                           : `<div><dt>Overall drawdown</dt><dd><em class="dr">${P.maxDD}%</em></dd></div>`;
   const verify = P.myfxbook ? `<a class="sum-verify" href="${P.myfxbook}" target="_blank" rel="noopener">✓ Verified on Myfxbook ↗</a>` : '';
   const bar = (label, txt, cls = '', attr = '') => `
       <div class="sum-bar ${cls}">
