@@ -879,3 +879,15 @@ html,body{overflow-x:clip}   /* hero glow and hidden popup were wider than a pho
     background-position:50% -24px,50% 0,50% 100%,50% 0;animation-name:upCurrent2V}
   @keyframes upCurrent2V{0%{background-position:50% -24px,50% 0,50% 100%,50% 0}45%,100%{background-position:50% 76px,50% 0,50% 100%,50% 0}}}
 @media (prefers-reduced-motion:reduce){.up-flow li::after{animation:none!important}}
+/* How to Join v3 (user, 2026-12-04): no cable, no running glow. One static arrow (shaft + head) in each gap,
+   centred both ways between the boxes, in the tier colour with a soft glow */
+.up-flow li,.up-flow li:nth-child(2),.up-flow li:nth-child(3){animation:none}
+.up-flow li:not(:last-child)::after{content:"";position:absolute;z-index:1;top:50%;right:-35px;left:auto;bottom:auto;width:26px;height:16px;
+  border:0;border-radius:0;box-shadow:none;transform:translateY(-50%);animation:none;
+  background:linear-gradient(90deg,var(--wire2,#6D28D9),var(--wire,#C4B5FD));
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 16'%3E%3Cpath d='M2 8h19M15 2.5 21.5 8 15 13.5' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 16'%3E%3Cpath d='M2 8h19M15 2.5 21.5 8 15 13.5' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  filter:drop-shadow(0 0 5px var(--wire,#C4B5FD))}
+@media (max-width:760px){
+  .up-flow li:not(:last-child)::after{display:block;top:calc(100% + 19px);right:auto;left:50%;width:26px;height:16px;bottom:auto;
+    transform:translate(-50%,-50%) rotate(90deg);animation:none}}

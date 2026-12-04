@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, 'site')
 REG = json.load(open(os.path.join(HERE, 'projects.json'), encoding='utf-8'))['projects']
 TPL = open(os.path.join(HERE, 'templates', 'project.html'), encoding='utf-8').read()
-V = dict(V_STYLE=38, V_HERO=55, V_TIERHERO=46, V_THEMES=2, V_MAIN=39, V_PROJECT=6, V_PAGE=11, V_ABOUT=6)
+V = dict(V_STYLE=39, V_HERO=55, V_TIERHERO=46, V_THEMES=2, V_MAIN=39, V_PROJECT=6, V_PAGE=11, V_ABOUT=6)
 
 TIERS = {  # name: (number, card class, theme colour)
     'silver': (1, 'xc-silver', '#0A0C10'), 'gold': (2, 'xc-gold', '#0A0804'), 'emerald': (3, '', '#050B08'),
