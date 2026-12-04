@@ -212,6 +212,11 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
         if (!fine) ty -= Math.max(-1, Math.min(1, ((r.top + r.height / 2) - vh / 2) / (vh / 2))) * .6;
       }
       p.x += (tx - p.x) * k; p.y += (ty - p.y) * k;
+      if (!fine) {                                         // phones: move only the picture layer (no style recalculation of the whole card)
+        if (!p.art) p.art = c.querySelector('.xc-art');
+        if (p.art) p.art.style.transform = `translate3d(${(p.x * 14).toFixed(1)}px,${(p.y * 10).toFixed(1)}px,0) scale(1.07)`;
+        return;
+      }
       c.style.setProperty('--gx', (p.x * 14).toFixed(2) + 'px');
       c.style.setProperty('--gy', (p.y * 10).toFixed(2) + 'px');
       c.style.setProperty('--gry', (p.x * 5).toFixed(2) + 'deg');

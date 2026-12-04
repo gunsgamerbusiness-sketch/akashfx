@@ -372,3 +372,21 @@ body.xm-on .xh-stage{opacity:0}
 .xh-orbit .xo svg{width:16px;height:16px;stroke-width:2}
 /* room for the outer logos: the fade mask box is larger than the photo block, so ring-4 logos are never cut at the sides/top */
 .xh-rings{inset:-34px;-webkit-mask:linear-gradient(180deg,#000 78%,transparent 100%);mask:linear-gradient(180deg,#000 78%,transparent 100%)}
+
+/* ===== phones (2026-12-04): smaller cards, no overlap, and no heavy per-frame effects (they made the cards flicker) ===== */
+@media (max-width:900px){
+  /* hero card 30% smaller, with clear space under the buttons */
+  .xh-stage{zoom:.7;margin-top:46px;height:520px}
+}
+/* project row cards 20% smaller (phones: one card per row) */
+@media (max-width:640px){.season-cards>*{flex-basis:80%}}
+@media (max-width:900px),(hover:none){
+  /* the blurred, animated glow behind each card and the blend layer = the flicker on phone GPUs */
+  .xc::after{display:none}
+  .xc-holo{display:none}
+  .xc-body{box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+  .xc-bg{transform:none!important;filter:blur(22px) saturate(1.25) brightness(.6)}
+  .xc-live,.xc-tier,.xc-cd div{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,0,0,.6)}
+  /* the picture still drifts, but only as a flat move (no 3D rotation of a masked image) */
+  .xc.xc-grid .xc-art{transform:translate3d(var(--gx,0px),var(--gy,0px),0) scale(1.07)}
+}

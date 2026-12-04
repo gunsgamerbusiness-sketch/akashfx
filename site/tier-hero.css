@@ -235,3 +235,16 @@ div.th-down{gap:14px}
 .th-down a{display:flex;align-items:center;gap:6px;color:inherit;transition:color .2s}
 .th-down a:hover{color:#fff}
 .th-down>i{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
+/* phones: the project page's floating card 30% smaller too */
+@media (max-width:900px){.page-season .th-stage{zoom:.7;height:560px}}
+/* phones: daily history as two lines per day (the desktop column widths further up used to win and squeeze the date into 4 lines) */
+@media (max-width:780px){
+  .rec .hd-head{display:none}
+  .rec .hd-row{grid-template-columns:1fr auto 30px;grid-template-areas:"n pct arrow" "date usd arrow";gap:3px 12px;padding:12px 12px;text-align:left}
+  .rec .hd-n{grid-area:n;font-size:14px;color:#fff}
+  .rec .hd-full{grid-area:date;font:500 12px var(--en);color:var(--grey)}
+  .rec .hd-pct{grid-area:pct;font-size:15px}
+  .rec .hd-usd{grid-area:usd;font-size:12px;opacity:.85}
+  .rec .hd-arrow{grid-area:arrow;width:30px;height:30px;align-self:center}
+  .rec .hd-n .hd-live{display:inline-block;margin:0 0 0 6px}
+}
