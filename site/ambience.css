@@ -1,0 +1,112 @@
+/* Premium tier backgrounds for project pages (made by ambience.js). The layer sits behind the page (z-index -1). */
+.amb{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.amb i{position:absolute;display:block}
+/* fine film grain + vignette, so the dark ground never looks flat */
+.amb-grain{inset:0;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.amb::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%)}
+/* slow drifting light pools */
+.amb-blob{border-radius:50%;filter:blur(30px);animation:amb-drift 34s ease-in-out infinite alternate}
+@keyframes amb-drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,-6vh) scale(1.12)}100%{transform:translate(-6vw,7vh) scale(.94)}}
+/* dust motes */
+.amb-dust{aspect-ratio:1;border-radius:50%;box-shadow:0 0 6px currentColor;animation:amb-mote 20s ease-in-out infinite alternate}
+@keyframes amb-mote{0%{transform:translate(0,0)}100%{transform:translate(30px,-60px)}}
+/* four-point glints */
+.amb-glint{width:var(--gs);height:var(--gs);opacity:0;animation:amb-tw 5s ease-in-out infinite;
+  background:radial-gradient(circle,var(--gc) 0 8%,transparent 9%),
+    linear-gradient(90deg,transparent 45%,var(--gc) 50%,transparent 55%),linear-gradient(0deg,transparent 45%,var(--gc) 50%,transparent 55%);
+  filter:drop-shadow(0 0 4px var(--gc));-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%)}
+@keyframes amb-tw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}45%,55%{opacity:.85;transform:scale(1) rotate(20deg)}}
+/* stars */
+.amb-star{aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(221,214,254,.9);animation:amb-star 4s ease-in-out infinite}
+@keyframes amb-star{0%,100%{opacity:.15}50%{opacity:1}}
+.amb-shoot{width:140px;height:1.5px;transform:rotate(18deg);transform-origin:left;opacity:0;
+  background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(196,181,253,.4) 40%,transparent);animation:amb-shoot 1.4s ease-out forwards}
+@keyframes amb-shoot{0%{opacity:0;translate:0 0}15%{opacity:1}100%{opacity:0;translate:260px 85px}}
+/* embers rising */
+.amb-ember{bottom:-10px;aspect-ratio:1;border-radius:50%;background:#FDBA74;box-shadow:0 0 8px #FB923C,0 0 16px rgba(225,29,72,.7);
+  animation:amb-rise 12s linear infinite}
+@keyframes amb-rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}70%{opacity:.6}100%{transform:translate(var(--ex),-110vh);opacity:0}}
+/* light rays from the top */
+.amb-rays{left:-10%;right:-10%;top:-20%;height:90%;opacity:.5;transform-origin:50% 0;animation:amb-sway 16s ease-in-out infinite alternate;
+  -webkit-mask:linear-gradient(180deg,#000 0%,transparent 85%);mask:linear-gradient(180deg,#000 0%,transparent 85%);filter:blur(6px)}
+.amb-rays-gold{background:repeating-conic-gradient(from 160deg at 50% -10%,transparent 0deg 5deg,rgba(252,217,122,.10) 6deg 8deg,transparent 9deg 14deg)}
+.amb-rays-ruby{background:repeating-conic-gradient(from 160deg at 70% -10%,transparent 0deg 6deg,rgba(251,113,133,.08) 7deg 9deg,transparent 10deg 16deg)}
+.amb-rays-amethyst{background:repeating-conic-gradient(from 160deg at 40% -10%,transparent 0deg 5deg,rgba(196,181,253,.10) 6deg 7deg,rgba(236,72,153,.06) 8deg 9deg,transparent 10deg 15deg)}
+@keyframes amb-sway{0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)}}
+/* floating objects (coins, shards): the wrapper floats, the inner piece spins */
+.amb-fl{width:var(--s);height:var(--s);animation:amb-float 10s ease-in-out infinite alternate;perspective:300px}
+@keyframes amb-float{0%{transform:translate(0,0)}100%{transform:translate(14px,-34px)}}
+.amb-coin{inset:0;border-radius:50%;animation:amb-spin 8s linear infinite;
+  background:radial-gradient(circle at 34% 28%,#FFF6D2 0%,#F5C451 22%,#D49A28 55%,#8A5A0E 100%);
+  box-shadow:inset 0 0 0 calc(var(--s) * .07) rgba(255,232,160,.55),inset 0 0 calc(var(--s) * .3) rgba(80,45,0,.55),0 0 calc(var(--s) * .7) rgba(245,196,81,.35)}
+.amb-coin::after{content:"";position:absolute;inset:22%;border-radius:50%;border:1px solid rgba(255,240,190,.55);
+  background:radial-gradient(circle at 40% 35%,rgba(255,250,225,.35),transparent 60%)}
+@keyframes amb-spin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+.amb-shard{inset:0;clip-path:polygon(50% 0,88% 38%,50% 100%,12% 38%);animation:amb-turn 16s linear infinite;
+  background:linear-gradient(160deg,#F5F3FF 0%,#C4B5FD 25%,#8B5CF6 55%,#4C1D95 100%);filter:hue-rotate(var(--hue)) drop-shadow(0 0 10px rgba(167,139,250,.7))}
+@keyframes amb-turn{0%{transform:rotateY(0) rotateZ(-8deg)}100%{transform:rotateY(360deg) rotateZ(8deg)}}
+
+/* wandering light on each glass card */
+.glass>.gl-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;mix-blend-mode:screen;
+  background:radial-gradient(circle 260px at var(--x,30%) var(--y,20%),var(--glc),transparent 70%);opacity:var(--o,.7);
+  transition-property:background,opacity;transition-timing-function:cubic-bezier(.45,0,.2,1)}
+@property --x{syntax:'<percentage>';inherits:false;initial-value:30%}
+@property --y{syntax:'<percentage>';inherits:false;initial-value:20%}
+.glass>.gl-spot{transition-property:--x,--y,opacity}
+
+@media (prefers-reduced-motion:reduce){.amb i{animation:none!important}}
+
+/* floating crystal images (Amethyst tier): the piece rocks gently in 3D and its inner light pulses */
+.amb-fl:has(.amb-crys){height:auto}
+.amb-crys{position:relative;display:block;width:var(--s);height:auto;transform-style:preserve-3d;
+  animation:amb-crock 9s ease-in-out infinite alternate,amb-cglow 4s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 10px rgba(167,139,250,.45))}
+@keyframes amb-crock{0%{transform:rotateY(-22deg) rotateZ(-7deg)}100%{transform:rotateY(22deg) rotateZ(6deg)}}
+@keyframes amb-cglow{0%{filter:drop-shadow(0 0 6px rgba(167,139,250,.3)) brightness(.92)}100%{filter:drop-shadow(0 0 18px rgba(196,181,253,.75)) brightness(1.15)}}
+
+/* every glass box on a project page: faint border + one bright light travelling round the edge (like the project card) */
+body.tier-silver{--e1:#94A3B8;--e2:#FFFFFF;--e3:#CBD5E1}
+body.tier-emerald{--e1:#10B981;--e2:#7DD3FC;--e3:#A7F3D0}
+body.tier-gold{--e1:#E0A82E;--e2:#FFF3C4;--e3:#FCD97A}
+body.tier-ruby{--e1:#F43F5E;--e2:#FDBA74;--e3:#FECDD3}
+body.tier-amethyst{--e1:#A78BFA;--e2:#F0ABFC;--e3:#7DD3FC}
+@property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
+.page-season .glass::before{padding:1.5px;
+  background:conic-gradient(from var(--ga),transparent 0deg,transparent 200deg,var(--e1) 250deg,var(--e3) 278deg,#fff 290deg,var(--e2) 302deg,transparent 345deg),
+    linear-gradient(140deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 40%,rgba(255,255,255,.03) 60%,rgba(255,255,255,.16));
+  animation:ga-turn var(--ga-d,9s) linear var(--ga-o,0s) infinite}
+@keyframes ga-turn{to{--ga:360deg}}
+
+/* page-anchored floating objects: scroll with the page, behind everything, small float only */
+.amb-page{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none;overflow:hidden}
+.amb-page i{position:absolute;display:block}
+.amb-page .amb-fl{animation-name:amb-float2}
+@keyframes amb-float2{0%{transform:translate(0,0)}100%{transform:translate(6px,-14px)}}
+
+/* sky depth layers: they scroll slower than the page (ambience.js sets height + transform) */
+.amb-sky{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.amb-galaxy{position:absolute;left:0;top:-150px;display:block;opacity:.24;
+  /* soft top/bottom edges + faded in the middle, strongest at the sides */
+  -webkit-mask:linear-gradient(180deg,transparent,#000 150px,#000 calc(100% - 150px),transparent),linear-gradient(90deg,#000 0%,rgba(0,0,0,.45) 22%,rgba(0,0,0,.08) 40%,rgba(0,0,0,.08) 60%,rgba(0,0,0,.45) 78%,#000 100%);
+  -webkit-mask-composite:source-in;
+  mask:linear-gradient(180deg,transparent,#000 150px,#000 calc(100% - 150px),transparent),linear-gradient(90deg,#000 0%,rgba(0,0,0,.45) 22%,rgba(0,0,0,.08) 40%,rgba(0,0,0,.08) 60%,rgba(0,0,0,.45) 78%,#000 100%);
+  mask-composite:intersect}
+/* the film grain is a repeating tile: over the galaxy its tile edges showed as squares, so the top tier goes without it */
+.amb-amethyst .amb-grain{display:none}
+.amb-mid{position:absolute;inset:0}
+.amb-mid .amb-fl{will-change:translate}
+/* text over the galaxy: a soft dark halo keeps it crisp and readable (not on gradient-clipped titles) */
+body.tier-amethyst .th-kicker,body.tier-amethyst .th-lead,body.tier-amethyst .th-cta-note,body.tier-amethyst .sec-head p{text-shadow:0 1px 2px rgba(7,4,13,.9),0 0 14px rgba(7,4,13,.85)}
+body.tier-amethyst .th h1{filter:drop-shadow(0 2px 18px rgba(7,4,13,.7))}
+/* rubies glow red instead of violet */
+.amb-ruby .amb-crys{filter:drop-shadow(0 0 10px rgba(244,63,94,.45));animation-name:amb-crock,amb-rglow}
+@keyframes amb-rglow{0%{filter:drop-shadow(0 0 6px rgba(244,63,94,.3)) brightness(.92)}100%{filter:drop-shadow(0 0 18px rgba(251,113,133,.7)) brightness(1.12)}}
+/* emeralds glow green, gold glows warm */
+.amb-emerald .amb-crys{filter:drop-shadow(0 0 10px rgba(16,185,129,.45));animation-name:amb-crock,amb-eglow}
+@keyframes amb-eglow{0%{filter:drop-shadow(0 0 6px rgba(16,185,129,.3)) brightness(.92)}100%{filter:drop-shadow(0 0 16px rgba(110,231,183,.65)) brightness(1.1)}}
+.amb-gold .amb-crys{filter:drop-shadow(0 0 8px rgba(245,196,81,.4));animation-name:amb-crock,amb-gglow}
+@keyframes amb-gglow{0%{filter:drop-shadow(0 0 5px rgba(245,196,81,.25)) brightness(.95)}100%{filter:drop-shadow(0 0 14px rgba(252,217,122,.6)) brightness(1.12)}}
+/* silver pieces: cool white glow */
+.amb-silver .amb-crys{filter:drop-shadow(0 0 8px rgba(226,232,240,.35));animation-name:amb-crock,amb-sglow}
+@keyframes amb-sglow{0%{filter:drop-shadow(0 0 5px rgba(226,232,240,.2)) brightness(.95)}100%{filter:drop-shadow(0 0 14px rgba(241,245,249,.55)) brightness(1.1)}}

@@ -1,0 +1,22 @@
+# Public repo: only what the online build needs. Internal notes, backups and drafts stay on this computer.
+/*
+!/.gitignore
+!/.github/
+!/site/
+!/templates/
+!/projects.json
+!/pages.json
+!/build_projects.py
+!/build_dist.py
+!/myfxbook_sync.py
+!/README_GITHUB.md
+# never published: internal tier table, secrets, drafts and demo pages
+tier_rules.json
+.env
+*.env
+__pycache__/
+/site/preview-*.html
+/site/gold.html
+/site/amethyst.html
+/site/upcoming.js
+/site/project-data.js

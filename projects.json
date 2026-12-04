@@ -1,0 +1,73 @@
+{
+  "_help": "ONE entry per project. Edit here, then run build_projects.py (it writes the project pages, the home cards and the publish list). Tier is picked automatically from dailyRisk / maxDD / oneLoss. stage: soon | upcoming | running | ended. See PROJECT_TEMPLATE.md.",
+  "projects": [
+    {
+      "key": "crown",
+      "name": "Crown",
+      "season": "Season 2",
+      "stage": "running",
+      "image": "season3_gold.jpg",
+      "start": "2026-11-09T00:00:00+06:00",
+      "goalPct": 1000,
+      "dailyRisk": 10,
+      "maxDD": 30,
+      "oneLoss": false,
+      "minInvest": 50,
+      "length": "Long project",
+      "joinUrl": "",
+      "myfxbook": "https://www.myfxbook.com/members/AkashFx11/project-crown/12348138",
+      "nowPct": 0.51,
+      "hero": true,
+      "data": "data/crown.js",
+      "myfxbookId": "12348138",
+      "tierAuto": "gold"
+    },
+    {
+      "key": "ruby",
+      "name": "Ruby",
+      "stage": "upcoming",
+      "image": "ruby_trophy.jpg",
+      "start": "2027-01-01T00:00:00+06:00",
+      "goalPct": 500,
+      "dailyRisk": 25,
+      "maxDD": 50,
+      "oneLoss": false,
+      "minInvest": 100,
+      "length": "Short sprint",
+      "joinUrl": "",
+      "myfxbook": "",
+      "data": "",
+      "tierAuto": "ruby"
+    },
+    {
+      "key": "emerald",
+      "name": "Emerald",
+      "stage": "soon",
+      "image": "tenk_trophy3.jpg",
+      "goalPct": 500,
+      "dailyRisk": 20,
+      "maxDD": 40,
+      "oneLoss": false,
+      "length": "Short sprint",
+      "tierAuto": "emerald"
+    },
+    {
+      "key": "nova",
+      "name": "Nova",
+      "season": "Season 1",
+      "stage": "ended",
+      "page": "nova.html",
+      "image": "tenk_trophy2.jpg",
+      "start": "2026-01-23T00:00:00+06:00",
+      "goalPct": 1000,
+      "dailyRisk": 20,
+      "maxDD": 40,
+      "oneLoss": false,
+      "finalPct": 442,
+      "outcome": "partial",
+      "minInvest": 10,
+      "end": "2026-03-13",
+      "tierAuto": "emerald"
+    }
+  ]
+}

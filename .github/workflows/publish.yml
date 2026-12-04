@@ -1,0 +1,49 @@
+# Akash FX website: sync running projects from Myfxbook, build, publish to GitHub Pages.
+# Runs every 3 hours, on every push, and by hand (Actions tab -> "Update and publish" -> Run workflow).
+# The Myfxbook login lives only in the repository's Secrets (MYFXBOOK_EMAIL, MYFXBOOK_PASSWORD), never in a file.
+name: Update and publish
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sync running projects from Myfxbook
+        env:
+          MYFXBOOK_EMAIL: ${{ secrets.MYFXBOOK_EMAIL }}
+          MYFXBOOK_PASSWORD: ${{ secrets.MYFXBOOK_PASSWORD }}
+        run: |
+          keys=$(python -I -c "import json; print(' '.join(p['key'] for p in json.load(open('projects.json'))['projects'] if p['stage'] == 'running' and p.get('myfxbookId')))")
+          for k in $keys; do
+            python -I myfxbook_sync.py "$k" || echo "::warning::Myfxbook sync failed for $k; publishing the last saved data"
+          done
+      - name: Build pages
+        run: python -I build_projects.py && python -I build_dist.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,237 @@
+/* =====================================================================
+   Project page identity. Each project page takes its tier's colours;
+   the rest of the site stays Akash FX violet.
+   Tier 1 · Silver (body.tier-silver); Project Nova (nova.html) is Emerald
+   ===================================================================== */
+
+/* ---------- 1. Silver page theme ---------- */
+body.tier-silver{
+  --bg0:#07080A; --bg1:#0F1115; --bg2:#161920; --bg3:#1F232B;
+  --violet:#94A3B8; --violet-l:#CBD5E1; --lav:#E2E8F0; --v200:#F1F5F9;
+  --grey:#A3A9B5; --muted:#6B7280; --chart-fill:#CBD5E1;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(203,213,225,.12), transparent 60%),
+    linear-gradient(180deg,var(--bg0) 0%,var(--bg1) 40%,var(--bg0) 100%);
+}
+.tier-silver .btn{color:#0B0D10;background:linear-gradient(135deg,#F8FAFC,#94A3B8);box-shadow:0 10px 30px rgba(148,163,184,.3),inset 0 1px 0 rgba(255,255,255,.6)}
+.tier-silver .btn:hover{box-shadow:0 16px 40px rgba(203,213,225,.4),inset 0 1px 0 rgba(255,255,255,.7)}
+.tier-silver .glass{background:linear-gradient(160deg,rgba(40,44,52,.78) 0%,rgba(22,24,30,.86) 55%,rgba(10,11,14,.9) 100%);border-color:rgba(226,232,240,.13)}
+.tier-silver .glass::before{background:linear-gradient(140deg,rgba(241,245,249,.5),rgba(148,163,184,.16) 35%,rgba(255,255,255,.04) 60%,rgba(203,213,225,.32))}
+.tier-silver .glass p,.tier-silver .note p{color:#D4D8DF}
+.tier-silver .chart-read,.tier-silver .seg{border-color:rgba(226,232,240,.14)}
+.tier-silver .chart .grid{stroke:rgba(226,232,240,.08)}
+.tier-silver .chart .zero{stroke:rgba(226,232,240,.3)}
+.tier-silver .chart .cross{stroke:rgba(226,232,240,.45)}
+.tier-silver .chart .gline{stroke:#E2E8F0;filter:drop-shadow(0 0 6px rgba(226,232,240,.55))}
+.tier-silver .chart .endpt{fill:#E2E8F0;stroke:#07080A}
+.tier-silver .chart .hdot{stroke:#CBD5E1}
+.tier-silver .seg button.on{color:#0B0D10;background:linear-gradient(135deg,#F1F5F9,#94A3B8);box-shadow:0 4px 14px rgba(148,163,184,.35)}
+.tier-silver .bar-tip{background:rgba(18,20,25,.95);border-color:rgba(226,232,240,.25)}
+.tier-silver .cal-nav,.tier-silver .cal-x{border-color:rgba(226,232,240,.2)}
+.tier-silver .cal-cell{border-color:rgba(226,232,240,.07)}
+.tier-silver .hist-table{border-color:rgba(226,232,240,.1)}
+.tier-silver .hist-hd{background:#14161B}
+.tier-silver .gt-bar i{background:linear-gradient(90deg,#94A3B8,#F8FAFC);box-shadow:0 0 12px rgba(226,232,240,.5)}
+.tier-silver .gt-bar em{background:#fff;box-shadow:0 0 14px rgba(226,232,240,.9)}
+
+.tier-silver .nav{background:rgba(7,8,10,.75);border-bottom-color:rgba(226,232,240,.08)}
+
+/* ---------- 2. Banner: text on one side, the trophy as a round picture with a ring on the other ---------- */
+.th{position:relative;isolation:isolate;max-width:1180px;margin:0 auto;padding:30px 32px 40px;
+  min-height:calc(100vh - 80px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}
+.th::before{content:"";position:absolute;inset:-10% -20% auto;height:85%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 40% 50% at 28% 45%,rgba(203,213,225,.08),transparent 70%),radial-gradient(ellipse 35% 45% at 74% 55%,rgba(226,232,240,.13),transparent 70%)}
+
+.th-tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.th-pill{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px;border-radius:999px;font:800 10.5px var(--en);letter-spacing:2px;color:#F1F5F9;
+  background:rgba(255,255,255,.04);border:1px solid rgba(226,232,240,.2)}
+.th-pill i{width:7px;height:7px;border-radius:50%;background:#CBD5E1}
+.th-pill svg{width:12px;height:12px;fill:currentColor;stroke:none}
+.th-kicker{font:700 13px var(--en);letter-spacing:3px;text-transform:uppercase;color:#94A3B8;margin-bottom:8px}
+.th h1{font:900 clamp(48px,6vw,80px)/1 var(--en);letter-spacing:-1.5px;margin-bottom:16px}
+.th h1 span{background:linear-gradient(90deg,#F8FAFC,#CBD5E1 50%,#94A3B8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.th-lead{color:var(--grey);font-size:16px;line-height:1.7;margin-bottom:24px;max-width:520px}
+.th .goal-track{margin:0 0 22px;max-width:520px}
+.th .gt-row{font-size:13px;color:var(--grey)}
+.th-stats{display:flex;gap:10px;flex-wrap:wrap}
+.th-stats div{padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(226,232,240,.12)}
+.th-stats b{display:block;font:800 19px var(--en);color:#fff}
+.th-stats span{font:500 11px var(--en);color:var(--grey)}
+.th-stats .pos{color:#4ADE80}
+
+/* floating silver card + silver pulse rings (home-page stage, silver palette, not clickable) */
+.th-stage{justify-self:center;width:100%}
+.th-card{cursor:default}
+.tier-silver .xh-podium :is(.p1,.p2,.wave){background:conic-gradient(from var(--pa),#64748B,#E2E8F0,#FFFFFF,#94A3B8,#475569,#CBD5E1,#64748B);
+  filter:drop-shadow(0 0 6px rgba(241,245,249,.8)) drop-shadow(0 0 18px rgba(203,213,225,.45)) drop-shadow(0 0 28px rgba(148,163,184,.35))}
+.tier-silver .xh-podium .glow{background:radial-gradient(ellipse,rgba(226,232,240,.5),rgba(148,163,184,.25) 55%,transparent 72%)}
+.tier-silver .xh-podium .shadow{background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%)}
+
+.th-down{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font:600 13px var(--en);color:var(--muted)}
+.th-down svg{width:16px;height:16px;animation:thbob 2.2s ease-in-out infinite}
+@keyframes thbob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+@media (max-width:900px){
+  .th{grid-template-columns:1fr;min-height:0;gap:26px;padding:24px 18px 60px}
+  .th-stage{order:-1;height:560px}
+  .th-stats{flex-wrap:nowrap;gap:8px} .th-stats div{flex:1;min-width:0;padding:9px 10px} .th-stats b{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){ .th *{animation:none!important} }
+
+/* =====================================================================
+   Tier 3 · Emerald = Project TENX page (tenx.html, body.tier-emerald)
+   ===================================================================== */
+body.tier-emerald{
+  --bg0:#040A07; --bg1:#08140E; --bg2:#0D1F16; --bg3:#13291E;
+  --violet:#10B981; --violet-l:#34D399; --lav:#A7F3D0; --v200:#D1FAE5;
+  --grey:#9DB3A8; --muted:#5F7A6D; --chart-fill:#34D399;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16,185,129,.18), transparent 60%),
+    linear-gradient(180deg,var(--bg0) 0%,var(--bg1) 40%,var(--bg0) 100%);
+}
+.tier-emerald .nav{background:rgba(4,10,7,.75);border-bottom-color:rgba(167,243,208,.08)}
+.tier-emerald .btn{color:#03140C;background:linear-gradient(135deg,#6EE7B7,#10B981);box-shadow:0 10px 30px rgba(16,185,129,.3),inset 0 1px 0 rgba(255,255,255,.45)}
+.tier-emerald .glass{background:linear-gradient(160deg,rgba(18,48,36,.72) 0%,rgba(10,26,19,.86) 55%,rgba(4,10,7,.92) 100%);border-color:rgba(167,243,208,.12)}
+.tier-emerald .glass::before{background:linear-gradient(140deg,rgba(167,243,208,.45),rgba(16,185,129,.14) 35%,rgba(255,255,255,.03) 60%,rgba(31,162,201,.3))}
+.tier-emerald .glass p{color:#C9DDD3}
+.tier-emerald .chart-read,.tier-emerald .seg{border-color:rgba(167,243,208,.14)}
+.tier-emerald .chart .grid{stroke:rgba(167,243,208,.07)}
+.tier-emerald .chart .zero{stroke:rgba(167,243,208,.3)}
+.tier-emerald .chart .cross{stroke:rgba(167,243,208,.45)}
+.tier-emerald .chart .gline{stroke:#6EE7B7;filter:drop-shadow(0 0 6px rgba(52,211,153,.6))}
+.tier-emerald .chart .endpt{fill:#A7F3D0;stroke:#040A07}
+.tier-emerald .chart .hdot{stroke:#34D399}
+.tier-emerald .seg button.on{color:#03140C;background:linear-gradient(135deg,#6EE7B7,#10B981);box-shadow:0 4px 14px rgba(16,185,129,.35)}
+.tier-emerald .bar-tip{background:rgba(6,18,12,.95);border-color:rgba(167,243,208,.25)}
+.tier-emerald .cal-nav{border-color:rgba(167,243,208,.2)}
+.tier-emerald .cal-cell{border-color:rgba(167,243,208,.07)}
+.tier-emerald .th::before{background:radial-gradient(ellipse 40% 50% at 28% 45%,rgba(16,185,129,.10),transparent 70%),radial-gradient(ellipse 35% 45% at 74% 55%,rgba(31,162,201,.12),transparent 70%)}
+.tier-emerald .th-pill{color:#D1FAE5;border-color:rgba(167,243,208,.22)}
+.tier-emerald .th-pill i{background:#34D399}
+.th-pill.live i{box-shadow:0 0 8px #34D399;animation:xhb 1.6s infinite}
+.tier-emerald .th-kicker{color:#6EE7B7}
+.tier-emerald .th h1 span{background:linear-gradient(90deg,#7DD3FC,#3FE06A 60%,#A7F3D0);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.demo-ribbon{text-align:center;padding:7px 14px;font:700 11px var(--en);letter-spacing:1.4px;text-transform:uppercase;
+  color:#FDE68A;background:repeating-linear-gradient(135deg,rgba(253,230,138,.08) 0 12px,rgba(253,230,138,.03) 12px 24px);border-bottom:1px dashed rgba(253,230,138,.3)}
+
+/* milestones */
+.ms{max-width:520px;margin-bottom:22px;padding:16px 18px 30px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(167,243,208,.12)}
+.ms-head{display:flex;justify-content:space-between;gap:10px;font:600 13px var(--en);color:var(--grey);margin-bottom:16px}
+.ms-head b{color:#fff}
+.ms-track{position:relative;height:6px;border-radius:6px;background:rgba(255,255,255,.1);margin:0 10px}
+.ms-fill{position:absolute;left:0;top:0;bottom:0;border-radius:inherit;background:linear-gradient(90deg,#10B981,#6EE7B7);box-shadow:0 0 12px rgba(52,211,153,.6);transition:width 1.6s cubic-bezier(.22,1,.36,1)}
+.ms-pt{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}
+.ms-pt i{width:14px;height:14px;border-radius:50%;background:#0D1F16;border:2px solid rgba(167,243,208,.35)}
+.ms-pt b{position:absolute;top:16px;font:700 11px var(--en);color:var(--muted);white-space:nowrap}
+.ms-pt.hit i{background:#34D399;border-color:#D1FAE5;box-shadow:0 0 12px #34D399}
+.ms-pt.hit b{color:#A7F3D0}
+.th-rules{display:flex;gap:10px;flex-wrap:wrap}
+.th-rules div{padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(167,243,208,.12)}
+.th-rules b{display:block;font:800 18px var(--en);color:#fff}
+.th-rules span{font:500 11px var(--en);color:var(--grey)}
+
+/* trading record */
+.rec{padding:26px}
+.rec .chart-head p span{color:#fff}
+.hist{display:grid;gap:8px}
+.hd{scroll-margin-top:90px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid rgba(167,243,208,.09);overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.hd.running{border-color:rgba(52,211,153,.35)}
+.hd.flash{box-shadow:0 0 0 2px rgba(110,231,183,.7),0 0 30px rgba(52,211,153,.35)}
+.hd-row{width:100%;display:grid;grid-template-columns:var(--hd-cols);align-items:center;gap:10px;padding:14px 16px;
+  background:none;border:0;color:inherit;text-align:left;cursor:pointer;font-family:var(--en)}
+.hd-row:hover{background:rgba(255,255,255,.03)}
+.hd-row b{display:block;font-size:15px;font-weight:700}
+.hd-row b i{font-style:normal}
+.hd-row small{display:block;font-size:11.5px;color:var(--grey)}
+.hd-pnl{text-align:right}
+.hd-live{font-style:normal;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:#03140C;background:#34D399}
+.hd-arrow{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(167,243,208,.2);justify-self:end}
+.hd-arrow svg{width:16px;height:16px;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.hd.open .hd-arrow svg{transform:rotate(180deg)}
+.hd-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1)}
+.hd.open .hd-body{grid-template-rows:1fr}
+.hd-inner{overflow:hidden}
+.hd.open .hd-inner{border-top:1px solid rgba(167,243,208,.08);padding:6px 10px 10px}
+.tr-row{display:grid;grid-template-columns:30px 92px 74px 60px 52px 1fr 90px;gap:8px;align-items:center;padding:7px 6px;font:500 12.5px var(--en);
+  border-bottom:1px solid rgba(255,255,255,.04)}
+.tr-row:last-child{border-bottom:0}
+.tr-head{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.t-n{color:var(--muted)} .t-time{color:var(--grey)} .t-sym{font-weight:700}
+.t-num{text-align:right;font-variant-numeric:tabular-nums}
+.t-px{color:var(--grey)}
+.side{font-style:normal;font-size:10px;font-weight:800;letter-spacing:1px;padding:2px 7px;border-radius:6px}
+.side.buy{color:#4ADE80;background:rgba(74,222,128,.1)} .side.sell{color:#F87171;background:rgba(248,113,113,.1)}
+.hist-more{display:block;margin:14px auto 0;padding:10px 20px;border-radius:999px;font:600 13px var(--en);color:#D1FAE5;cursor:pointer;
+  background:rgba(255,255,255,.04);border:1px solid rgba(167,243,208,.2)}
+.rec .cal-wrap{max-width:820px;margin:0 auto}
+.rec .cal-top{margin:4px 0 16px}
+.rec .cal-week,.rec .cal-grid{gap:6px}
+.rec button.cal-cell{color:inherit;text-align:left;cursor:pointer;min-height:70px;transition:transform .2s,box-shadow .2s}
+.rec button.cal-cell:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.rec .cal-cell{min-height:70px;padding:7px 8px;border-radius:12px}
+.rec .cal-cell b{font-size:13px}
+.rec .cal-cell.run{box-shadow:0 0 0 1.5px #34D399}
+.cal-hint{text-align:center;margin-top:12px;font-size:13px;color:var(--grey)}
+@media (max-width:780px){
+  .rec{padding:16px}
+  .rec{--hd-cols:62px 1fr 64px 78px 30px}
+  .hd-row,.hd-head{padding-left:12px;padding-right:12px}
+  .tr-row{grid-template-columns:22px 1fr 52px 70px;font-size:12px}
+  .tr-row .t-time,.tr-row .t-px,.tr-row>span:nth-child(5){display:none}
+  .rec .cal-cell{min-height:54px;padding:5px} .rec .cal-cell small{display:none}
+}
+
+/* Join button under the rules */
+.th-cta{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:22px}
+.th-cta .btn{padding:14px 28px;font-size:15px}
+.th-cta span{font-size:13px;color:var(--muted);max-width:300px;line-height:1.5}
+.ms-pt:last-child b{transform:translateX(-30%)}
+
+/* progress dot: travels with the fill to the current %, the start keeps only its label */
+.ms-knob{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);background:#fff;
+  box-shadow:0 0 0 3px rgba(52,211,153,.35),0 0 14px #34D399;transition:left 1.6s cubic-bezier(.22,1,.36,1);z-index:2}
+.ms-pt.start b{transform:translateX(30%)}
+.th-cta .btn{padding:12px 34px}
+
+/* gain bars: period picker under the title, empty slots for days without trading */
+.gb-nav{display:flex;align-items:center;gap:8px;margin-top:8px;font:600 14px var(--en);color:#fff}
+.gb-nav b{min-width:96px;text-align:center}
+.gb-nav button{width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font-size:17px;line-height:1;cursor:pointer}
+.gb-nav button:hover:not(:disabled){background:rgba(255,255,255,.12)}
+.gb-nav button:disabled{opacity:.3;cursor:default}
+.gb-nav span{margin-left:6px;font-size:13px;color:var(--muted)}
+.gb-nav span b{min-width:0}
+.gb-nav .pos{color:#4ADE80}.gb-nav .neg{color:#F87171}
+.chart .bar-empty{fill:rgba(255,255,255,.12)}
+.bar-tip em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-bottom:2px}
+
+/* trading record as a table: Day | Date | Gain | Profit | arrow */
+.rec{--hd-cols:120px 1fr 110px 130px 40px}
+.hd-head{display:grid;grid-template-columns:var(--hd-cols);gap:10px;padding:0 16px 8px;font:700 11px var(--en);letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.hd-head span:nth-child(3),.hd-head span:nth-child(4){text-align:right}
+.hd-n{font:700 14px var(--en);color:var(--grey);white-space:nowrap}
+.hd-full{font:600 15px var(--en);color:#fff}
+.hd-pct,.hd-usd{text-align:right;font:700 15px var(--en);font-variant-numeric:tabular-nums}
+.hd-pct.pos,.hd-usd.pos{color:#4ADE80}.hd-pct.neg,.hd-usd.neg{color:#F87171}
+@media (max-width:780px){.hd-full{font-size:12.5px}.hd-pct,.hd-usd{font-size:13px}.hd-n{font-size:12px}.hd-n .hd-live{display:block;width:max-content;margin:3px 0 0}}
+
+/* show more / show less button arrow */
+.hist-more .sm-arr{display:inline-block;margin-left:4px;opacity:.8}
+
+/* page title follows the card rule: small PROJECT label, the name big (fits any name length) */
+.th h1{display:flex;flex-direction:column;gap:6px;font:800 15px/1 var(--en);letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.th h1 span{display:block;font:900 clamp(44px,5.4vw,74px)/1.02 var(--en);letter-spacing:-1.5px;text-transform:none;padding-bottom:4px}
+.th h1{margin-top:14px}
+
+/* ended project page: no duplicate kicker, text block centred on the card */
+.page-season .th{padding-top:30px}
+.page-season .th-txt{align-self:center}
+.page-season .th-tags{margin-bottom:14px}
+.page-season .th h1{margin-top:0}
+@media (min-width:901px){.page-season .th-txt{transform:translateY(var(--txt-shift,0px))}}
+/* banner cue: "Full record ↓ · About ↓" (quiet text links, no buttons) */
+div.th-down{gap:14px}
+.th-down a{display:flex;align-items:center;gap:6px;color:inherit;transition:color .2s}
+.th-down a:hover{color:#fff}
+.th-down>i{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}

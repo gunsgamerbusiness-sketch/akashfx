@@ -1,0 +1,374 @@
+/* ===== Home hero v2: identity left, live project card right (Project 10X, Emerald tier) ===== */
+.xh{position:relative;isolation:isolate;z-index:0;min-height:calc(100vh - 80px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;
+  max-width:1180px;margin:0 auto;padding:30px 32px 70px}
+.xh-glow{position:absolute;inset:-10% -20% auto;height:80%;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 40% 50% at 28% 45%,rgba(124,58,237,.22),transparent 70%),
+             radial-gradient(ellipse 35% 45% at 74% 55%,rgba(124,58,237,.08),transparent 70%)}
+.xh>*:not(.xh-glow){position:relative;z-index:1}
+
+/* left: identity */
+.xh-who{display:flex;flex-direction:column;align-items:center;text-align:center}
+/* portrait like the YouTube banner / Facebook cover: photo rises out of a violet glow, thin steady rings,
+   glass icons orbit on rings 2 and 3; everything fades out before the name */
+.xh-av{position:relative;width:440px;height:440px;margin-bottom:0;zoom:.88}
+.xh-av::before{content:"";position:absolute;left:50%;top:50%;width:380px;height:380px;margin:-190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(167,139,250,.45),rgba(124,58,237,.2) 45%,transparent 70%)}
+.xh-rings{position:absolute;inset:0;-webkit-mask:linear-gradient(180deg,#000 70%,transparent 100%);mask:linear-gradient(180deg,#000 70%,transparent 100%)}
+.xh-rings>i{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(196,181,253,.28)}
+.xh-rings .r1{width:262px;height:262px;margin:-131px;border:1.5px solid rgba(221,214,254,.75);box-shadow:0 0 20px rgba(167,139,250,.5),inset 0 0 16px rgba(167,139,250,.3)}
+.xh-rings .r2{width:316px;height:316px;margin:-158px;border-color:rgba(196,181,253,.38)}
+.xh-rings .r3{width:374px;height:374px;margin:-187px}
+.xh-rings .r4{width:432px;height:432px;margin:-216px;border-color:rgba(196,181,253,.15)}
+.xh-orbit{position:absolute;left:50%;top:50%;width:0;height:0;animation:xorb 70s linear infinite}
+.xh-orbit.o3{animation-duration:96s;animation-direction:reverse}
+.xh-orbit .xo{position:absolute;left:0;top:0;transform:rotate(var(--a)) translateX(158px) rotate(calc(var(--a) * -1))}
+.xh-orbit.o3 .xo{transform:rotate(var(--a)) translateX(187px) rotate(calc(var(--a) * -1))}
+.xh-orbit .xo b{display:grid;place-items:center;width:36px;height:36px;margin:-18px;border-radius:50%;color:#EDE9FE;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),rgba(124,58,237,.18) 55%,rgba(11,6,20,.55));
+  border:1px solid rgba(221,214,254,.45);box-shadow:0 0 14px rgba(167,139,250,.35),inset 0 1px 0 rgba(255,255,255,.25);
+  backdrop-filter:blur(4px);animation:xorb 70s linear infinite reverse}
+.xh-orbit.o3 .xo b{animation-duration:96s;animation-direction:normal}
+.xh-orbit .xo svg{width:17px;height:17px}
+@keyframes xorb{to{transform:rotate(360deg)}}
+/* the whole photo (head to hands) inside the inner circle */
+.xh-av img{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px;border-radius:50%;object-fit:cover;object-position:50% 45%;
+  box-shadow:0 20px 50px rgba(0,0,0,.5)}
+/* who I am: plain text lines under the title */
+.xh-bio{margin-top:14px;display:flex;flex-direction:column;gap:4px;max-width:460px}
+.xh-bio p{color:#DDD6FE;font-size:16px;line-height:1.55}
+.xh-who h1{font:800 54px/1 var(--en);letter-spacing:4px;white-space:nowrap}
+.xh-who h1 span{color:var(--lav)}
+.xh-role{margin-top:12px;font:600 15px var(--en);color:var(--lav);letter-spacing:.6px}
+.xh-line{margin-top:14px;color:var(--grey);font-size:16px}
+.xh-line b{color:#fff}
+.xh-cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
+/* right: stage with pulsing base */
+.xh-stage{height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1200px}
+.xh-podium{position:absolute;left:50%;bottom:75px;width:480px;height:130px;transform:translateX(-50%);pointer-events:none}
+/* multi-colour pulse rings: same palette as the card's edge light (emerald, green, teal-blue, lilac), slowly turning */
+@property --pa{syntax:'<angle>';inherits:true;initial-value:0deg}
+.xh-podium{--pa:0deg;animation:xpspin 8s linear infinite}
+@keyframes xpspin{to{--pa:360deg}}
+.xh-podium i{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);
+  background:conic-gradient(from var(--pa),#10B981,#3FE06A,#7DD3FC,#1FA2C9,#F0C4F7,#A7F3D0,#10B981);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px),#000 calc(100% - .5px),transparent 100%);
+          mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px),#000 calc(100% - .5px),transparent 100%);
+  filter:drop-shadow(0 0 6px rgba(63,224,106,.9)) drop-shadow(0 0 18px rgba(63,224,106,.55)) drop-shadow(0 0 28px rgba(31,162,201,.45))}
+.xh-podium .p1{width:460px;height:120px;animation:xbeat 1.6s ease-out infinite}
+.xh-podium .p2{width:240px;height:60px;animation:xbeat 1.6s ease-out infinite .08s}
+.xh-podium .glow{width:260px;height:64px;-webkit-mask:none;mask:none;filter:blur(14px);opacity:.55;
+  background:radial-gradient(ellipse,rgba(63,224,106,.7),rgba(31,162,201,.35) 55%,transparent 72%);animation:xbeat 1.6s ease-out infinite .08s}
+.xh-podium .wave{width:460px;height:120px;animation:xwave 1.6s ease-out infinite;opacity:0}
+.xh-podium .shadow{width:300px;height:40px;-webkit-mask:none;mask:none;filter:none;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}
+@keyframes xbeat{0%{transform:translate(-50%,-50%) scale(1);opacity:.7}10%{transform:translate(-50%,-50%) scale(1.07);opacity:1}
+  20%{transform:translate(-50%,-50%) scale(1.01);opacity:.8}30%{transform:translate(-50%,-50%) scale(1.05);opacity:1}55%,100%{transform:translate(-50%,-50%) scale(1);opacity:.7}}
+@keyframes xwave{0%{transform:translate(-50%,-50%) scale(1);opacity:.6}60%,100%{transform:translate(-50%,-50%) scale(1.45);opacity:0}}
+
+/* ===== project card (full picture, glass, travelling edge light) =====
+   Emerald tier palette, from the user's reference: emerald + bright green, teal-blue, soft lilac rim light */
+.xc{--em:#10B981;--gr:#3FE06A;--tb:#1FA2C9;--li:#F0C4F7;--mint:#A7F3D0;
+  position:relative;width:300px;height:415px;margin-top:-150px;cursor:pointer;
+  transform:translateY(var(--fy,0)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+@property --xang{syntax:'<angle>';inherits:true;initial-value:0deg}
+.xc{--xang:0deg;animation:xorbit 7s linear infinite}
+@keyframes xorbit{to{--xang:360deg}}
+.xc::before,.xc::after{content:"";position:absolute;inset:-1.5px;border-radius:27px;pointer-events:none;
+  background:conic-gradient(from var(--xang),
+    transparent 0deg, var(--tb) 30deg, #7DD3FC 42deg, var(--em) 62deg, transparent 100deg,
+    transparent 160deg, var(--gr) 185deg, #ECFDF5 198deg, var(--li) 214deg, transparent 250deg, transparent 360deg)}
+.xc::before{padding:1.5px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:6}
+.xc::after{filter:blur(20px);opacity:.7;z-index:-1}
+.xc-body{position:absolute;inset:0;border-radius:26px;overflow:hidden;background:#030806;
+  box-shadow:0 50px 100px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
+.xc-bg{max-width:none;position:absolute;inset:-20%;width:140%;height:140%;object-fit:cover;object-position:50% 80%;filter:blur(34px) saturate(1.3) brightness(.6)}
+.xc-art{max-width:none;position:absolute;left:-14%;top:-6%;width:128%;height:auto;aspect-ratio:1;object-fit:cover;
+  transform:translate(var(--px,0px),var(--py,0px));filter:saturate(1.08) contrast(1.05);
+  -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 99%);mask-image:linear-gradient(to bottom,#000 80%,transparent 99%)}
+.xc-tint{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,rgba(2,10,6,.78) 0%,rgba(2,12,8,.4) 55%,transparent 100%)}
+.xc-gloss{position:absolute;inset:0;border-radius:26px;pointer-events:none;z-index:4;
+  background:linear-gradient(165deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.03) 24%,transparent 40%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.06)}
+.xc-sheen{position:absolute;inset:0;border-radius:26px;overflow:hidden;pointer-events:none;z-index:5}
+.xc-sheen::after{content:"";position:absolute;top:-25%;bottom:-25%;width:36%;left:-70%;transform:skewX(-16deg);
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.07) 42%,rgba(255,255,255,.2) 50%,rgba(255,255,255,.05) 58%,transparent);
+  animation:none}
+.xc-sheen.go::after{animation:xsweep var(--sw-d,2.2s) cubic-bezier(.45,0,.2,1) 1}
+@keyframes xsweep{from{left:-70%}to{left:140%}}
+@keyframes xsheen{0%,58%{left:-70%}100%{left:140%}}
+.xc-live{position:absolute;left:16px;top:16px;z-index:3;display:flex;align-items:center;gap:7px;height:26px;padding:0 11px 0 9px;border-radius:999px;
+  font:800 10px var(--en);letter-spacing:1.8px;background:rgba(2,10,6,.45);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.xc-live i{width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);animation:xhb 1.6s infinite}
+@keyframes xhb{0%,40%,100%{opacity:1;transform:scale(1)}10%{transform:scale(1.4)}20%{opacity:.5;transform:scale(1)}30%{transform:scale(1.3)}}
+.xc-txt{position:absolute;left:20px;right:20px;bottom:20px;z-index:3}
+.xc-txt h2{font:900 27px/1.05 var(--en);letter-spacing:-.4px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.xc-txt h2 span{background:linear-gradient(90deg,#7DD3FC,var(--gr) 60%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.xc-txt p{margin-top:4px;font:600 14px var(--en);color:rgba(255,255,255,.78)}
+.xc-txt p b{color:#fff;font-weight:800}
+.xc-bar{position:relative;margin-top:14px;height:5px;border-radius:5px;background:rgba(255,255,255,.18)}
+.xc-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:inherit;overflow:hidden;background:linear-gradient(90deg,var(--em),#6EE7B7);
+  box-shadow:0 0 10px rgba(52,211,153,.7);transition:width 1.6s cubic-bezier(.22,1,.36,1)}
+.xc-fill::after{content:"";position:absolute;top:0;bottom:0;width:34px;left:-34px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:xrun 2.2s ease-in-out infinite}
+@keyframes xrun{0%{left:-34px}70%,100%{left:100%}}
+.xc-knob{position:absolute;top:50%;left:0;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;box-shadow:0 0 12px #34D399;transition:left 1.6s cubic-bezier(.22,1,.36,1)}
+.xc-ends{margin-top:7px;display:flex;justify-content:space-between;font:600 11px var(--en);color:rgba(255,255,255,.6)}
+.xc-ends .now{color:#fff;font-weight:800}
+
+/* details popup */
+.xm{position:fixed;inset:0;z-index:80;transform:translateZ(0);display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(5,3,10,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s}
+.xm.open{opacity:1;pointer-events:auto}
+.xm .glass{width:min(500px,100%);max-height:90vh;overflow:auto;transform:scale(.96);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.xm.open .glass{transform:scale(1)}
+.xm-x{position:absolute;right:16px;top:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(196,181,253,.25);background:rgba(255,255,255,.04);color:#fff;font-size:18px;cursor:pointer;z-index:2}
+.xm-k{font:700 11px var(--en);letter-spacing:2px;color:#6EE7B7}
+.xm h3{font:800 30px var(--en);margin:6px 0 4px}
+.xm-g{color:var(--v200);font:600 15px var(--en)}
+.xm-rows{margin:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xm-rows div{padding:12px;border-radius:12px;background:rgba(11,6,20,.45);border:1px solid rgba(196,181,253,.12)}
+.xm-rows span{display:block;font:500 11px var(--en);color:var(--grey)}
+.xm-rows b{font:700 16px var(--en)}
+.xm-steps{list-style:none;counter-reset:s;margin:6px 0 18px}
+.xm-steps li{counter-increment:s;display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:15px}
+.xm-steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--en);background:rgba(16,185,129,.25);border:1px solid rgba(110,231,183,.45)}
+.xm-risk{font:500 12px var(--en);color:var(--muted);margin-top:12px;text-align:center}
+
+@media (max-width:900px){
+  .xh{grid-template-columns:1fr;gap:0;padding-top:24px;min-height:0}
+  .xh-av{zoom:.74;margin-bottom:0}
+  .xh-who h1{font-size:42px}
+  .xh-stage{height:520px}
+  .xc{transform:scale(.92) translateY(var(--fy,0)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  .xh-podium{width:360px;bottom:30px}.xh-podium .p1,.xh-podium .wave{width:350px;height:96px}
+}
+@media (prefers-reduced-motion:reduce){.xc.xc-grid .xc-art{transform:scale(1.07)}.xh *,.xc,.xc *{animation:none!important}}
+/* Chrome paints the 3D card above fixed layers; fade the stage out while the popup is open */
+.xh-stage{transition:opacity .3s}
+body.xm-on .xh-stage{opacity:0}
+
+/* same card in the seasons row: fills its column, no float/tilt */
+.xc.xc-grid{width:100%;height:auto;aspect-ratio:300/415;min-height:0;margin:0;transform:none;cursor:pointer;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .8s}
+.xc.xc-grid:hover,.xc.xc-grid:focus-visible{transform:translateY(-6px)}
+.xc.xc-grid .xc-art{left:-22%;width:144%;top:-5%;will-change:transform;
+  transform:perspective(900px) translate3d(var(--gx,0px),var(--gy,0px),0) rotateY(var(--gry,0deg)) rotateX(var(--grx,0deg)) scale(1.07)}
+.xc.xc-grid .xc-bg{transform:translate3d(calc(var(--gx,0px) * -.5),calc(var(--gy,0px) * -.5),0)}
+/* soft glare that follows the same look direction (the card itself never tilts) */
+.xc.xc-grid .xc-gloss::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(circle at var(--lx,30%) var(--ly,20%),rgba(255,255,255,.13),transparent 45%)}
+.xc.xc-grid:hover .xc-body{box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 40px rgba(63,224,106,.25)}
+
+/* Season 1 · Project 5K = Silver tier: same card, silver/ice palette, ENDED tag, links to its portfolio */
+.xc.xc-silver{--em:#CBD5E1;--gr:#F8FAFC;--tb:#94A3B8;--li:#E0E7FF;--mint:#E2E8F0;display:block;color:#fff;text-decoration:none}
+.xc-silver .xc-body{background:#050607}
+.xc-silver .xc-bg{object-position:50% 70%}
+.xc-silver .xc-tint{background:linear-gradient(to top,rgba(4,5,7,.8) 0%,rgba(6,7,10,.42) 55%,transparent 100%)}
+.xc-silver .xc-txt h2 span{background:linear-gradient(90deg,#F8FAFC,#CBD5E1 55%,#E0E7FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xc-silver .xc-fill{background:linear-gradient(90deg,#94A3B8,#F1F5F9);box-shadow:0 0 10px rgba(226,232,240,.6)}
+.xc-silver .xc-knob{box-shadow:0 0 12px rgba(226,232,240,.9)}
+.xc-ended i{background:#CBD5E1;box-shadow:none;animation:none}
+.xc.xc-silver:hover .xc-body{box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 40px rgba(226,232,240,.18)}
+
+/* Season 3 · coming soon = Gold tier: same card, warm gold palette, locked (no click, empty bar) */
+.xc.xc-gold{--em:#D4A24C;--gr:#FDE68A;--tb:#B45309;--li:#FFF7E0;--mint:#FCD34D;cursor:default}
+.xc-gold .xc-body{background:#0A0703}
+.xc-gold .xc-bg{object-position:50% 45%}
+.xc-gold .xc-tint{background:linear-gradient(to top,rgba(10,7,3,.82) 0%,rgba(12,8,3,.42) 55%,transparent 100%)}
+.xc-gold .xc-txt h2 span{background:linear-gradient(90deg,#FFF7E0,#FCD34D 55%,#D4A24C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xc-gold .xc-fill{width:0}
+.xc-soon svg{width:12px;height:12px;fill:none;stroke:#FDE68A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xc.xc-gold:hover .xc-body{box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 40px rgba(252,211,77,.2)}
+
+/* =====================================================================
+   TIER LADDER (low → high): Silver · Gold · Emerald · Ruby · Amethyst
+   every step up gets a richer finish — never the same treatment twice
+   ===================================================================== */
+.season-cards{display:flex;flex-wrap:wrap;justify-content:center}
+.season-cards>*{flex:0 0 calc((100% - 40px) / 3);min-width:0}
+@media (max-width:980px){ .season-cards>*{flex-basis:calc((100% - 20px) / 2)} }
+@media (max-width:640px){ .season-cards>*{flex-basis:100%} }
+
+/* tier tag, top right */
+.xc-tier{position:absolute;right:16px;top:16px;z-index:3;display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;
+  font:800 9.5px var(--en);letter-spacing:1.6px;color:var(--gr);background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.xc-tier svg{width:11px;height:11px;fill:currentColor}
+
+/* shared FX: twinkling sparkles (tier 3+) */
+.xc-fx{position:absolute;inset:0;z-index:2;pointer-events:none}
+.xc-fx::before,.xc-fx::after{content:"";position:absolute;inset:0;animation:xtw var(--tw-d,3.4s) ease-in-out var(--tw-o,0s) infinite;
+  background-image:radial-gradient(1.6px 1.6px at 14% 22%,var(--li) 50%,transparent),radial-gradient(1.2px 1.2px at 82% 14%,#fff 50%,transparent),
+    radial-gradient(1.4px 1.4px at 68% 38%,var(--li) 50%,transparent),radial-gradient(1px 1px at 30% 48%,#fff 50%,transparent),
+    radial-gradient(1.8px 1.8px at 88% 56%,var(--gr) 50%,transparent),radial-gradient(1.2px 1.2px at 9% 62%,#fff 50%,transparent)}
+.xc-fx::after{animation-duration:calc(var(--tw-d,3.4s) * 1.37);animation-delay:calc(var(--tw-o,0s) - 1.7s);transform:translate(7%,9%) scale(.92)}
+@keyframes xtw{0%,100%{opacity:.1}50%{opacity:1}}
+@keyframes xbreath{0%,100%{opacity:.55;filter:blur(18px)}50%{opacity:1;filter:blur(28px)}}
+
+/* TIER 1 · SILVER — matte: still hairline border, no glow, slow faint sheen */
+.xc.xc-silver{animation:none}
+.xc.xc-silver::before{background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,.06) 40%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.2));padding:1px}
+.xc.xc-silver::after{display:none}
+.xc-silver .xc-sheen::after{opacity:.55}
+
+/* TIER 2 · GOLD — one warm light travelling the edge, soft glow */
+.xc.xc-gold{--li:#FFF7E0;animation-duration:9s}
+.xc.xc-gold::before,.xc.xc-gold::after{background:conic-gradient(from var(--xang),transparent 0deg,var(--tb) 40deg,var(--em) 62deg,#FFF7E0 80deg,var(--gr) 96deg,transparent 140deg,transparent 360deg)}
+.xc.xc-gold::after{opacity:.5}
+
+/* TIER 3 · EMERALD — two travelling lights + glow (base card) + sparkles */
+
+/* TIER 4 · RUBY — thicker double light, breathing glow, sparkles, crossing facet sheen */
+.xc.xc-ruby{--em:#E11D48;--gr:#FB7185;--tb:#9F1239;--li:#FBCFE8;--mint:#FDA4AF;cursor:default;animation-duration:6s}
+.xc.xc-ruby::before{inset:-2px;padding:2px}
+.xc.xc-ruby::after{inset:-2px;animation:xbreath var(--br-d,3.2s) ease-in-out var(--br-o,0s) infinite}
+.xc-ruby .xc-body{background:#0B0306}
+.xc-ruby .xc-bg{object-position:50% 50%}
+.xc-ruby .xc-tint{background:linear-gradient(to top,rgba(12,3,6,.84) 0%,rgba(14,4,8,.42) 55%,transparent 100%)}
+.xc-ruby .xc-txt h2 span{background:linear-gradient(90deg,#FFE4E6,#FB7185 55%,#E11D48);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xc-ruby .xc-sheen::before{content:"";position:absolute;top:-25%;bottom:-25%;width:22%;right:-60%;transform:skewX(18deg);
+  background:linear-gradient(100deg,transparent,rgba(255,228,230,.14) 50%,transparent)}
+.xc-ruby .xc-sheen.go2::before{animation:xsweep2 2.6s cubic-bezier(.45,0,.2,1) 1}
+@keyframes xsweep2{from{right:-60%}to{right:140%}}
+@keyframes xsheen2{0%,55%{right:-60%}100%{right:140%}}
+.xc.xc-ruby:hover .xc-body{box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 46px rgba(225,29,72,.35)}
+
+/* TIER 5 · AMETHYST — crown tier: full prismatic violet-gold border, strongest breathing aura,
+   holographic foil that shifts with the look direction, gold + violet sparkles */
+.xc.xc-amethyst{--em:#8B5CF6;--gr:#C4B5FD;--tb:#D4A24C;--li:#FDE68A;--mint:#E9D5FF;cursor:default;animation-duration:5s}
+.xc.xc-amethyst::before,.xc.xc-amethyst::after{inset:-2.5px;
+  background:conic-gradient(from var(--xang),#7C3AED,#C4B5FD 14%,#FDE68A 24%,#8B5CF6 37%,#FFFFFF 45%,#A78BFA 55%,#D4A24C 68%,#E9D5FF 80%,#7C3AED)}
+.xc.xc-amethyst::before{padding:2.5px}
+.xc.xc-amethyst::after{animation:xbreath var(--br-d,2.8s) ease-in-out var(--br-o,0s) infinite}
+.xc-amethyst .xc-body{background:#0C0616}
+.xc-amethyst .xc-bg{object-position:50% 40%}
+.xc-amethyst .xc-tint{background:linear-gradient(to top,rgba(12,6,22,.84) 0%,rgba(14,7,26,.42) 55%,transparent 100%)}
+.xc-amethyst .xc-txt h2 span{background:linear-gradient(90deg,#FDE68A,#E9D5FF 45%,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xc-amethyst .xc-tier{color:#FDE68A;border-color:rgba(253,230,138,.4);background:linear-gradient(90deg,rgba(76,29,149,.55),rgba(0,0,0,.45))}
+.xc-holo{position:absolute;inset:0;border-radius:26px;pointer-events:none;z-index:4;mix-blend-mode:overlay;opacity:.55;
+  background:linear-gradient(115deg,transparent 22%,rgba(196,181,253,.55) 36%,rgba(253,230,138,.5) 45%,rgba(167,243,208,.35) 52%,rgba(244,114,182,.45) 60%,transparent 74%);
+  background-size:260% 260%;background-position:var(--lx,30%) var(--ly,30%);transition:background-position .2s linear}
+.xc.xc-amethyst:hover .xc-body{box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 52px rgba(139,92,246,.45)}
+
+/* ===== Completed projects (bottom section) ===== */
+.done{padding-bottom:70px}
+.done-sub{color:var(--grey);font-size:16px;margin-bottom:28px}
+.done-demo{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font:700 10px var(--en);letter-spacing:1.4px;text-transform:uppercase;
+  color:#FDE68A;background:rgba(253,230,138,.08);border:1px dashed rgba(253,230,138,.4);vertical-align:middle}
+.done-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+@media (max-width:980px){ .done-row{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:560px){ .done-row{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.done-item{display:block;color:inherit;text-decoration:none;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .8s}
+.done-item:hover{transform:translateY(-5px)}
+.done-fit{aspect-ratio:300/415;width:100%;min-width:0}
+.xc.xc-mini{width:300px;height:415px;margin:0;transform:none;cursor:pointer}
+.done-item:hover .xc-body{box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 34px rgba(226,232,240,.16)}
+.done-meta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font:600 11.5px var(--en);color:var(--muted)}
+.stars{display:inline-flex;gap:2px}
+.stars svg{width:12px;height:12px;fill:none;stroke:rgba(253,230,138,.45);stroke-width:1.6;stroke-linejoin:round}
+
+.done-rv-title{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;margin:46px 0 16px}
+.done-rv-title h3{font:700 22px var(--en)}
+.done-rv-title span{font:500 13px var(--en);color:var(--muted)}
+.done-reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:980px){ .done-reviews{grid-template-columns:1fr} }
+.rv{padding:18px 18px 16px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  border:1px solid rgba(196,181,253,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.rv-head{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.rv-head>div{display:flex;flex-direction:column;gap:6px;flex:1}
+.rv-av{width:38px;height:38px;border-radius:50%;flex:none;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.sk{display:block;height:9px;border-radius:6px;margin:0 0 9px;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.12),rgba(255,255,255,.06));
+  background-size:200% 100%;animation:xsk 2.4s ease-in-out infinite}
+.rv-head .sk{margin:0}
+.rv-head em.sk{height:7px}
+@keyframes xsk{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.rv-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font:600 11px var(--en)}
+.rv-proj{padding:3px 9px;border-radius:999px;color:#E2E8F0;background:rgba(226,232,240,.07);border:1px solid rgba(226,232,240,.18)}
+.rv-note{color:var(--muted)}
+
+/* Amethyst art v2 (amethyst_trophy2.jpg): less zoom, trophy centred in the card */
+.xc.xc-grid.xc-amethyst .xc-art{left:-12.5%;width:125%;top:-2%}
+.xc-amethyst .xc-bg{object-position:50% 45%}
+
+/* Completed: outcome of each finished project (rule: goal hit = Goal reached; ended in profit = Partly successful; ended in loss = Failed) */
+.done-out{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font:700 11.5px var(--en);letter-spacing:.3px;border:1px solid}
+.done-out i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.done-out.success{color:#4ADE80;border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.08)}
+.done-out.partial{color:#FCD34D;border-color:rgba(252,211,77,.35);background:rgba(252,211,77,.08)}
+.done-out.fail{color:#F87171;border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.08)}
+
+/* demo project pages are clickable now */
+.xc[data-href],.done-item[data-href]{cursor:pointer}
+
+/* upcoming project: the goal bar beats (tries to fill, falls back); the dot stays at 0 = no progress yet */
+@keyframes xc-beat{0%{width:0}14%{width:58%}22%{width:30%}38%{width:100%}66%,100%{width:0}}
+.xc-bar.beat .xc-fill,.ms-track.beat .ms-fill{width:0;animation:xc-beat 2.8s cubic-bezier(.45,0,.2,1) infinite;transition:none}
+.xc-bar.beat .xc-knob{left:0!important}
+.xc-txt p small{font:600 11px var(--en);color:rgba(255,255,255,.6);margin-left:4px}
+.xc-start{margin-top:8px;font:500 11px var(--en);color:rgba(255,255,255,.55);text-align:center}
+@media (prefers-reduced-motion:reduce){.xc-bar.beat .xc-fill,.ms-track.beat .ms-fill{animation:none;width:30%}}
+/* bar colours per tier (the base bar is emerald) */
+.xc-ruby .xc-fill{background:linear-gradient(90deg,#E11D48,#FB7185);box-shadow:0 0 10px rgba(244,63,94,.6)}
+.xc-ruby .xc-knob{box-shadow:0 0 12px #FB7185}
+.xc-gold .xc-fill{background:linear-gradient(90deg,#D49A28,#FDE68A);box-shadow:0 0 10px rgba(245,196,81,.6)}
+.xc-gold .xc-knob{box-shadow:0 0 12px #FCD97A}
+.xc-amethyst .xc-fill{background:linear-gradient(90deg,#8B5CF6,#F0ABFC);box-shadow:0 0 10px rgba(167,139,250,.6)}
+.xc-amethyst .xc-knob{box-shadow:0 0 12px #C4B5FD}
+
+/* home hero: the podium pulse takes the colour of the card currently shown (gold TENX / ruby upcoming) */
+.st-gold .xh-podium :is(.p1,.p2,.wave){background:conic-gradient(from var(--pa),#E0A82E,#FCD97A,#FFF3C4,#F5C451,#FDE68A,#D49A28,#E0A82E);filter:drop-shadow(0 0 6px rgba(245,196,81,.9)) drop-shadow(0 0 18px rgba(245,196,81,.55)) drop-shadow(0 0 28px rgba(252,217,122,.45))}
+.st-gold .xh-podium .glow{background:radial-gradient(ellipse,rgba(245,196,81,.7),rgba(255,214,140,.35) 55%,transparent 72%)}
+.st-ruby .xh-podium :is(.p1,.p2,.wave){background:conic-gradient(from var(--pa),#E11D48,#FB7185,#FDBA74,#F43F5E,#FECDD3,#BE123C,#E11D48);filter:drop-shadow(0 0 6px rgba(244,63,94,.9)) drop-shadow(0 0 18px rgba(244,63,94,.55)) drop-shadow(0 0 28px rgba(251,146,60,.45))}
+.st-ruby .xh-podium .glow{background:radial-gradient(ellipse,rgba(244,63,94,.7),rgba(251,146,60,.35) 55%,transparent 72%)}
+
+/* card title (2026-12-04): small PROJECT label on top, the name big, centred and high-contrast */
+.xc-txt{text-align:center}
+.xc-txt h2{display:flex;flex-direction:column;align-items:center;gap:3px;font:700 11px/1 var(--en);letter-spacing:3.2px;text-transform:uppercase;
+  color:rgba(255,255,255,.78);text-shadow:0 1px 6px rgba(0,0,0,.85)}
+.xc-txt h2 span{font:900 36px/1.02 var(--en);letter-spacing:-.6px;text-transform:none;padding:0 2px 2px;text-shadow:none;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.85)) drop-shadow(0 0 16px rgba(0,0,0,.55))}
+.xc .xc-txt h2 span{background:linear-gradient(180deg,#FFFFFF 10%,#D1FAE5 55%,#6EE7B7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xc-silver .xc-txt h2 span{background:linear-gradient(180deg,#FFFFFF 10%,#E2E8F0 60%,#CBD5E1);-webkit-background-clip:text;background-clip:text}
+.xc-gold .xc-txt h2 span{background:linear-gradient(180deg,#FFFBEB 10%,#FDE68A 55%,#F5C451);-webkit-background-clip:text;background-clip:text}
+.xc-ruby .xc-txt h2 span{background:linear-gradient(180deg,#FFFFFF 10%,#FECDD3 50%,#FB7185);-webkit-background-clip:text;background-clip:text}
+.xc-amethyst .xc-txt h2 span{background:linear-gradient(180deg,#FFFFFF 10%,#E9D5FF 50%,#C4B5FD);-webkit-background-clip:text;background-clip:text}
+/* a little more shade behind the text so the name never sinks into the picture */
+.xc-txt::before{content:"";position:absolute;inset:-60px -20px -20px;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 75% 60% at 50% 62%,rgba(0,0,0,.5),transparent 72%)}
+.xc.xc-grid.xc-locked{cursor:default}.xc.xc-grid.xc-locked:hover{transform:none}
+
+/* coming-soon card: name, then "Coming soon" centred under it; text block sits a little lower */
+.xc-locked .xc-txt{bottom:30px}
+.xc-txt p.xc-cs{margin-top:8px;text-align:center;font:700 12px var(--en);letter-spacing:2.6px;text-transform:uppercase;color:rgba(255,255,255,.82)}
+
+/* hero card: soft light behind it in the colour of the card shown (no emerald left from the old card) */
+.xh-stage{position:relative}
+.xh-stage::before{content:"";position:absolute;left:50%;top:44%;width:520px;height:520px;margin:-260px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgba(245,196,81,.13),transparent 65%);transition:background .6s}
+.xh-stage.st-ruby::before{background:radial-gradient(circle,rgba(244,63,94,.13),transparent 65%)}
+
+/* ===== avatar rings v2: glassy rings; clear logos riding ON ring 3 and ring 4 only (never on the rings next to the photo).
+   Both logo rings turn the same way at the same speed and their logos sit 60° apart, so two logos can never touch;
+   ring 3 (r 180) and ring 4 (r 216) are 36 px apart, more than a logo (32 px), so they cannot touch even side by side. ===== */
+.xh-rings>i{border:0;background:none;box-shadow:none}
+.xh-rings>i::before{content:"";position:absolute;inset:0;border-radius:50%;padding:2px;
+  background:conic-gradient(from var(--rg,0deg),rgba(255,255,255,.55),rgba(196,181,253,.16) 18%,rgba(255,255,255,.06) 40%,rgba(196,181,253,.3) 62%,rgba(255,255,255,.08) 82%,rgba(255,255,255,.55));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.xh-rings>i::after{content:"";position:absolute;inset:-3px;border-radius:50%;pointer-events:none;
+  box-shadow:0 0 14px rgba(167,139,250,.22),inset 0 0 12px rgba(167,139,250,.14)}
+.xh-rings .r1{width:262px;height:262px;margin:-131px;--rg:20deg}
+.xh-rings .r1::before{padding:2.5px;background:conic-gradient(from 20deg,rgba(255,255,255,.9),rgba(221,214,254,.45) 25%,rgba(255,255,255,.2) 50%,rgba(221,214,254,.55) 75%,rgba(255,255,255,.9))}
+.xh-rings .r1::after{box-shadow:0 0 22px rgba(167,139,250,.5),inset 0 0 16px rgba(167,139,250,.3)}
+.xh-rings .r2{width:316px;height:316px;margin:-158px;--rg:140deg}
+.xh-rings .r3{width:360px;height:360px;margin:-180px;--rg:250deg}
+.xh-rings .r4{width:432px;height:432px;margin:-216px;--rg:60deg}
+.xh-rings .r4::before{opacity:.75}
+.xh-orbit,.xh-orbit.o3,.xh-orbit.o4{animation:xorb 80s linear infinite;animation-direction:normal}
+.xh-orbit.o3 .xo{transform:rotate(var(--a)) translateX(180px) rotate(calc(var(--a) * -1))}
+.xh-orbit.o4 .xo{transform:rotate(var(--a)) translateX(216px) rotate(calc(var(--a) * -1))}
+/* the logo: a solid glass badge that covers the ring line under it, crisp white mark */
+.xh-orbit .xo b,.xh-orbit.o3 .xo b,.xh-orbit.o4 .xo b{width:32px;height:32px;margin:-16px;color:#fff;
+  background:radial-gradient(circle at 35% 28%,#4C3A78,#24163F 60%,#140B26);border:1px solid rgba(237,233,254,.7);
+  box-shadow:0 0 0 3px rgba(20,11,38,.9),0 0 14px rgba(167,139,250,.55),inset 0 1px 0 rgba(255,255,255,.35);
+  backdrop-filter:none;animation:xorb 80s linear infinite reverse}
+.xh-orbit .xo svg{width:16px;height:16px;stroke-width:2}
+/* room for the outer logos: the fade mask box is larger than the photo block, so ring-4 logos are never cut at the sides/top */
+.xh-rings{inset:-34px;-webkit-mask:linear-gradient(180deg,#000 78%,transparent 100%);mask:linear-gradient(180deg,#000 78%,transparent 100%)}

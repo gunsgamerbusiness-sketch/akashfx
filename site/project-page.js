@@ -1,0 +1,144 @@
+/* ===== Universal project page (generated pages: one template for every project) =====
+   window.PROJECT comes from projects.json (build_projects.py writes it into the page):
+   { key, name, tier, tierNo, season, stage: 'upcoming'|'running'|'ended', start, end, goalPct, dailyRisk, maxDD, oneLoss,
+     minInvest, length, joinUrl, myfxbook, demo, outcome, closing, closingTitle }
+   Running / ended numbers come from window.PROJECT_STATS (project.js, from the trading record).
+   Same layout on every stage: tags → PROJECT + name → one line → ONE summary card (centred on the trophy card). */
+(function () {
+  const P = window.PROJECT; if (!P) return;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const start = new Date(P.start);
+  let stage = P.stage;
+  if (stage === 'upcoming' && Date.now() >= start) stage = 'running';          // countdown reached: the record takes over
+  document.body.classList.add('stage-' + stage);
+  const S = window.PROJECT_STATS || null;
+  const tz = { timeZone: 'Asia/Dhaka' };
+  const dateTxt = start.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', ...tz });
+  const shortTxt = start.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...tz });
+  const sign = v => (v > 0 ? '+' : v < 0 ? '−' : '');
+  const dp = v => Math.abs(v) < 10 ? 2 : 1;                       // small numbers keep 2 decimals (+0.51%, like Myfxbook)
+  const pc = (v, d = dp(v)) => sign(v) + Math.abs(+v.toFixed(d)) + '%';
+  const arrow = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const gem = '<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>';
+  const tierPill = `<span class="th-pill">${gem}TIER ${P.tierNo} · ${P.tier.toUpperCase()}</span>`;
+  const season = P.season ? P.season.toUpperCase() + ' · ' : '';
+  const ddCell = P.oneLoss ? '<div><dt>Stop rule</dt><dd><em class="dr">One loss</em></dd></div>'
+                           : `<div><dt>Overall drawdown = stop</dt><dd><em class="dr">${P.maxDD}%</em></dd></div>`;
+  const verify = P.myfxbook ? `<a class="sum-verify" href="${P.myfxbook}" target="_blank" rel="noopener">✓ Verified on Myfxbook ↗</a>` : '';
+  const bar = (label, txt, cls = '', attr = '') => `
+      <div class="sum-bar ${cls}">
+        <div class="sum-bl"><span>${label}</span><span>${txt}</span></div>
+        <div class="gt-bar big"><i ${attr}i style="width:0"></i><em ${attr}k style="left:0"></em></div>
+      </div>`;
+  const cd = `<div class="up-cd" data-countdown="${P.start}">
+      <div><b data-cd="d">--</b><span>DAYS</span></div><div><b data-cd="h">--</b><span>HOURS</span></div>
+      <div><b data-cd="m">--</b><span>MIN</span></div><div><b data-cd="s">--</b><span>SEC</span></div></div>`;
+  const join = `<a class="up-join" data-up-join href="#">Join Now ${arrow}</a>`;
+
+  // ---------- numbers for this stage ----------
+  const now = S ? S.now : 0, goal = P.goalPct;
+  const goalW = Math.max(0, Math.min(100, now / goal * 100));
+  const dd = S ? Math.abs(S.mdd * 100) : 0, ddLim = P.oneLoss ? P.dailyRisk : P.maxDD, ddW = Math.min(100, dd / ddLim * 100);
+  const outcome = P.outcome || (now >= goal ? 'success' : now > 0 ? 'partial' : 'failed');
+  const outTxt = { success: 'Goal reached', partial: 'Partly successful', failed: 'Failed' }[outcome];
+
+  // ---------- banner + summary card ----------
+  const tags = { upcoming: `<span class="th-pill live"><i></i>${season}UPCOMING</span>`,
+                 running: `<span class="th-pill live"><i></i>${season}LIVE</span>`,
+                 ended: `<span class="th-pill"><i></i>${season}ENDED</span>` }[stage];
+  const lead = P.lead || { upcoming: 'একটা লক্ষ্য, কোনো guarantee না। শুরু হলে প্রতিটা trade আর প্রতিদিনের result এখানে public থাকবে।',
+                           running: 'একটা লক্ষ্য, কোনো guarantee না। প্রতিটা দিন, প্রতিটা trade এখানে public।',
+                           ended: { success: 'Project শেষ। Goal পূরণ হয়েছে, পুরো record নিচে।', partial: 'Project শেষ। Goal পূরণ হয়নি, তবে project বন্ধ হয়েছে profit-এ।',
+                                    failed: 'Project শেষ। Project বন্ধ হয়েছে loss-এ; পুরো record আর কারণ নিচে।' }[outcome] }[stage];
+  const GRID = `<dl class="sum-grid"><div><dt>Minimum join</dt><dd>${P.minInvest ? '$' + P.minInvest : '—'}</dd></div>
+        <div><dt>Daily max risk</dt><dd><em class="lr">${P.dailyRisk}%</em></dd></div>${ddCell}</dl>`;
+  let card = '';
+  if (stage === 'upcoming') card = `
+    <div class="sum sum-up">
+      <div class="sum-head"><span class="sum-out soon"><i></i>Upcoming</span><span class="sum-end">Starts <b>${dateTxt}</b> · BD time</span></div>
+      <div class="sum-main">${cd}${join}</div>
+      ${bar('Goal', `<b>0%</b> of ${goal}%`)}
+      ${GRID}
+    </div>`;
+  if (stage === 'running') card = `
+    <div class="sum sum-run">
+      <div class="sum-head"><span class="sum-out live"><i></i>Running</span><span class="sum-end">Live since <b>${shortTxt}</b>${S ? ` · Day <b>${S.days}</b>` : ''}</span></div>
+      <div class="sum-main"><div class="sum-big"><b class="${now < 0 ? 'neg' : ''}">${pc(now)}</b><span>Gain so far (compounded)</span></div>${join}</div>
+      ${bar('Goal', `<b>${pc(now)}</b> of ${goal}%`, '', 'data-g')}
+      ${bar('Max drawdown', `<b>${dd ? "−" : ""}${+dd.toFixed(dp(dd))}%</b> of ${ddLim}% limit`, 'dd', 'data-d')}
+      ${GRID}
+      ${verify}
+    </div>`;
+  if (stage === 'ended') card = `
+    <div class="sum">
+      <div class="sum-head"><span class="sum-out ${outcome === 'failed' ? 'failed' : outcome}"><i></i>${outTxt}</span><span class="sum-end">Project ended · <b>${S ? S.days : '—'}</b> trading days</span></div>
+      <div class="sum-main"><div class="sum-big"><b class="${now < 0 ? 'neg' : ''}">${pc(now, 0)}</b><span>Final gain (compounded)</span></div>
+        <div class="sum-goal"><span>Peak gain</span><b class="pos">${S ? pc(S.peak, 0) : '—'}</b></div></div>
+      ${bar('Goal', `<b>${pc(now, 0)}</b> of ${goal}%`, '', 'data-g')}
+      ${bar('Max drawdown', `<b>${dd ? "−" : ""}${+dd.toFixed(dp(dd))}%</b> of ${ddLim}% limit`, 'dd', 'data-d')}
+      ${GRID}
+      ${verify}
+    </div>`;
+  $('[data-banner]').innerHTML = `
+    <div class="th-tags">${tags}${tierPill}</div>
+    <h1>Project <span>${P.name}</span></h1>
+    <p class="th-lead">${lead}</p>${card}`;
+  setTimeout(() => {
+    $$('[data-gi]').forEach(e => e.style.width = goalW + '%'); $$('[data-gk]').forEach(e => e.style.left = goalW + '%');
+    $$('[data-di]').forEach(e => e.style.width = ddW + '%'); $$('[data-dk]').forEach(e => e.style.left = ddW + '%');
+  }, 500);
+
+  // ---------- floating card: badge + bar ----------
+  const fc = $('#thc');
+  if (fc) {
+    const badge = fc.querySelector('.xc-live');
+    badge.className = 'xc-live' + (stage === 'upcoming' ? ' xc-soon' : stage === 'ended' ? ' xc-ended' : '');
+    badge.innerHTML = '<i></i>' + (stage === 'upcoming' ? 'STARTS ' + shortTxt.toUpperCase() : stage === 'ended' ? 'ENDED' : 'LIVE');
+    if (stage === 'upcoming') {
+      fc.querySelector('.xc-bar').classList.add('beat');
+      fc.querySelector('.xc-ends').innerHTML = `<span>0%</span><span>${goal}%</span>`;
+    }
+  }
+
+  // ---------- join: official copy-trading link, or the support chat with the message ready ----------
+  const C = typeof CONFIG !== 'undefined' ? CONFIG : {}, sup = C.links && C.links.support, msgs = C.join || {};
+  const msg = msgs[P.key] || `Hi 👋\nআমি Project ${P.name}-এ join করতে চাই 🚀\nকিভাবে join করবো, step by step একটু guide করবেন please? 🙏\nThank you! 😊`;
+  const href = P.joinUrl || (sup ? `https://t.me/${sup}?text=${encodeURIComponent(msg)}` : '');
+  $$('[data-up-join]').forEach(a => { if (href) { a.href = href; a.target = '_blank'; a.rel = 'noopener'; } else a.removeAttribute('href'); });
+
+  // ---------- below the banner ----------
+  const rec = $('#record');
+  if (stage === 'upcoming') {
+    document.body.classList.add('is-upcoming');
+    if (rec) rec.hidden = true;                         // nothing to record yet: the About section (project-about.js) is the page body
+    // countdown (reloads into the running record at zero)
+    const p2 = n => String(n).padStart(2, '0');
+    const tick = () => {
+      let t = Math.floor((start - Date.now()) / 1000); if (t <= 0) { location.reload(); return; }
+      const v = { d: String(Math.floor(t / 86400)), h: p2(Math.floor(t % 86400 / 3600)), m: p2(Math.floor(t % 3600 / 60)), s: p2(t % 60) };
+      $$('.up-cd [data-cd]').forEach(b => { if (b.textContent !== v[b.dataset.cd]) b.textContent = v[b.dataset.cd]; });
+    };
+    tick(); setInterval(tick, 1000);
+  } else if (!window.PROJECT_DATA || !S) {
+    // started, first sync not in yet
+    if (rec) rec.innerHTML = '<section class="glass up-c up-wide"><h3>Record আসছে</h3><p>Project শুরু হয়েছে। প্রথম sync হলেই প্রতিটা trade আর প্রতিদিনের result এখানে দেখা যাবে।</p></section>';
+  }
+  if (stage === 'ended' && P.closing) {
+    const cl = $('[data-closing]'); cl.hidden = false;
+    $('[data-closing-title]').textContent = P.closingTitle || `কেন Project ${P.name} থামাতে হলো`;
+    $('[data-closing-text]').innerHTML = P.closing;
+  }
+
+  // ---------- demo ribbon + footer note ----------
+  if (P.demo && stage !== 'upcoming') {
+    const r = document.createElement('div'); r.className = 'demo-ribbon';
+    r.textContent = 'DEMO · every number on this page is randomly generated sample data, not a real result';
+    document.querySelector('.nav').after(r);
+  }
+  const disc = $('[data-disclaimer]');
+  if (disc) disc.textContent = (stage === 'upcoming'
+      ? `Project ${P.name} has not started yet; the target and limits shown are the plan. `
+      : (P.demo ? 'Demo page: all figures are randomly generated placeholders. ' : '') +
+        'Gain is shown compounded (time-weighted), the way the broker and Myfxbook report it, so profit withdrawals do not change the %; dollar amounts appear only in the trading record. ') +
+    'Trading and copy trading carry a high level of risk; a target is a goal, not a guarantee. Only copy with money you can afford to lose.';
+})();
