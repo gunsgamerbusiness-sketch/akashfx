@@ -39,9 +39,26 @@ for p in PAGES + ['404.html']:
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 os.makedirs(OUT)
+# Clean addresses on the live site (user, 2026-12-05): akashfx.com/gold, not /gold.html. GitHub Pages serves gold.html
+# for /gold, so only the links change. site/ keeps .html links for the local preview server; the rewrite happens here.
+NAMES = sorted({p[:-5] for p in PAGES} | {'404'}, key=len, reverse=True)
+def clean(txt):
+    txt = re.sub(r'/index\.html(?=[#"\'?])', '/', txt)                          # https://akashfx.com/index.html -> /
+    txt = re.sub(r'(?<=["\'=`])index\.html(?=[#"\'?`])', '/', txt)                # href="index.html#x" -> href="/#x"
+    return re.sub(r'(?<=["\'=`/])(' + '|'.join(map(re.escape, NAMES)) + r')\.html(?=[#"\'?`]|$)', r'\1', txt, flags=re.M)
+# a visitor who opens an old .html address sees the clean one in the address bar
+TIDY = ('<script>if(/\\.html$/.test(location.pathname))history.replaceState(null,"",'
+        'location.pathname.replace(/(index)?\\.html$/,"")+location.search+location.hash)</script>\n</head>')
 for f in sorted(files):
     os.makedirs(os.path.dirname(os.path.join(OUT, f)), exist_ok=True)   # e.g. data/crown.js (Myfxbook sync)
-    shutil.copy2(os.path.join(SRC, f), os.path.join(OUT, f))
+    if f.endswith(('.html', '.js')):
+        txt = clean(code[f])
+        if f.endswith('.html') and f != '404.html' and '</head>' in txt:
+            txt = txt.replace('</head>', TIDY, 1)
+        with open(os.path.join(OUT, f), 'w', encoding='utf-8', newline='') as o:
+            o.write(txt)
+    else:
+        shutil.copy2(os.path.join(SRC, f), os.path.join(OUT, f))
 for a in sorted(assets):
     if os.path.isfile(os.path.join(SRC, a)):
         os.makedirs(os.path.dirname(os.path.join(OUT, a)), exist_ok=True)
@@ -61,7 +78,7 @@ with open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8', newline='\n') 
 with open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for p in listed:
-        f.write(f'  <url><loc>{SITE_URL}{"" if p == "index.html" else p}</loc></url>\n')
+        f.write(f'  <url><loc>{SITE_URL}{"" if p == "index.html" else p[:-5]}</loc></url>\n')
     f.write('</urlset>\n')
 print('sitemap:', ', '.join(listed))
 
