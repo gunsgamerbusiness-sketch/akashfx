@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=24">
-<link rel="stylesheet" href="hero.css?v=45">
+<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="hero.css?v=50">
 <link rel="stylesheet" href="tier-hero.css?v=46">
 <link rel="stylesheet" href="tier-themes.css?v=2">
 <link rel="stylesheet" href="ambience.css?v=13">
@@ -36,13 +36,19 @@
     <div class="xc xc-ruby th-card" id="thc">
       <div class="xc-body">
         <img class="xc-bg" src="assets/ruby_trophy.jpg" alt="">
-        <img class="xc-art" src="assets/ruby_trophy.jpg" alt="">
+        <img class="xc-art" src="assets/ruby_trophy.jpg" alt="Project Ruby trophy">
+        <i class="xc-fx"></i>
         <div class="xc-tint"></div>
-        <div class="xc-live"></div>
+        <div class="xc-live xc-soon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>UPCOMING</div>
+        <div class="xc-tier"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>HARD</div>
         <div class="xc-txt">
           <h2>Project <span>Ruby</span></h2>
-          <div class="xc-bar"><i class="xc-fill"></i><i class="xc-knob"></i></div>
-          <div class="xc-ends"><span class="now" data-x="now">0%</span><span>500%</span></div>
+          <div class="xc-bar beat"><i class="xc-fill"></i><i class="xc-knob"></i></div>
+          <div class="xc-ends"><span>0%</span><span>500%</span></div>
+          <div class="xc-cd" data-countdown="2027-01-01T00:00:00+06:00">
+            <div><b data-cd="d">--</b><span>D</span></div><div><b data-cd="h">--</b><span>H</span></div>
+            <div><b data-cd="m">--</b><span>M</span></div><div><b data-cd="s">--</b><span>S</span></div>
+          </div>
         </div>
       </div>
       <div class="xc-gloss"></div>
@@ -96,7 +102,7 @@
   <!-- trading record: daily history list or calendar -->
   <section class="glass rec" id="history">
     <div class="chart-head">
-      <div><h3>Trading record</h3><p><span data-k="histSum"></span> · last sync <span data-k="updated"></span></p></div>
+      <div><h3>Trading record</h3><p><span data-k="histSum"></span><span data-sync> · last sync <span data-k="updated"></span></span></p></div>
       <div class="seg" role="tablist">
         <button type="button" class="on" data-view-btn="list">Daily history</button>
         <button type="button" data-view-btn="cal">Calendar</button>
@@ -139,11 +145,11 @@
 </footer>
 
 <script>window.PROJECT = {"key": "ruby", "name": "Ruby", "tier": "ruby", "tierNo": 4, "season": null, "stage": "upcoming", "start": "2027-01-01T00:00:00+06:00", "goalPct": 500, "dailyRisk": 25, "maxDD": 50, "oneLoss": false, "minInvest": 100, "length": "Short sprint", "joinUrl": "", "myfxbook": "", "outcome": null, "closing": null, "closingTitle": null, "lead": null, "end": null, "demo": false};</script>
-<script src="main.js?v=32"></script>
+<script src="main.js?v=36"></script>
 <script src="gainbars.js?v=3"></script>
 <script src="showmore.js?v=2"></script>
 <script src="project.js?v=6"></script>
-<script src="project-page.js?v=5"></script>
+<script src="project-page.js?v=11"></script>
 <script src="project-about.js?v=1"></script>
 <script src="ambience.js?v=18"></script>
 <script>

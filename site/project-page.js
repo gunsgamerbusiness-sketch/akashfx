@@ -20,11 +20,13 @@
   const pc = (v, d = dp(v)) => sign(v) + Math.abs(+v.toFixed(d)) + '%';
   const arrow = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const gem = '<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>';
-  const tierPill = `<span class="th-pill">${gem}TIER ${P.tierNo} · ${P.tier.toUpperCase()}</span>`;
+  const LEVEL = { silver: 'EASY', gold: 'NORMAL', emerald: 'MEDIUM', ruby: 'HARD', amethyst: 'EXTRA HARD' };   // difficulty name per tier
+  const tierPill = `<span class="th-pill">${gem}${LEVEL[P.tier] || P.tier.toUpperCase()}</span>`;
   const season = P.season ? P.season.toUpperCase() + ' · ' : '';
   const ddCell = P.oneLoss ? '<div><dt>Stop rule</dt><dd><em class="dr">One loss</em></dd></div>'
                            : `<div><dt>Overall drawdown</dt><dd><em class="dr">${P.maxDD}%</em></dd></div>`;
-  const verify = P.myfxbook ? `<a class="sum-verify" href="${P.myfxbook}" target="_blank" rel="noopener">✓ Verified on Myfxbook ↗</a>` : '';
+  const verify = P.myfxbook ? `<a class="sum-verify" href="${P.myfxbook}" target="_blank" rel="noopener">✓ Verified on Myfxbook ↗</a>`
+                           : '<p class="sum-verify sum-note">Full record below</p>';   // every card keeps the same footer line
   const bar = (label, txt, cls = '', attr = '') => `
       <div class="sum-bar ${cls}">
         <div class="sum-bl"><span>${label}</span><span>${txt}</span></div>
@@ -39,6 +41,8 @@
   const now = S ? S.now : 0, goal = P.goalPct;
   const goalW = Math.max(0, Math.min(100, now / goal * 100));
   const dd = S ? Math.abs(S.mdd * 100) : 0, ddLim = P.oneLoss ? P.dailyRisk : P.maxDD, ddW = Math.min(100, dd / ddLim * 100);
+  const ddBox = `<div class="sum-goal sum-dd"><span>Max drawdown</span><b class="${dd ? 'neg' : ''}">${dd ? '−' : ''}${+dd.toFixed(dp(dd))}%</b></div>`;
+  const ddBar = bar('Max drawdown', `<b>${ddLim}%</b>`, 'dd', 'data-d');   // limit on the label, the bar fills with the real max drawdown
   const outcome = P.outcome || (now >= goal ? 'success' : now > 0 ? 'partial' : 'failed');
   const outTxt = { success: 'Goal reached', partial: 'Partly successful', failed: 'Failed' }[outcome];
 
@@ -55,27 +59,29 @@
   let card = '';
   if (stage === 'upcoming') card = `
     <div class="sum sum-up">
-      <div class="sum-head"><span class="sum-out soon"><i></i>Upcoming</span><span class="sum-end">Starts <b>${dateTxt}</b> · BD time</span></div>
-      <div class="sum-main">${cd}${join}</div>
-      ${bar('Goal', `<b>0%</b> of ${goal}%`)}
+      <div class="sum-head"><span class="sum-out soon"><i></i>Upcoming</span>${join}</div>
+      <div class="sum-main">${cd}</div>
+      ${bar('Goal', `<b>${goal}%</b>`)}
+      ${ddBar}
       ${GRID}
+      <p class="sum-verify sum-note">Record goes public from day 1</p>
     </div>`;
   if (stage === 'running') card = `
     <div class="sum sum-run">
-      <div class="sum-head"><span class="sum-out live"><i></i>Running</span><span class="sum-end">Live since <b>${shortTxt}</b>${S ? ` · Day <b>${S.days}</b>` : ''}</span></div>
-      <div class="sum-main"><div class="sum-big"><b class="${now < 0 ? 'neg' : ''}">${pc(now)}</b><span>Gain so far (compounded)</span></div>${join}</div>
-      ${bar('Goal', `<b>${pc(now)}</b> of ${goal}%`, '', 'data-g')}
-      ${bar('Max drawdown', `<b>${dd ? "−" : ""}${+dd.toFixed(dp(dd))}%</b> of ${ddLim}% limit`, 'dd', 'data-d')}
+      <div class="sum-head"><span class="sum-out live"><i></i>Running</span>${join}</div>
+      <div class="sum-main"><div class="sum-big"><b class="${now < 0 ? 'neg' : ''}">${pc(now)}</b><span>Gain so far (compounded)</span></div>${ddBox}</div>
+      ${bar('Goal', `<b>${goal}%</b>`, '', 'data-g')}
+      ${ddBar}
       ${GRID}
       ${verify}
     </div>`;
   if (stage === 'ended') card = `
     <div class="sum">
-      <div class="sum-head"><span class="sum-out ${outcome === 'failed' ? 'failed' : outcome}"><i></i>${outTxt}</span><span class="sum-end">Project ended · <b>${S ? S.days : '—'}</b> trading days</span></div>
+      <div class="sum-head"><span class="sum-out ${outcome === 'failed' ? 'failed' : outcome}"><i></i>${outTxt}</span></div>
       <div class="sum-main"><div class="sum-big"><b class="${now < 0 ? 'neg' : ''}">${pc(now, 0)}</b><span>Final gain (compounded)</span></div>
-        <div class="sum-goal"><span>Peak gain</span><b class="pos">${S ? pc(S.peak, 0) : '—'}</b></div></div>
-      ${bar('Goal', `<b>${pc(now, 0)}</b> of ${goal}%`, '', 'data-g')}
-      ${bar('Max drawdown', `<b>${dd ? "−" : ""}${+dd.toFixed(dp(dd))}%</b> of ${ddLim}% limit`, 'dd', 'data-d')}
+        <div class="sum-side"><div class="sum-goal"><span>Peak gain</span><b class="pos">${S ? pc(S.peak, 0) : '—'}</b></div>${ddBox}</div></div>
+      ${bar('Goal', `<b>${goal}%</b>`, '', 'data-g')}
+      ${ddBar}
       ${GRID}
       ${verify}
     </div>`;
@@ -88,16 +94,17 @@
     $$('[data-di]').forEach(e => e.style.width = ddW + '%'); $$('[data-dk]').forEach(e => e.style.left = ddW + '%');
   }, 500);
 
-  // ---------- floating card: badge + bar ----------
+  if (!(window.PROJECT_DATA && window.PROJECT_DATA.updated)) $$('[data-sync]').forEach(e => { e.hidden = true; });   // ended / imported records: no sync time
+
+  // ---------- floating card ----------
+  // build_projects.py writes it with the same skeleton as the home cards of this stage; only an upcoming project whose
+  // countdown has just ended is switched to the live look here (until the next build marks it running)
   const fc = $('#thc');
-  if (fc) {
-    const badge = fc.querySelector('.xc-live');
-    badge.className = 'xc-live' + (stage === 'upcoming' ? ' xc-soon' : stage === 'ended' ? ' xc-ended' : '');
-    badge.innerHTML = '<i></i>' + (stage === 'upcoming' ? 'STARTS ' + shortTxt.toUpperCase() : stage === 'ended' ? 'ENDED' : 'LIVE');
-    if (stage === 'upcoming') {
-      fc.querySelector('.xc-bar').classList.add('beat');
-      fc.querySelector('.xc-ends').innerHTML = `<span>0%</span><span>${goal}%</span>`;
-    }
+  if (fc && stage !== P.stage) {
+    fc.querySelector('.xc-live').outerHTML = '<div class="xc-live"><i></i>LIVE</div>';
+    const cd = fc.querySelector('.xc-cd'); if (cd) cd.hidden = true;
+    fc.querySelector('.xc-bar').classList.remove('beat');
+    fc.querySelector('.xc-ends').innerHTML = `<span class="now" data-x="now">0%</span><span>${goal}%</span>`;
   }
 
   // ---------- join: official copy-trading link, or the support chat with the message ready ----------

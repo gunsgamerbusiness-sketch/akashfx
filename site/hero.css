@@ -397,3 +397,10 @@ body.xm-on .xh-stage{opacity:0}
 }
 @media (max-width:350px){.xh-cta .btn{font-size:13px;padding:11px 8px}}
 @media (max-width:900px){.xh{grid-template-columns:minmax(0,1fr);padding-left:16px;padding-right:16px}.xh-who,.xh-stage{min-width:0;max-width:100%}}
+.xh-bio b{color:#fff;font-weight:700}
+/* ===== every card is the same 300 x 415 design, only scaled (main.js zooms the project-grid cards to their column),
+   so the gaps on top / bottom / left / right and the picture crop are proportionally identical everywhere ===== */
+.xc.xc-grid.xc-z{width:300px;height:415px;aspect-ratio:auto}
+/* grid picture = the hero crop (128 % wide, centred) while keeping the 1.07 parallax zoom: 119.6 % x 1.07 = 128 % */
+.xc.xc-grid .xc-art{left:-9.8%;width:119.6%;top:-3%}
+.xc-locked .xc-txt{bottom:20px}

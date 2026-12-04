@@ -35,16 +35,7 @@
     <div class="xh-podium"><i class="shadow"></i><i class="glow"></i><i class="wave"></i><i class="p1"></i><i class="p2"></i></div>
     <div class="xc {{XC}} th-card" id="thc">
       <div class="xc-body">
-        <img class="xc-bg" src="assets/{{IMAGE}}" alt="">
-        <img class="xc-art" src="assets/{{IMAGE}}" alt="">
-        <div class="xc-tint"></div>
-        <div class="xc-live"></div>
-        <div class="xc-txt">
-          <h2>Project <span>{{NAME}}</span></h2>
-          <div class="xc-bar"><i class="xc-fill"></i><i class="xc-knob"></i></div>
-          <div class="xc-ends"><span class="now" data-x="now">0%</span><span>{{GOAL}}%</span></div>
-        </div>
-      </div>
+{{CARD_BODY}}      </div>
       <div class="xc-gloss"></div>
       <div class="xc-sheen"></div>
     </div>
@@ -96,7 +87,7 @@
   <!-- trading record: daily history list or calendar -->
   <section class="glass rec" id="history">
     <div class="chart-head">
-      <div><h3>Trading record</h3><p><span data-k="histSum"></span> · last sync <span data-k="updated"></span></p></div>
+      <div><h3>Trading record</h3><p><span data-k="histSum"></span><span data-sync> · last sync <span data-k="updated"></span></span></p></div>
       <div class="seg" role="tablist">
         <button type="button" class="on" data-view-btn="list">Daily history</button>
         <button type="button" data-view-btn="cal">Calendar</button>

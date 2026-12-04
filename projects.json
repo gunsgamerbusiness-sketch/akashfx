@@ -56,8 +56,7 @@
       "name": "Nova",
       "season": "Season 1",
       "stage": "ended",
-      "page": "nova.html",
-      "image": "tenk_trophy2.jpg",
+      "image": "nova_trophy.jpg",
       "start": "2026-01-23T00:00:00+06:00",
       "goalPct": 1000,
       "dailyRisk": 20,
@@ -67,7 +66,10 @@
       "outcome": "partial",
       "minInvest": 10,
       "end": "2026-03-13",
-      "tierAuto": "emerald"
+      "tierAuto": "emerald",
+      "data": "data/nova.js",
+      "closingTitle": "কেন Project Nova থামাতে হলো",
+      "closing": "Day 33 পর্যন্ত project ভালোভাবে এগোচ্ছিল। তারপর যুদ্ধের খবরে market হঠাৎ উল্টাপাল্টা react করতে শুরু করে, আর পরপর ২ দিন আমাদের daily loss limit hit হয়। মোট drawdown তখন 40% limit-এর একদম কাছে। আবার trade করলে 40% পার হয়ে যেতে পারতো, তাই project ওখানেই থামিয়ে দিয়েছি। Goal-এ পৌঁছানো যায়নি, কিন্তু project বন্ধ হয়েছে profit-এ, মোট gain <b class=\"pos\">+442%</b>।"
     }
   ]
 }

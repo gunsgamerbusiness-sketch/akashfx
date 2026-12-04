@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, 'site')
 REG = json.load(open(os.path.join(HERE, 'projects.json'), encoding='utf-8'))['projects']
 TPL = open(os.path.join(HERE, 'templates', 'project.html'), encoding='utf-8').read()
-V = dict(V_STYLE=24, V_HERO=45, V_TIERHERO=46, V_THEMES=2, V_MAIN=32, V_PROJECT=6, V_PAGE=5, V_ABOUT=1)
+V = dict(V_STYLE=31, V_HERO=50, V_TIERHERO=46, V_THEMES=2, V_MAIN=36, V_PROJECT=6, V_PAGE=11, V_ABOUT=1)
 
 TIERS = {  # name: (number, card class, theme colour)
     'silver': (1, 'xc-silver', '#0A0C10'), 'gold': (2, 'xc-gold', '#0A0804'), 'emerald': (3, '', '#050B08'),
@@ -63,6 +63,81 @@ if os.path.isfile(RULES):
         q['tierAuto'] = next(p['tier'] for p in REG if p['key'] == q['key'])
     json.dump(raw, open(os.path.join(HERE, 'projects.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 
+# ---------- 2. home cards ----------
+GEM = '<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>'
+LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+OUT = {'success': 'Goal reached', 'partial': 'Partly successful', 'failed': 'Failed'}
+
+def pics(p, lazy=''):
+    return (f'        <img class="xc-bg" src="assets/{p["image"]}" alt=""{lazy}>\n'
+            f'        <img class="xc-art" src="assets/{p["image"]}" alt="Project {p["name"]} trophy"{lazy}>\n')
+
+LEVEL = {'silver': 'EASY', 'gold': 'NORMAL', 'emerald': 'MEDIUM', 'ruby': 'HARD', 'amethyst': 'EXTRA HARD'}   # difficulty name per tier
+
+def tier_tag(p):
+    return f'<div class="xc-tier">{GEM}{LEVEL[p["tier"]]}</div>'
+
+def body(p, pad='        ', lazy=''):
+    """Inside of a project card (xc-body): ONE skeleton per stage, used by every card of that stage:
+    home grid, Completed row, hero (main.js copies the grid card) and the floating card on the project page."""
+    n, g, st = p['name'], p['goalPct'], p['stage']
+    title = f'<h2>Project <span>{html.escape(n)}</span></h2>'
+    fx = '<i class="xc-fx"></i>' if st in ('upcoming', 'running') else ''
+    badge = {'soon': f'<div class="xc-live xc-soon">{LOCK}COMING SOON</div>', 'upcoming': f'<div class="xc-live xc-soon">{LOCK}UPCOMING</div>',
+             'running': '<div class="xc-live"><i></i>LIVE</div>', 'ended': '<div class="xc-live xc-ended"><i></i>ENDED</div>'}[st]
+    if st == 'soon':
+        txt = [title, '<p class="xc-cs">Coming soon</p>']
+    elif st == 'upcoming':
+        txt = [title, '<div class="xc-bar beat"><i class="xc-fill"></i><i class="xc-knob"></i></div>',
+               f'<div class="xc-ends"><span>0%</span><span>{g}%</span></div>',
+               f'<div class="xc-cd" data-countdown="{p["start"]}">',
+               '  <div><b data-cd="d">--</b><span>D</span></div><div><b data-cd="h">--</b><span>H</span></div>',
+               '  <div><b data-cd="m">--</b><span>M</span></div><div><b data-cd="s">--</b><span>S</span></div>', '</div>']
+    else:
+        now = p.get('finalPct' if st == 'ended' else 'nowPct') or 0
+        txt = [title, '<div class="xc-bar"><i class="xc-fill"></i><i class="xc-knob"></i></div>',
+               f'<div class="xc-ends"><span class="now" data-x="now">{"+" if now > 0 else ""}{now:g}%</span><span>{g}%</span></div>']
+    lines = [f'<img class="xc-bg" src="assets/{p["image"]}" alt=""{lazy}>',
+             f'<img class="xc-art" src="assets/{p["image"]}" alt="Project {html.escape(n)} trophy"{lazy}>']
+    lines += ([fx] if fx else []) + ['<div class="xc-tint"></div>', badge, tier_tag(p), '<div class="xc-txt">'] + ['  ' + t for t in txt] + ['</div>']
+    return ''.join(pad + l + '\n' for l in lines)
+
+
+def fill_of(p):
+    now = p.get('finalPct' if p['stage'] == 'ended' else 'nowPct') or 0
+    return max(0, min(100, now / p['goalPct'] * 100)) if p['stage'] in ('running', 'ended') else 0
+
+
+def card(p):
+    xc, n, st = TIERS[p['tier']][1], p['name'], p['stage']
+    tail = '      <div class="xc-gloss"></div>\n      <div class="xc-sheen"></div>\n    </div>\n'
+    if st == 'soon':
+        return (f'    <!-- {n} (coming soon: not clickable, no page) -->\n'
+                f'    <div class="xc xc-grid {xc} xc-locked reveal" aria-label="Project {n}, coming soon">\n      <div class="xc-body">\n'
+                + body(p) + '      </div>\n' + tail)
+    if st == 'upcoming':
+        return (f'    <!-- {n} (upcoming, countdown) -->\n'
+                f'    <div class="xc xc-grid {xc} reveal" data-href="{page_of(p)}" role="link" tabindex="0" aria-label="Project {n} (upcoming)">\n      <div class="xc-body">\n'
+                + body(p) + '      </div>\n' + tail)
+    if st == 'running':
+        return (f'    <!-- {n} (running) -->\n'
+                f'    <div class="xc xc-grid {xc} reveal" data-href="{page_of(p)}" data-fill="{fill_of(p):.1f}" role="link" tabindex="0" aria-label="Project {n} live record">\n      <div class="xc-body">\n'
+                + body(p) + '      </div>\n' + tail)
+    now = p.get('finalPct') or 0
+    out = p.get('outcome') or ('success' if now >= p['goalPct'] else 'partial' if now > 0 else 'failed')
+    return (f'        <a class="done-item reveal" href="{page_of(p)}" aria-label="Project {n} record">\n'
+            f'          <div class="done-fit">\n'
+            f'            <div class="xc xc-mini {xc}" data-fill="{fill_of(p):.1f}">\n'
+            f'              <div class="xc-body">\n'
+            + body(p, '                ', ' loading="lazy"') +
+            f'              </div>\n'
+            f'              <div class="xc-gloss"></div>\n'
+            f'              <div class="xc-sheen"></div>\n'
+            f'            </div>\n'
+            f'          </div>\n'
+            f'          <div class="done-meta"><span class="done-out {"fail" if out == "failed" else out}"><i></i>{OUT[out]}</span></div>\n'
+            f'        </a>\n')
+
 # ---------- 1. project pages ----------
 written = []
 for p in REG:
@@ -85,7 +160,7 @@ for p in REG:
     desc = html.escape(f"Project {p['name']} by Akash FX. {desc} Goal {p['goalPct']}%, {p['dailyRisk']}% daily max risk, {stop}. A goal, not a guarantee.", quote=True)
     t = TPL
     rep = dict(NAME=html.escape(p['name']), TIER=p['tier'], XC=TIERS[p['tier']][1], THEME=TIERS[p['tier']][2], IMAGE=p['image'],
-               GOAL=str(p['goalPct']), DESC=desc, CONFIG=json.dumps(cfg, ensure_ascii=False), DATA_SCRIPTS=data,
+               GOAL=str(p['goalPct']), CARD_BODY=body(p), DESC=desc, CONFIG=json.dumps(cfg, ensure_ascii=False), DATA_SCRIPTS=data,
                ROBOTS='<meta name="robots" content="noindex">\n' if cfg['demo'] else '', **{k: str(v) for k, v in V.items()})
     for k, v in rep.items():
         t = t.replace('{{' + k + '}}', v)
@@ -106,103 +181,6 @@ for p in REG:
         t = t[:i] + f'<script>window.PROJECT_ABOUT = {json.dumps(cfg, ensure_ascii=False)};</script>\n' + t[j:]
         t = re.sub(r'project-about\.js\?v=\d+', f'project-about.js?v={V["V_ABOUT"]}', t)
         open(f, 'w', encoding='utf-8').write(t)
-
-# ---------- 2. home cards ----------
-GEM = '<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>'
-LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
-OUT = {'success': 'Goal reached', 'partial': 'Partly successful', 'failed': 'Failed'}
-
-def pics(p, lazy=''):
-    return (f'        <img class="xc-bg" src="assets/{p["image"]}" alt=""{lazy}>\n'
-            f'        <img class="xc-art" src="assets/{p["image"]}" alt="Project {p["name"]} trophy"{lazy}>\n')
-
-def tier_tag(p):
-    return f'<div class="xc-tier">{GEM}TIER {p["tierNo"]} · {p["tier"].upper()}</div>'
-
-def card(p):
-    xc, n, g = TIERS[p['tier']][1], p['name'], p['goalPct']
-    title = f'<h2>Project <span>{html.escape(n)}</span></h2>'
-    if p['stage'] == 'soon':
-        return f'''    <!-- Tier {p["tierNo"]} · {p["tier"].title()} · {n} (coming soon: not clickable, no page) -->
-    <div class="xc xc-grid {xc} xc-locked reveal" aria-label="Project {n}, coming soon">
-      <div class="xc-body">
-{pics(p)}        <div class="xc-tint"></div>
-        <div class="xc-live xc-soon">{LOCK}COMING SOON</div>
-        {tier_tag(p)}
-        <div class="xc-txt">
-          {title}
-          <p class="xc-cs">Coming soon</p>
-        </div>
-      </div>
-      <div class="xc-gloss"></div>
-      <div class="xc-sheen"></div>
-    </div>
-'''
-    if p['stage'] == 'upcoming':
-        return f'''    <!-- Tier {p["tierNo"]} · {p["tier"].title()} · {n} (upcoming, countdown) -->
-    <div class="xc xc-grid {xc} reveal" data-href="{page_of(p)}" role="link" tabindex="0" aria-label="Project {n} (upcoming)">
-      <div class="xc-body">
-{pics(p)}        <i class="xc-fx"></i>
-        <div class="xc-tint"></div>
-        <div class="xc-live xc-soon">{LOCK}UPCOMING</div>
-        {tier_tag(p)}
-        <div class="xc-txt">
-          {title}
-          <div class="xc-bar beat"><i class="xc-fill"></i><i class="xc-knob"></i></div>
-          <div class="xc-ends"><span>0%</span><span>{g}%</span></div>
-          <div class="xc-cd" data-countdown="{p["start"]}">
-            <div><b data-cd="d">--</b><span>DAYS</span></div><div><b data-cd="h">--</b><span>HRS</span></div>
-            <div><b data-cd="m">--</b><span>MIN</span></div><div><b data-cd="s">--</b><span>SEC</span></div>
-          </div>
-          <p class="xc-start">Starts {date_long(p["start"])}</p>
-        </div>
-      </div>
-      <div class="xc-gloss"></div>
-      <div class="xc-sheen"></div>
-    </div>
-'''
-    now = p.get('finalPct' if p['stage'] == 'ended' else 'nowPct') or 0
-    fill = max(0, min(100, now / g * 100))
-    nowtxt = f'{"+" if now > 0 else ""}{now:g}%'
-    if p['stage'] == 'running':
-        return f'''    <!-- Tier {p["tierNo"]} · {p["tier"].title()} · {n} (running) -->
-    <div class="xc xc-grid {xc} reveal" data-href="{page_of(p)}" data-fill="{fill:.1f}" role="link" tabindex="0" aria-label="Project {n} live record">
-      <div class="xc-body">
-{pics(p)}        <div class="xc-tint"></div>
-        <div class="xc-live"><i></i>LIVE</div>
-        <i class="xc-fx"></i>
-        {tier_tag(p)}
-        <div class="xc-txt">
-          {title}
-          <div class="xc-bar"><i class="xc-fill"></i><i class="xc-knob"></i></div>
-          <div class="xc-ends"><span class="now">{nowtxt}</span><span>{g}%</span></div>
-        </div>
-      </div>
-      <div class="xc-gloss"></div>
-      <div class="xc-sheen"></div>
-    </div>
-'''
-    out = p.get('outcome') or ('success' if now >= g else 'partial' if now > 0 else 'failed')
-    return f'''        <a class="done-item reveal" href="{page_of(p)}" aria-label="Project {n} record">
-          <div class="done-fit">
-            <div class="xc xc-mini {xc}" data-fill="{fill:.1f}">
-              <div class="xc-body">
-{pics(p, ' loading="lazy"').replace("        <img", "                <img")}                <div class="xc-tint"></div>
-                <div class="xc-live xc-ended"><i></i>ENDED</div>
-                {tier_tag(p)}
-                <div class="xc-txt">
-                  {title}
-                  <div class="xc-bar"><i class="xc-fill"></i><i class="xc-knob"></i></div>
-                  <div class="xc-ends"><span class="now">{nowtxt}</span><span>{g}%</span></div>
-                </div>
-              </div>
-              <div class="xc-gloss"></div>
-              <div class="xc-sheen"></div>
-            </div>
-          </div>
-          <div class="done-meta"><span class="done-out {"fail" if out == "failed" else out}"><i></i>{OUT[out]}</span></div>
-        </a>
-'''
 
 order = {'running': 0, 'upcoming': 1, 'soon': 2}
 row = ''.join(card(p) for p in sorted([p for p in REG if p['stage'] != 'ended'], key=lambda p: (order[p['stage']], p['tierNo'])))

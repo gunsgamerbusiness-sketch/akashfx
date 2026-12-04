@@ -565,12 +565,14 @@ a.sc:hover .sc-open svg{transform:translateX(5px)}
 html,body{overflow-x:clip}   /* hero glow and hidden popup were wider than a phone screen */
 
 /* countdown on an upcoming project card */
-.xc-cd{display:flex;gap:6px;margin-top:10px}
-.xc-cd div{flex:1;text-align:center;padding:7px 0 5px;border-radius:10px;background:rgba(11,6,20,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
-.xc-cd b{display:block;font:800 19px/1 var(--en);font-variant-numeric:tabular-nums}
-.xc-cd span{font:600 9.5px var(--en);letter-spacing:1px;color:rgba(255,255,255,.65)}
+/* card countdown: 4 equal boxes, each "27 | D" on one line, centred both ways */
+.xc-cd{display:flex;justify-content:center;gap:5px;margin-top:10px}
+.xc-cd div{flex:0 0 46px;height:46px;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:10px;
+  background:rgba(11,6,20,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+.xc-cd b{display:block;font:800 13px/1 var(--en);font-variant-numeric:tabular-nums}
+.xc-cd span{display:flex;align-items:center;gap:5px;font:700 9px/1 var(--en);color:rgba(255,255,255,.6)}
+.xc-cd span::before{content:"";width:1px;height:10px;background:rgba(255,255,255,.28)}
 .xc-ruby .xc-cd b{color:#FECDD3}
-.xc-cd{margin-top:12px}
 
 /* upcoming project page (upcoming.js) */
 .up-cd{display:flex;gap:10px;margin:2px 0 22px}
@@ -776,3 +778,14 @@ html,body{overflow-x:clip}   /* hero glow and hidden popup were wider than a pho
 .tier-gold .about-head h2 span{color:#FCD97A}.tier-ruby .about-head h2 span{color:#FB7185}.tier-emerald .about-head h2 span{color:#6EE7B7}
 .tier-silver .about-head h2 span{color:#E2E8F0}.tier-amethyst .about-head h2 span{color:#C4B5FD}
 .season.about{padding-top:10px}
+/* summary card v2 (minimal): Join sits in the head row, max drawdown under it, no "of …" texts, no date line */
+.sum .sum-head .up-join{padding:9px 14px;font-size:13px;border-radius:11px}
+.sum-side{display:flex;align-items:flex-end;gap:18px}
+.sum-goal b.neg{color:#F87171}
+.sum-dd b{font-size:19px}
+/* one skeleton on every stage: same head, same number row, Goal + Max drawdown bars, grid, footer line */
+.sum-head{min-height:38px;margin-bottom:12px}
+.sum-main{min-height:63px;justify-content:space-between}
+.sum-up .sum-main{justify-content:center}
+.sum-note,.sum-note:hover{color:var(--grey)!important;cursor:default}
+@media (max-width:480px){.sum .sum-head .up-join{padding:8px 12px;font-size:12.5px}.sum-up .sum-main{flex-direction:row}}

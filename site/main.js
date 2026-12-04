@@ -42,7 +42,7 @@ if (S1) {
 
   // ended project: max drawdown against its limit, and the peak gain
   { const dd = Math.abs(S1.stats.maxDD), lim = S1.ddLimit || 40, w = Math.min(100, dd / lim * 100).toFixed(1) + '%';
-    document.querySelectorAll('[data-s1-ddtxt]').forEach(e => e.innerHTML = `<b>−${dd}%</b> of ${lim}% limit`);
+    document.querySelectorAll('[data-s1-ddtxt]').forEach(e => e.textContent = `−${dd}%`);
     setTimeout(() => { document.querySelectorAll('[data-s1-ddbar]').forEach(e => e.style.width = w); document.querySelectorAll('[data-s1-ddknob]').forEach(e => e.style.left = w); }, 500);
     document.querySelectorAll('[data-s1-best]').forEach(e => e.textContent = '+' + S1.stats.bestDay + '%');
     document.querySelectorAll('[data-s1-peak]').forEach(e => e.textContent = '+' + Math.round(S1.stats.peakComp) + '%'); }
@@ -56,7 +56,7 @@ if (S1) {
     setTimeout(() => { f1.style.width = p.toFixed(1) + '%'; k1.style.left = p.toFixed(1) + '%'; }, 500);
     g1.querySelector('.gt-reached').innerHTML = g1.classList.contains('xc')
       ? `+${Math.round(gain)}%`
-      : `<b>+${Math.round(gain)}%</b> of ${S1.goalPct}%`;
+      : `<b>${S1.goalPct}%</b>`;
   });
 
   const sp = document.querySelector('[data-spark]');
@@ -115,28 +115,36 @@ if (S1) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // hero card alternates between the live project and the upcoming one: every 5 s a 180° 3D turn;
-  // the face is swapped while the card is edge-on, the podium pulse takes the new card's colour
-  const faces = [
-    { key: 'crown', cls: 'xc-gold', st: 'st-gold', img: card.querySelector('.xc-art').getAttribute('src'), alt: 'Project Crown trophy', label: 'Project Crown details',
-      badge: card.querySelector('.xc-live').outerHTML, txt: card.querySelector('.xc-txt').innerHTML },
-    { key: 'ruby', cls: 'xc-ruby', st: 'st-ruby', img: 'assets/ruby_trophy.jpg', alt: 'Project Ruby trophy', label: 'Project Ruby (upcoming)',
-      badge: '<div class="xc-live xc-soon"><i></i>UPCOMING</div>',
-      txt: '<h2>Project <span>Ruby</span></h2><div class="xc-bar beat"><i class="xc-fill"></i><i class="xc-knob"></i></div>' +
-           '<div class="xc-ends"><span>0%</span><span>500%</span></div><p class="xc-start">Starts 1 January 2027</p>' }
-  ];
-  new Image().src = faces[1].img;
+  // the face is swapped while the card is edge-on, the podium pulse takes the new card's colour.
+  // Each face is copied from that project's own card in the project grid (one skeleton per stage: same badge, level, bar, countdown).
+  const TCLS = /^xc-(gold|ruby|silver|amethyst)$/;
+  const faceOf = g => { const href = g.dataset.href, cls = [...g.classList].find(c => TCLS.test(c)) || '';
+    return { key: href.replace('.html', ''), href, cls, st: 'st-' + (cls ? cls.slice(3) : 'emerald'), img: g.querySelector('.xc-art').getAttribute('src'),
+             alt: g.querySelector('.xc-art').alt, label: g.getAttribute('aria-label'), fill: +g.dataset.fill || 0,
+             badge: g.querySelector('.xc-live').outerHTML, tier: (g.querySelector('.xc-tier') || {}).outerHTML || '', txt: g.querySelector('.xc-txt').innerHTML }; };
+  const grid = [...document.querySelectorAll('.season-cards .xc-grid[data-href]')];
+  const live = grid.find(g => !g.querySelector('.xc-cd')), soon = grid.find(g => g.querySelector('.xc-cd'));
+  if (!live) return;
+  const faces = [faceOf(live), ...(soon ? [faceOf(soon)] : [])];
+  faces[0].label = card.getAttribute('aria-label');          // the live face keeps the popup / page behaviour
+  if (!card.querySelector('.xc-tier')) card.querySelector('.xc-live').insertAdjacentHTML('afterend', '<div class="xc-tier"></div>');
+  if (!card.querySelector('.xc-fx')) card.querySelector('.xc-tint').insertAdjacentHTML('beforebegin', '<i class="xc-fx"></i>');
+  faces.forEach(f => { new Image().src = f.img; });
   let face = 0, flipT0 = -1, swapped = false, hover = false;
   card.addEventListener('pointerenter', () => hover = true); card.addEventListener('pointerleave', () => hover = false);
   const setFace = i => {
-    const f = faces[i], o = faces[1 - i];
-    face = i; card.dataset.face = f.key; card.classList.replace(o.cls, f.cls);
-    stage.classList.remove(o.st); stage.classList.add(f.st);
+    const f = faces[i];
+    faces.forEach(o => { if (o.cls) card.classList.remove(o.cls); stage.classList.remove(o.st); });
+    face = i; card.dataset.face = f.key; if (f.cls) card.classList.add(f.cls); stage.classList.add(f.st);
     card.querySelectorAll('.xc-bg, .xc-art').forEach(im => im.src = f.img); card.querySelector('.xc-art').alt = f.alt;
-    card.querySelector('.xc-live').outerHTML = f.badge; card.querySelector('.xc-txt').innerHTML = f.txt;
+    card.querySelector('.xc-live').outerHTML = f.badge; card.querySelector('.xc-tier').outerHTML = f.tier || '<div class="xc-tier" hidden></div>';
+    card.querySelector('.xc-txt').innerHTML = f.txt;
     card.setAttribute('aria-label', f.label);
-    if (f.key === 'crown') { card.querySelector('.xc-fill').style.width = pct + '%'; card.querySelector('.xc-knob').style.left = pct + '%'; }
+    const w = (i === 0 ? pct : f.fill) + '%'; card.querySelector('.xc-fill').style.width = w; card.querySelector('.xc-knob').style.left = w;
+    document.dispatchEvent(new Event('afx:countdown'));       // a countdown face ticks at once (no "--")
   };
-  if (!still) setInterval(() => { if (flipT0 < 0 && !hover && !document.hidden && !document.body.classList.contains('xm-on')) { flipT0 = performance.now(); swapped = false; } }, 5000);
+  setFace(0);
+  if (!still && faces.length > 1) setInterval(() => { if (flipT0 < 0 && !hover && !document.hidden && !document.body.classList.contains('xm-on')) { flipT0 = performance.now(); swapped = false; } }, 5000);
   const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
   const flipAngle = now => {
     if (flipT0 < 0) return 0;
@@ -145,10 +153,10 @@ if (S1) {
     if (p >= 1) { flipT0 = -1; return 0; }
     return a < 90 ? a : a - 180;                     // one continuous half turn: 0 → 90, swap, -90 → 0
   };
-  // a click on the Ruby face opens the Ruby page instead of the Crown popup
-  card.addEventListener('click', e => { if (card.dataset.face === 'ruby') { e.stopImmediatePropagation(); location.href = 'ruby.html'; } }, true);
-  card.addEventListener('keydown', e => { if (card.dataset.face === 'ruby' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopImmediatePropagation(); location.href = 'ruby.html'; } }, true);
-  card.dataset.face = 'crown';
+  // a click on the upcoming face opens that project's page instead of the live popup
+  const goSoon = () => { const f = faces[face]; if (face > 0) { location.href = f.href; return true; } return false; };
+  card.addEventListener('click', e => { if (goSoon()) e.stopImmediatePropagation(); }, true);
+  card.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && face > 0) { e.preventDefault(); e.stopImmediatePropagation(); goSoon(); } }, true);
 
   (function tick(t) {
     tx += (mx - tx) * .06; ty += (my - ty) * .06; const s = still ? 0 : (t || 0) / 1000;
@@ -266,6 +274,18 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   size(); if ('ResizeObserver' in window) new ResizeObserver(size).observe(document.querySelector('.done-row')); else addEventListener('resize', size);
 })();
 
+// project grid: each card is the 300x415 design zoomed to its column, so every gap and the picture crop scale together
+(() => {
+  const row = document.querySelector('.season-cards'); if (!row) return;
+  const cards = [...row.querySelectorAll('.xc.xc-grid')];
+  const size = () => cards.forEach(c => {
+    c.classList.remove('xc-z'); c.style.zoom = '';                 // measure the column width the layout gives it
+    const w = c.getBoundingClientRect().width;
+    c.classList.add('xc-z'); c.style.zoom = (w / 300).toFixed(4);
+  });
+  size(); if ('ResizeObserver' in window) new ResizeObserver(size).observe(row); else addEventListener('resize', size);
+})();
+
 // project cards that open their own page (data-href): Gold, Ruby, Amethyst demos and the Completed cards
 document.querySelectorAll('[data-href]').forEach(c => {
   const go = () => { location.href = c.dataset.href; };
@@ -281,14 +301,13 @@ setTimeout(() => document.querySelectorAll('.xc[data-fill]').forEach(c => {
 
 /* countdown on upcoming project cards: data-countdown="ISO time" */
 (function () {
-  const els = document.querySelectorAll('[data-countdown]');
-  if (!els.length) return;
+  if (!document.querySelector('[data-countdown]')) return;
   const p2 = n => String(n).padStart(2, '0');
-  const tick = () => els.forEach(el => {
+  const tick = () => document.querySelectorAll('[data-countdown]').forEach(el => {
     let t = Math.max(0, Math.floor((new Date(el.dataset.countdown) - Date.now()) / 1000));
     const d = Math.floor(t / 86400); t %= 86400;
     const v = { d: String(d), h: p2(Math.floor(t / 3600)), m: p2(Math.floor(t % 3600 / 60)), s: p2(t % 60) };
     el.querySelectorAll('[data-cd]').forEach(b => { if (b.textContent !== v[b.dataset.cd]) b.textContent = v[b.dataset.cd]; });
   });
-  tick(); setInterval(tick, 1000);
+  tick(); setInterval(tick, 1000); document.addEventListener('afx:countdown', tick);
 })();
