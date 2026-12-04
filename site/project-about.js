@@ -44,7 +44,7 @@
   const ab = document.createElement('section');
   ab.className = 'up-details about'; ab.id = 'about';
   ab.innerHTML = `
-    <div class="about-head"><p>About</p><h2>Project <span>${P.name}</span></h2></div>
+    <div class="about-head"><p>About</p><h2>${P.support ? `<span>${P.name}</span> ${P.support}` : `Project <span>${P.name}</span>`}</h2></div>
     <div class="up-grid">
       <section class="glass up-c up-goal"><h3>Goal &amp; Target</h3><p class="up-big"><b>${goal}%</b> Return</p>${goalTxt}</section>
       <section class="glass up-c up-rules"><h3>Rules &amp; Risk Management</h3>

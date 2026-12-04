@@ -422,3 +422,7 @@ body.xm-on .xh-stage{opacity:0}
 .st-silver .xh-podium :is(.p1,.p2,.wave){background:conic-gradient(from var(--pa),#94A3B8,#F8FAFC,#CBD5E1,#E2E8F0,#FFFFFF,#64748B,#94A3B8);filter:drop-shadow(0 0 6px rgba(226,232,240,.85)) drop-shadow(0 0 18px rgba(203,213,225,.5)) drop-shadow(0 0 28px rgba(248,250,252,.35))}
 .st-silver .xh-podium .glow{background:radial-gradient(ellipse,rgba(226,232,240,.6),rgba(148,163,184,.3) 55%,transparent 72%)}
 .xh-stage.st-silver::before{background:radial-gradient(circle,rgba(226,232,240,.1),transparent 65%)}
+/* season-2 title (user, 2026-12-04): the project name stays big on top, its own support word (e.g. DRAGON) small below,
+   in the slot where "PROJECT" normally sits */
+.xc-txt h2.t-s2{flex-direction:column}
+.xc-txt h2.t-s2 span{order:-1}

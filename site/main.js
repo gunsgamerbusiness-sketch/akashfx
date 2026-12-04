@@ -14,7 +14,7 @@ const CONFIG = {
   },
   season2: {
     start: "2026-12-07", // Season 2 Day 1 (YYYY-MM-DD); the Day counter on the card updates itself
-    page: "crown.html",  // Project Crown page; the Crown cards open it (empty = show the old popup instead)
+    page: "gold.html",  // Project Gold page; the Gold cards open it (empty = show the old popup instead)
   },
 };
 /* ============================ */
@@ -25,7 +25,7 @@ document.querySelectorAll('[data-link]').forEach(a => {
 });
 // Join buttons: open the support chat with the message pre-filled (t.me/<user>?text=...)
 document.querySelectorAll('[data-join]').forEach(a => {
-  const u = CONFIG.links.support, msg = CONFIG.join[a.dataset.join || 'crown'] || CONFIG.join.crown;
+  const u = CONFIG.links.support, msg = CONFIG.join[a.dataset.join || 'gold'] || CONFIG.join.gold;
   if (!u) { a.removeAttribute('href'); a.title = 'Support link coming soon'; return; }
   a.href = `https://t.me/${u}?text=${encodeURIComponent(msg)}`; a.target = '_blank'; a.rel = 'noopener';
 });

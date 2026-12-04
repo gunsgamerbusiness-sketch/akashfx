@@ -2,9 +2,8 @@
   "_help": "ONE entry per project. Edit here, then run build_projects.py (it writes the project pages, the home cards and the publish list). Tier is picked automatically from dailyRisk / maxDD / oneLoss. stage: soon | upcoming | running | ended. See PROJECT_TEMPLATE.md.",
   "projects": [
     {
-      "key": "crown",
-      "name": "Crown",
-      "season": "Season 2",
+      "key": "gold",
+      "name": "Gold",
       "stage": "upcoming",
       "image": "season3_gold.jpg",
       "start": "2026-12-07T00:00:00+06:00",
@@ -18,7 +17,7 @@
       "myfxbook": "https://www.myfxbook.com/members/AkashFx11/project-crown/12348138",
       "nowPct": 0,
       "hero": true,
-      "data": "data/crown.js",
+      "data": "data/gold.js",
       "myfxbookId": "12348138",
       "tierAuto": "gold"
     },
@@ -57,7 +56,7 @@
       "tierAuto": "amethyst"
     },
     {
-      "key": "emerald",
+      "key": "emerald-dragon",
       "name": "Emerald",
       "stage": "soon",
       "image": "emerald_dragon.jpg",
@@ -68,12 +67,12 @@
       "length": "Short sprint",
       "tierAuto": "emerald",
       "imageZoom": 108,
-      "imageAspect": "848/1264"
+      "imageAspect": "848/1264",
+      "support": "Dragon"
     },
     {
-      "key": "nova",
-      "name": "Nova",
-      "season": "Season 1",
+      "key": "emerald",
+      "name": "Emerald",
       "stage": "ended",
       "image": "nova_trophy.jpg",
       "start": "2026-01-23T00:00:00+06:00",
@@ -86,9 +85,9 @@
       "minInvest": 10,
       "end": "2026-03-13",
       "tierAuto": "emerald",
-      "data": "data/nova.js",
-      "closingTitle": "কেন Project Nova থামাতে হলো",
-      "closing": "Day 33 পর্যন্ত Project Nova পরিকল্পনা অনুযায়ী এগোচ্ছিল। এরপর দুটি কারণে project থামাতে হয়।<br><br><b>1. Market-এর অস্থিরতা:</b> Iran, Israel ও USA-র conflict শুরু হওয়ার পর market হঠাৎ unpredictable হয়ে যায়। কোনো সংকেত ছাড়াই বড় move আসছিল, আর এমন market-এ আমাদের strategy স্বাভাবিকভাবে কাজ করছিল না। শেষের দিনগুলোর loss এখান থেকেই।<br><br><b>2. Broker-এর সিদ্ধান্ত:</b> এই সময়েই Exness আমাদের region-এ (Dubai সহ আশেপাশের কয়েকটি দেশে) copy trading service বন্ধ করে দেয়, তাই project আর continue করা সম্ভব হয়নি।<br><br>Goal-এ পৌঁছানো যায়নি, তবে Project Nova শেষ হয়েছে profit-এ: মোট <b class=\"cn-gain\">+442.4%</b> compounded gain।"
+      "data": "data/emerald.js",
+      "closingTitle": "কেন Project Emerald থামাতে হলো",
+      "closing": "Day 33 পর্যন্ত Project Emerald পরিকল্পনা অনুযায়ী এগোচ্ছিল। এরপর দুটি কারণে project থামাতে হয়।<br><br><b>1. Market-এর অস্থিরতা:</b> Iran, Israel ও USA-র conflict শুরু হওয়ার পর market হঠাৎ unpredictable হয়ে যায়। কোনো সংকেত ছাড়াই বড় move আসছিল, আর এমন market-এ আমাদের strategy স্বাভাবিকভাবে কাজ করছিল না। শেষের দিনগুলোর loss এখান থেকেই।<br><br><b>2. Broker-এর সিদ্ধান্ত:</b> এই সময়েই Exness আমাদের region-এ (Dubai সহ আশেপাশের কয়েকটি দেশে) copy trading service বন্ধ করে দেয়, তাই project আর continue করা সম্ভব হয়নি।<br><br>Goal-এ পৌঁছানো যায়নি, তবে Project Emerald শেষ হয়েছে profit-এ: মোট <b class=\"cn-gain\">+442.4%</b> compounded gain।"
     }
   ]
 }

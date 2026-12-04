@@ -7,7 +7,7 @@ window.AFX_DATA = {
   /* ===== Season 2 · Project Crown: UPDATE "nowPct" with the real total return (%) =====
      The hero card bar, the "now" labels, the popup and the season card all read it. */
   season2: {
-    name: "Project Crown",
+    name: "Project Gold",
     start: "2026-12-07",
     goalPct: 1000,
     nowPct: 0,             // ⚠️ real current return in % (e.g. 12.5); 0 until you send it

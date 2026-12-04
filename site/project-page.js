@@ -90,7 +90,7 @@
     </div>`;
   $('[data-banner]').innerHTML = `
     <div class="th-tags">${tags}${tierPill}</div>
-    <h1>Project <span>${P.name}</span></h1>
+    ${P.support ? `<h1 class="t-s2"><span>${P.name}</span>${P.support}</h1>` : `<h1>Project <span>${P.name}</span></h1>`}
     <p class="th-lead">${lead}</p>${card}`;
   setTimeout(() => {
     $$('[data-gi]').forEach(e => e.style.width = goalW + '%'); $$('[data-gk]').forEach(e => e.style.left = goalW + '%');

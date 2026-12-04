@@ -21,7 +21,7 @@ for _p in REG:   # start date reached: the project is running (the 3-hourly buil
     if _p['stage'] == 'upcoming' and _p.get('start') and _dt.fromisoformat(_p['start']) <= _dt.now(_tz.utc):
         _p['stage'] = 'running'
 TPL = open(os.path.join(HERE, 'templates', 'project.html'), encoding='utf-8').read()
-V = dict(V_STYLE=41, V_HERO=55, V_TIERHERO=47, V_THEMES=2, V_MAIN=42, V_PROJECT=9, V_PAGE=15, V_ABOUT=8)
+V = dict(V_STYLE=41, V_HERO=56, V_TIERHERO=47, V_THEMES=2, V_MAIN=43, V_PROJECT=9, V_PAGE=16, V_ABOUT=9)
 
 TIERS = {  # name: (number, card class, theme colour)
     'silver': (1, 'xc-silver', '#0A0C10'), 'gold': (2, 'xc-gold', '#0A0804'), 'emerald': (3, '', '#050B08'),
@@ -48,6 +48,18 @@ def date_long(iso):
     from datetime import datetime
     d = datetime.fromisoformat(iso)
     return f'{d.day} {d.strftime("%B %Y")}'
+
+def full_name(p):
+    """'Project Gold'; a season-2 project carries its own support word instead: 'Emerald Dragon'"""
+    return f"{p['name']} {p['support']}" if p.get('support') else f"Project {p['name']}"
+
+
+def title_html(p, tag='h2'):
+    """Card / page title: the support word small, the project name big. 'Project' sits above the name;
+    a season-2 support word (e.g. Dragon) sits below it (user, 2026-12-04)."""
+    n = f'<span>{html.escape(p["name"])}</span>'
+    return f'<{tag} class="t-s2">{n}{html.escape(p["support"])}</{tag}>' if p.get('support') else f'<{tag}>Project {n}</{tag}>'
+
 
 def page_of(p):
     return p.get('page') or f"{p['key']}.html"
@@ -85,7 +97,7 @@ def body(p, pad='        ', lazy='', cd=True):
     """Inside of a project card (xc-body): ONE skeleton per stage, used by every card of that stage:
     home grid, Completed row, hero (main.js copies the grid card) and the floating card on the project page."""
     n, g, st = p['name'], p['goalPct'], p['stage']
-    title = f'<h2>Project <span>{html.escape(n)}</span></h2>'
+    title = title_html(p)
     fx = '<i class="xc-fx"></i>' if st in ('upcoming', 'running') else ''
     badge = {'soon': f'<div class="xc-live xc-soon">{LOCK}COMING SOON</div>', 'upcoming': f'<div class="xc-live xc-soon">{LOCK}UPCOMING</div>',
              'running': '<div class="xc-live"><i></i>LIVE</div>', 'ended': '<div class="xc-live xc-ended"><i></i>ENDED</div>'}[st]
@@ -103,7 +115,7 @@ def body(p, pad='        ', lazy='', cd=True):
         txt = [title, '<div class="xc-bar"><i class="xc-fill"></i><i class="xc-knob"></i></div>',
                f'<div class="xc-ends"><span class="now" data-x="now">{pfmt(now)}</span><span>{g}%</span></div>']
     lines = [f'<img class="xc-bg" src="assets/{p["image"]}" alt=""{lazy}>',
-             f'<img class="xc-art" src="assets/{p["image"]}" alt="Project {html.escape(n)} trophy"{lazy}'
+             f'<img class="xc-art" src="assets/{p["image"]}" alt="{html.escape(full_name(p))} trophy"{lazy}'
              + art_style(p) + '>']
     lines += ([fx] if fx else []) + ['<div class="xc-tint"></div>', badge, tier_tag(p), '<div class="xc-txt">'] + ['  ' + t for t in txt] + ['</div>']
     return ''.join(pad + l + '\n' for l in lines)
@@ -132,19 +144,19 @@ def card(p):
     tail = '      <div class="xc-gloss"></div>\n      <div class="xc-sheen"></div>\n    </div>\n'
     if st == 'soon':
         return (f'    <!-- {n} (coming soon: not clickable, no page) -->\n'
-                f'    <div class="xc xc-grid {xc} xc-locked reveal" aria-label="Project {n}, coming soon">\n      <div class="xc-body">\n'
+                f'    <div class="xc xc-grid {xc} xc-locked reveal" aria-label="{full_name(p)}, coming soon">\n      <div class="xc-body">\n'
                 + body(p) + '      </div>\n' + tail)
     if st == 'upcoming':
         return (f'    <!-- {n} (upcoming, countdown) -->\n'
-                f'    <div class="xc xc-grid {xc} reveal" data-href="{page_of(p)}" data-start="{p["start"]}" role="link" tabindex="0" aria-label="Project {n} (upcoming)">\n      <div class="xc-body">\n'
+                f'    <div class="xc xc-grid {xc} reveal" data-href="{page_of(p)}" data-start="{p["start"]}" role="link" tabindex="0" aria-label="{full_name(p)} (upcoming)">\n      <div class="xc-body">\n'
                 + body(p) + '      </div>\n' + tail)
     if st == 'running':
         return (f'    <!-- {n} (running) -->\n'
-                f'    <div class="xc xc-grid {xc} reveal" data-href="{page_of(p)}" data-fill="{fill_of(p):.1f}" role="link" tabindex="0" aria-label="Project {n} live record">\n      <div class="xc-body">\n'
+                f'    <div class="xc xc-grid {xc} reveal" data-href="{page_of(p)}" data-fill="{fill_of(p):.1f}" role="link" tabindex="0" aria-label="{full_name(p)} live record">\n      <div class="xc-body">\n'
                 + body(p) + '      </div>\n' + tail)
     now = p.get('finalPct') or 0
     out = p.get('outcome') or ('success' if now >= p['goalPct'] else 'partial' if now > 0 else 'failed')
-    return (f'        <a class="done-item reveal" href="{page_of(p)}" aria-label="Project {n} record">\n'
+    return (f'        <a class="done-item reveal" href="{page_of(p)}" aria-label="{full_name(p)} record">\n'
             f'          <div class="done-fit">\n'
             f'            <div class="xc xc-mini {xc}" data-fill="{fill_of(p):.1f}">\n'
             f'              <div class="xc-body">\n'
@@ -162,7 +174,7 @@ written = []
 for p in REG:
     if p['stage'] == 'soon' or p.get('page'):
         continue
-    cfg = {k: p.get(k) for k in ('key', 'name', 'tier', 'tierNo', 'season', 'stage', 'start', 'goalPct', 'dailyRisk', 'maxDD', 'oneLoss',
+    cfg = {k: p.get(k) for k in ('key', 'name', 'tier', 'tierNo', 'season', 'support', 'stage', 'start', 'goalPct', 'dailyRisk', 'maxDD', 'oneLoss',
                                  'minInvest', 'length', 'joinUrl', 'myfxbook', 'outcome', 'closing', 'closingTitle', 'lead', 'end')}
     cfg['demo'] = p.get('data') == 'demo'
     data = ''
@@ -194,7 +206,7 @@ for p in REG:
     f = os.path.join(SITE, p['page']); t = open(f, encoding='utf-8').read()
     a, b = '<!-- PROJECT_CFG (written by build_projects.py from projects.json) -->\n', '<!-- /PROJECT_CFG -->'
     if a in t:
-        cfg = {k: p.get(k) for k in ('key', 'name', 'tier', 'tierNo', 'season', 'stage', 'start', 'end', 'goalPct', 'dailyRisk', 'maxDD',
+        cfg = {k: p.get(k) for k in ('key', 'name', 'tier', 'tierNo', 'season', 'support', 'stage', 'start', 'end', 'goalPct', 'dailyRisk', 'maxDD',
                                      'oneLoss', 'minInvest', 'length', 'joinUrl', 'myfxbook', 'outcome')}
         i, j = t.index(a) + len(a), t.index(b)
         t = t[:i] + f'<script>window.PROJECT_ABOUT = {json.dumps(cfg, ensure_ascii=False)};</script>\n' + t[j:]
@@ -221,6 +233,14 @@ if hero:
     d = re.sub(r'(nowPct:\s*)[-\d.]+', lambda m: m.group(1) + str(hero.get('nowPct') or 0), d, count=1)
     open(os.path.join(SITE, 'data.js'), 'w', encoding='utf-8').write(d)
 pages = ['index.html'] + [page_of(p) for p in REG if p['stage'] != 'soon']
+# old page names (before the tier names, 2026-12-04) forward to the new pages
+REDIRECTS = {'crown.html': 'gold.html', 'nova.html': 'emerald.html'}
+for old, new in REDIRECTS.items():
+    open(os.path.join(SITE, old), 'w', encoding='utf-8').write(
+        f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Akash FX</title>'
+        f'<link rel="canonical" href="https://akashfx.com/{new}"><meta name="robots" content="noindex">'
+        f'<meta http-equiv="refresh" content="0; url={new}"></head><body><a href="{new}">Continue</a></body></html>\n')
+pages += list(REDIRECTS)
 json.dump(pages, open(os.path.join(HERE, 'pages.json'), 'w'), indent=1)
 print('tiers:', ', '.join(f"{p['name']}={p['tier']}" for p in REG))
 print('pages written:', ', '.join(written) or '-')
