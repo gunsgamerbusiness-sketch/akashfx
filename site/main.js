@@ -172,15 +172,12 @@ if (S1) {
     requestAnimationFrame(tick);
   })();
 
-  const m = document.getElementById('xm');
-  const open = () => { if (CONFIG.season2.page) { location.href = CONFIG.season2.page; return; } m.classList.add('open'); document.body.classList.add('xm-on'); }, close = () => { m.classList.remove('open'); document.body.classList.remove('xm-on'); };
+  // the hero card opens the page of the project on its current face (the old details popup was removed, 2026-12-04)
+  const open = () => { location.href = (faces[face] && faces[face].href) || CONFIG.season2.page || '#seasons'; };
   [card, ...document.querySelectorAll('[data-xc-open]')].forEach(c => {
     c.addEventListener('click', open);
     c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
-  m.querySelector('.xm-x').addEventListener('click', close);
-  m.addEventListener('click', e => { if (e.target === m) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 })();
 
 // reveal on scroll
