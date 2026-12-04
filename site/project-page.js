@@ -148,7 +148,7 @@
   const disc = $('[data-disclaimer]');
   if (disc && stage !== 'upcoming') {
     disc.textContent = (P.demo ? 'Demo page: all figures are randomly generated placeholders. ' : '') +
-      'Gain is shown compounded (time-weighted), the way the broker and Myfxbook report it, so profit withdrawals do not change the %; dollar amounts appear only in the trading record.';
+      'Gain is shown compounded (time-weighted), the way the broker and Myfxbook report it, so profit withdrawals do not change the %. Every result on this site is shown in %.';
     disc.hidden = false;
   }
 })();

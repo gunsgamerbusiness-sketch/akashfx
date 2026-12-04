@@ -28,7 +28,7 @@ jobs:
           MYFXBOOK_EMAIL: ${{ secrets.MYFXBOOK_EMAIL }}
           MYFXBOOK_PASSWORD: ${{ secrets.MYFXBOOK_PASSWORD }}
         run: |
-          keys=$(python -I -c "import json; print(' '.join(p['key'] for p in json.load(open('projects.json'))['projects'] if p['stage'] == 'running' and p.get('myfxbookId')))")
+          keys=$(python -I -c "import json, datetime as d; now = d.datetime.now(d.timezone.utc); print(' '.join(p['key'] for p in json.load(open('projects.json'))['projects'] if p.get('myfxbookId') and (p['stage'] == 'running' or (p['stage'] == 'upcoming' and d.datetime.fromisoformat(p['start']) <= now))))")
           for k in $keys; do
             python -I myfxbook_sync.py "$k" || echo "::warning::Myfxbook sync failed for $k; publishing the last saved data"
           done

@@ -29,6 +29,13 @@
     idx = g != null ? 1 + g / 100 : idx * (1 + p / 100); peak = Math.max(peak, idx); mdd = Math.min(mdd, idx / peak - 1);
     return { n: i + 1, key: k, date: new Date(k + 'T00:00:00'), trades: tr, profit, pct: p, comp: (idx - 1) * 100, running: k === X.running };
   });
+  // No money on the site (user, 2026-12-04): every trade is shown as % of the balance the day started with.
+  // That balance = the day's money result ÷ the day's %; so the trade %s of a day add up to the day's %.
+  let dayBal = X.startBalance || 100;
+  days.forEach(d => {
+    if (Math.abs(d.pct) > 1e-6 && d.profit !== 0 && Math.sign(d.profit) === Math.sign(d.pct)) dayBal = d.profit / (d.pct / 100);
+    d.trades.forEach(t => { t.pct = t.profit / dayBal * 100; });
+  });
   const last = days[days.length - 1], now = last.comp;
   const green = days.filter(d => d.profit > 0).length, allTrades = X.trades.length;
   const tradeWins = X.trades.filter(t => t.profit > 0).length;
@@ -108,7 +115,7 @@
   const tradeRows = d => d.trades.map((t, i) => `
       <div class="tr-row"><span class="t-n">${i + 1}</span><span class="t-time">${hm(t.open)}–${hm(t.close)}</span><span class="t-sym">${t.sym}</span>
         <span><em class="side ${t.side}">${t.side.toUpperCase()}</em></span><span class="t-num">${t.lots.toFixed(2)}</span>
-        <span class="t-num t-px">${t.openPrice} → ${t.closePrice}</span><span class="t-num ${cls(t.profit)}">${usd(t.profit)}</span></div>`).join('');
+        <span class="t-num t-px">${t.openPrice} → ${t.closePrice}</span><span class="t-num ${cls(t.pct)}">${pct(t.pct, 2)}</span></div>`).join('');
   const fullDay = d => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   function renderHist() {
     list.innerHTML = newest.slice(0, shown).map(d => `
@@ -117,11 +124,11 @@
           <span class="hd-n">Day ${d.n}${d.running ? ' <i class="hd-live">TODAY</i>' : ''}</span>
           <span class="hd-full">${fullDay(d.date)}</span>
           <span class="hd-pct ${cls(d.pct)}">${pct(d.pct)}</span>
-          <span class="hd-usd ${cls(d.profit)}">${usd(d.profit)}</span>
+          <span class="hd-usd">${d.trades.length} ${d.trades.length === 1 ? 'trade' : 'trades'}</span>
           <span class="hd-arrow"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
         </button>
         <div class="hd-body"><div class="hd-inner">
-          <div class="tr-row tr-head"><span>#</span><span class="t-time">Time</span><span>Symbol</span><span>Side</span><span class="t-num">Lots</span><span class="t-num t-px">Open → Close</span><span class="t-num">Profit</span></div>
+          <div class="tr-row tr-head"><span>#</span><span class="t-time">Time</span><span>Symbol</span><span>Side</span><span class="t-num">Lots</span><span class="t-num t-px">Open → Close</span><span class="t-num">Result</span></div>
           ${tradeRows(d)}
         </div></div>
       </div>`).join('');
@@ -140,9 +147,9 @@
   let mi = months.length - 1; const byKey = Object.fromEntries(days.map(d => [d.key, d]));
   function renderCal() {
     const m = months[mi], yr = Math.floor(m / 12), mo = m % 12, first = new Date(yr, mo, 1), daysIn = new Date(yr, mo + 1, 0).getDate();
-    const inM = days.filter(d => d.date.getFullYear() === yr && d.date.getMonth() === mo), sum = inM.reduce((a, d) => a + d.profit, 0);
+    const inM = days.filter(d => d.date.getFullYear() === yr && d.date.getMonth() === mo), sum = (inM.reduce((a, d) => a * (1 + d.pct / 100), 1) - 1) * 100;   // month = compounded %
     $('[data-cal-month]').textContent = first.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
-    $('[data-cal-sum]').innerHTML = `<i class="${cls(sum)}">${usd(sum)}</i> · ${inM.length} days · ${inM.reduce((a, d) => a + d.trades.length, 0)} trades`;
+    $('[data-cal-sum]').innerHTML = `<i class="${cls(sum)}">${pct(sum, 2)}</i> · ${inM.length} days · ${inM.reduce((a, d) => a + d.trades.length, 0)} trades`;
     let h = ''; for (let i = 0; i < (first.getDay() + 6) % 7; i++) h += '<div class="cal-cell empty"></div>';
     for (let day = 1; day <= daysIn; day++) {
       const dt = new Date(yr, mo, day), k = `${yr}-${String(mo + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`, r = byKey[k], wk = dt.getDay() === 0 || dt.getDay() === 6;

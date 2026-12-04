@@ -13,7 +13,7 @@ const CONFIG = {
     amethyst: "Hi 👋\nআমি Project Amethyst-এ join করতে চাই, আমি অনেক interested 🚀\nকিভাবে join করবো, step by step একটু guide করবেন please? 🙏\nThank you! 😊",
   },
   season2: {
-    start: "2026-12-02", // Season 2 Day 1 (YYYY-MM-DD); the Day counter on the card updates itself
+    start: "2026-12-07", // Season 2 Day 1 (YYYY-MM-DD); the Day counter on the card updates itself
     page: "crown.html",  // Project Crown page; the Crown cards open it (empty = show the old popup instead)
   },
 };
@@ -125,11 +125,13 @@ if (S1) {
              txt: (t => { t.querySelectorAll('.xc-cd').forEach(e => e.remove()); return t.innerHTML; })(g.querySelector('.xc-txt').cloneNode(true)) }; };   // floating card: no countdown
   const grid = [...document.querySelectorAll('.season-cards .xc-grid[data-href]')];
   const live = grid.find(g => !g.dataset.start);
-  // second face = the upcoming project that starts first (upcoming grid cards carry data-start)
-  const soon = grid.filter(g => g.dataset.start).sort((a, b) => new Date(a.dataset.start) - new Date(b.dataset.start))[0];
-  if (!live) return;
-  const faces = [faceOf(live), ...(soon ? [faceOf(soon)] : [])];
-  faces[0].label = card.getAttribute('aria-label');          // the live face keeps the popup / page behaviour
+  // upcoming projects by start date (upcoming grid cards carry data-start)
+  const ups = grid.filter(g => g.dataset.start).sort((a, b) => new Date(a.dataset.start) - new Date(b.dataset.start));
+  // faces: live project + the upcoming one that starts first; with nothing live yet: the first two upcoming projects
+  const picks = live ? [live, ups[0]] : [ups[0], ups[1]];
+  if (!picks[0]) return;
+  const faces = picks.filter(Boolean).map(faceOf);
+  if (live) faces[0].label = card.getAttribute('aria-label');  // the live face keeps the popup / page behaviour
   if (!card.querySelector('.xc-tier')) card.querySelector('.xc-live').insertAdjacentHTML('afterend', '<div class="xc-tier"></div>');
   if (!card.querySelector('.xc-fx')) card.querySelector('.xc-tint').insertAdjacentHTML('beforebegin', '<i class="xc-fx"></i>');
   faces.forEach(f => { new Image().src = f.img; });
@@ -143,7 +145,7 @@ if (S1) {
     card.querySelector('.xc-live').outerHTML = f.badge; card.querySelector('.xc-tier').outerHTML = f.tier || '<div class="xc-tier" hidden></div>';
     card.querySelector('.xc-txt').innerHTML = f.txt;
     card.setAttribute('aria-label', f.label);
-    const w = (i === 0 ? pct : f.fill) + '%'; card.querySelector('.xc-fill').style.width = w; card.querySelector('.xc-knob').style.left = w;
+    const w = (live && i === 0 ? pct : f.fill) + '%'; card.querySelector('.xc-fill').style.width = w; card.querySelector('.xc-knob').style.left = w;
     document.dispatchEvent(new Event('afx:countdown'));       // a countdown face ticks at once (no "--")
   };
   setFace(0);
@@ -157,9 +159,9 @@ if (S1) {
     return a < 90 ? a : a - 180;                     // one continuous half turn: 0 → 90, swap, -90 → 0
   };
   // a click on the upcoming face opens that project's page instead of the live popup
-  const goSoon = () => { const f = faces[face]; if (face > 0) { location.href = f.href; return true; } return false; };
+  const goSoon = () => { const f = faces[face]; if (face > 0 || !live) { location.href = f.href; return true; } return false; };
   card.addEventListener('click', e => { if (goSoon()) e.stopImmediatePropagation(); }, true);
-  card.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && face > 0) { e.preventDefault(); e.stopImmediatePropagation(); goSoon(); } }, true);
+  card.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && (face > 0 || !live)) { e.preventDefault(); e.stopImmediatePropagation(); goSoon(); } }, true);
 
   (function tick(t) {
     tx += (mx - tx) * .06; ty += (my - ty) * .06; const s = still ? 0 : (t || 0) / 1000;

@@ -8,9 +8,9 @@ window.AFX_DATA = {
      The hero card bar, the "now" labels, the popup and the season card all read it. */
   season2: {
     name: "Project Crown",
-    start: "2026-12-02",
+    start: "2026-12-07",
     goalPct: 1000,
-    nowPct: 0.51,             // ⚠️ real current return in % (e.g. 12.5); 0 until you send it
+    nowPct: 0,             // ⚠️ real current return in % (e.g. 12.5); 0 until you send it
   },
   season1: {
     start: "2026-01-23",      // real Day 1 (Fri), verified against the Exness summary: Jan 23 – Feb 12 bars = days 1–15, net $566.94
