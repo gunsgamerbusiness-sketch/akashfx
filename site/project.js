@@ -115,7 +115,7 @@
   const tradeRows = d => d.trades.map((t, i) => `
       <div class="tr-row"><span class="t-n">${i + 1}</span><span class="t-time">${hm(t.open)}–${hm(t.close)}</span><span class="t-sym">${t.sym}</span>
         <span><em class="side ${t.side}">${t.side.toUpperCase()}</em></span><span class="t-num">${t.lots.toFixed(2)}</span>
-        <span class="t-num t-px">${t.openPrice} → ${t.closePrice}</span><span class="t-num ${cls(t.pct)}">${pct(t.pct, 2)}</span></div>`).join('');
+        <span class="t-num t-px">${t.openPrice}</span><span class="t-num t-px">${t.closePrice}</span><span class="t-num ${cls(t.pct)}">${pct(t.pct, 2)}</span></div>`).join('');
   const fullDay = d => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   function renderHist() {
     list.innerHTML = newest.slice(0, shown).map(d => `
@@ -124,11 +124,10 @@
           <span class="hd-n">Day ${d.n}${d.running ? ' <i class="hd-live">TODAY</i>' : ''}</span>
           <span class="hd-full">${fullDay(d.date)}</span>
           <span class="hd-pct ${cls(d.pct)}">${pct(d.pct)}</span>
-          <span class="hd-usd">${d.trades.length} ${d.trades.length === 1 ? 'trade' : 'trades'}</span>
           <span class="hd-arrow"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
         </button>
         <div class="hd-body"><div class="hd-inner">
-          <div class="tr-row tr-head"><span>#</span><span class="t-time">Time</span><span>Symbol</span><span>Side</span><span class="t-num">Lots</span><span class="t-num t-px">Open → Close</span><span class="t-num">Result</span></div>
+          <div class="tr-row tr-head"><span>#</span><span class="t-time">Time</span><span>Symbol</span><span>Side</span><span class="t-num">Lots</span><span class="t-num t-px">Open</span><span class="t-num t-px">Close</span><span class="t-num">Result</span></div>
           ${tradeRows(d)}
         </div></div>
       </div>`).join('');

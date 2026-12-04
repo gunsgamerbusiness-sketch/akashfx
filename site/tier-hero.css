@@ -248,3 +248,15 @@ div.th-down{gap:14px}
   .rec .hd-arrow{grid-area:arrow;width:30px;height:30px;align-self:center}
   .rec .hd-n .hd-live{display:inline-block;margin:0 0 0 6px}
 }
+
+/* daily history v2 (user, 2026-12-04): Day · Date · Gain (right corner) · arrow; no money, no trade count */
+.rec{--hd-cols:120px 1fr 130px 40px}
+.hd-head span:nth-child(3){text-align:right}
+/* trades: # · Time · Symbol · Side · Lots · Open · Close · Result, evenly spread like a broker's history */
+.tr-row{grid-template-columns:28px minmax(96px,1.25fr) repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:900px) and (min-width:781px){.rec{--hd-cols:70px 1fr 100px 34px}}
+@media (max-width:780px){
+  .rec .hd-row{grid-template-areas:"n pct arrow" "date pct arrow"}
+  .rec .hd-pct{align-self:center}
+  .tr-row{grid-template-columns:22px 1fr 52px 70px}
+}
