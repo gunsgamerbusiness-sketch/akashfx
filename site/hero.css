@@ -390,3 +390,10 @@ body.xm-on .xh-stage{opacity:0}
   /* the picture still drifts, but only as a flat move (no 3D rotation of a masked image) */
   .xc.xc-grid .xc-art{transform:translate3d(var(--gx,0px),var(--gy,0px),0) scale(1.07)}
 }
+/* phones: the two hero buttons side by side, a little smaller */
+@media (max-width:900px){
+  .xh-cta{flex-wrap:nowrap;gap:10px;width:100%;max-width:360px;margin-left:auto;margin-right:auto;margin-top:22px}
+  .xh-cta .btn{flex:1 1 0;min-width:0;white-space:nowrap;padding:12px 10px;font-size:14px}
+}
+@media (max-width:350px){.xh-cta .btn{font-size:13px;padding:11px 8px}}
+@media (max-width:900px){.xh{grid-template-columns:minmax(0,1fr);padding-left:16px;padding-right:16px}.xh-who,.xh-stage{min-width:0;max-width:100%}}
