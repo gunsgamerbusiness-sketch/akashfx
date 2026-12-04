@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 API = 'https://www.myfxbook.com/api/'
 
 def env():
-    e = {k: os.environ.get(k) for k in ('MYFXBOOK_EMAIL', 'MYFXBOOK_PASSWORD')}
+    e = {k: (os.environ.get(k) or '').strip() for k in ('MYFXBOOK_EMAIL', 'MYFXBOOK_PASSWORD')}   # pasted secrets often carry a space or line break
     f = os.path.join(HERE, '..', '..', 'tools', '.env')
     if (not all(e.values())) and os.path.isfile(f):
         for line in open(f, encoding='utf-8'):
