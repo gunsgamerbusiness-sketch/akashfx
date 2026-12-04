@@ -17,6 +17,5 @@ tier_rules.json
 __pycache__/
 /site/preview-*.html
 /site/gold.html
-/site/amethyst.html
 /site/upcoming.js
 /site/project-data.js

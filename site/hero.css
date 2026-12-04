@@ -412,3 +412,6 @@ body.xm-on .xh-stage{opacity:0}
 .season-cards>*{flex:0 0 calc((100% - 54px) / 4)!important;max-width:calc((100% - 54px) / 4)}
 @media (max-width:900px){ .season-cards{gap:12px} .season-cards>*{flex-basis:calc((100% - 12px) / 2)!important;max-width:calc((100% - 12px) / 2)} }
 .season-cards>.xc.xc-grid.xc-z{flex:0 0 auto!important;width:300px;max-width:none}   /* zoomed card: its own 300 px, zoom gives the column width */
+/* Amethyst as a real project card: clickable, same picture rule as every other card (old demo override cancelled) */
+.xc.xc-grid.xc-amethyst{cursor:pointer}
+.xc.xc-grid.xc-amethyst .xc-art{width:calc(var(--artw,128%) / 1.07);left:calc((100% - var(--artw,128%) / 1.07) / 2);top:-3%}
