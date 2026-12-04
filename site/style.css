@@ -891,3 +891,6 @@ html,body{overflow-x:clip}   /* hero glow and hidden popup were wider than a pho
 @media (max-width:760px){
   .up-flow li:not(:last-child)::after{display:block;top:calc(100% + 19px);right:auto;left:50%;width:26px;height:16px;bottom:auto;
     transform:translate(-50%,-50%) rotate(90deg);animation:none}}
+
+/* footer: optional gain-method note above the one risk warning */
+.foot-note{margin-bottom:10px}

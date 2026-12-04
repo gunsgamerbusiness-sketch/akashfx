@@ -144,10 +144,11 @@
     r.textContent = 'DEMO · every number on this page is randomly generated sample data, not a real result';
     document.querySelector('.nav').after(r);
   }
+  // footer (user, 2026-12-04): every page has the same legal risk warning; pages with a record add one line on how gain is counted
   const disc = $('[data-disclaimer]');
-  if (disc) disc.textContent = (stage === 'upcoming'
-      ? `Project ${P.name} has not started yet; the target and limits shown are the plan. `
-      : (P.demo ? 'Demo page: all figures are randomly generated placeholders. ' : '') +
-        'Gain is shown compounded (time-weighted), the way the broker and Myfxbook report it, so profit withdrawals do not change the %; dollar amounts appear only in the trading record. ') +
-    'Trading and copy trading carry a high level of risk; a target is a goal, not a guarantee. Only copy with money you can afford to lose.';
+  if (disc && stage !== 'upcoming') {
+    disc.textContent = (P.demo ? 'Demo page: all figures are randomly generated placeholders. ' : '') +
+      'Gain is shown compounded (time-weighted), the way the broker and Myfxbook report it, so profit withdrawals do not change the %; dollar amounts appear only in the trading record.';
+    disc.hidden = false;
+  }
 })();
