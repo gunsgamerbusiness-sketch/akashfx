@@ -21,7 +21,7 @@ for _p in REG:   # start date reached: the project is running (the 3-hourly buil
     if _p['stage'] == 'upcoming' and _p.get('start') and _dt.fromisoformat(_p['start']) <= _dt.now(_tz.utc):
         _p['stage'] = 'running'
 TPL = open(os.path.join(HERE, 'templates', 'project.html'), encoding='utf-8').read()
-V = dict(V_STYLE=42, V_HERO=58, V_TIERHERO=47, V_THEMES=2, V_MAIN=46, V_PROJECT=9, V_PAGE=16, V_ABOUT=9)
+V = dict(V_STYLE=43, V_HERO=58, V_TIERHERO=47, V_THEMES=2, V_MAIN=46, V_PROJECT=9, V_PAGE=16, V_ABOUT=9)
 
 TIERS = {  # name: (number, card class, theme colour)
     'silver': (1, 'xc-silver', '#0A0C10'), 'gold': (2, 'xc-gold', '#0A0804'), 'emerald': (3, '', '#050B08'),
@@ -108,8 +108,8 @@ def body(p, pad='        ', lazy='', cd=True):
                f'<div class="xc-ends"><span>0%</span><span>{g}%</span></div>']
         if cd:   # project-row cards only; floating cards (hero, project page) skip it, the page summary already shows it
             txt += [f'<div class="xc-cd" data-countdown="{p["start"]}">',
-                    '  <div><b data-cd="d">--</b><span>D</span></div><div><b data-cd="h">--</b><span>H</span></div>',
-                    '  <div><b data-cd="m">--</b><span>M</span></div><div><b data-cd="s">--</b><span>S</span></div>', '</div>']
+                    '  <div><b data-cd="d">--</b><span>DAYS</span></div><div><b data-cd="h">--</b><span>HOURS</span></div>',
+                    '  <div><b data-cd="m">--</b><span>MIN</span></div><div><b data-cd="s">--</b><span>SEC</span></div>', '</div>']
     else:
         now = p.get('finalPct' if st == 'ended' else 'nowPct') or 0
         txt = [title, '<div class="xc-bar"><i class="xc-fill"></i><i class="xc-knob"></i></div>',
