@@ -270,10 +270,19 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   });
 })();
 
+// Cards are the 300x415 design shrunk as a whole. CSS zoom where the browser has it; otherwise (e.g. older Firefox
+// on phones) the same shrink with `scale` + negative margins, so phones always get 2 cards per row. ?nozoom tests that path.
+const CARD_ZOOM = !/[?&]nozoom/.test(location.search) && !!(window.CSS && CSS.supports && CSS.supports('zoom', '0.5'));
+const shrink = (el, k, margins) => {
+  if (CARD_ZOOM) { el.style.zoom = k.toFixed(4); return; }
+  el.style.scale = k.toFixed(4); el.style.transformOrigin = '0 0';
+  if (margins) { el.style.marginRight = (-300 * (1 - k)).toFixed(1) + 'px'; el.style.marginBottom = (-415 * (1 - k)).toFixed(1) + 'px'; }
+};
+
 // Completed section: mini cards are the full 300x415 card, uniformly shrunk to fit their column
 (() => {
   const fits = document.querySelectorAll('.done-fit'); if (!fits.length) return;
-  const size = () => fits.forEach(f => f.firstElementChild.style.zoom = (f.clientWidth / 300).toFixed(4));
+  const size = () => fits.forEach(f => shrink(f.firstElementChild, f.clientWidth / 300, false));
   size(); if ('ResizeObserver' in window) new ResizeObserver(size).observe(document.querySelector('.done-row')); else addEventListener('resize', size);
 })();
 
@@ -282,9 +291,9 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   const row = document.querySelector('.season-cards'); if (!row) return;
   const cards = [...row.querySelectorAll('.xc.xc-grid')];
   const size = () => cards.forEach(c => {
-    c.classList.remove('xc-z'); c.style.zoom = '';                 // measure the column width the layout gives it
-    const w = c.getBoundingClientRect().width;
-    c.classList.add('xc-z'); c.style.zoom = (w / 300).toFixed(4);
+    c.classList.remove('xc-z'); c.style.zoom = c.style.scale = c.style.marginRight = c.style.marginBottom = '';   // measure the column the layout gives it
+    const w = parseFloat(getComputedStyle(c).width) - .5;          // exact layout width (no transforms), a hair under so 2 always fit
+    c.classList.add('xc-z'); shrink(c, w / 300, true);
   });
   size(); if ('ResizeObserver' in window) new ResizeObserver(size).observe(row); else addEventListener('resize', size);
 })();

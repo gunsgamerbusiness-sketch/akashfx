@@ -426,3 +426,7 @@ body.xm-on .xh-stage{opacity:0}
    in the slot where "PROJECT" normally sits */
 .xc-txt h2.t-s2{flex-direction:column}
 .xc-txt h2.t-s2 span{order:-1}
+
+/* Completed cards (user, 2026-12-05): visibly smaller than the running / upcoming cards on every screen */
+.done-row{max-width:1000px}
+@media (max-width:900px){ .done-row{grid-template-columns:repeat(2,minmax(0,1fr));max-width:78%} }
