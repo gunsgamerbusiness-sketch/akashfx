@@ -19,7 +19,7 @@ def read(p):
         return f.read()
 
 # 1. pages and every css/js they load
-files = set(PAGES)
+files = set(PAGES) | {'404.html'}   # GitHub Pages shows 404.html for any missing address
 for p in PAGES:
     files.update(re.findall(r'(?:href|src)="([\w./-]+\.(?:css|js))(?:\?[^"]*)?"', read(p)))
 code = {f: read(f) for f in files}
@@ -31,7 +31,7 @@ for txt in code.values():
 gem_dirs = ['crystals', 'rubies', 'emeralds', 'gold', 'silver']
 
 # 3. links between pages must stay inside the build
-for p in PAGES:
+for p in PAGES + ['404.html']:
     for link in re.findall(r'(?:href|data-href)="([\w-]+\.html)(?:#[^"]*)?"', code[p]):
         if link not in PAGES:
             sys.exit(f'{p} links to {link}, which is not in PAGES. Fix the link or add the page.')
@@ -52,6 +52,18 @@ for d in gem_dirs:
         if f.endswith('.png') and not f.startswith('_'):
             os.makedirs(os.path.join(OUT, 'assets', d), exist_ok=True)
             shutil.copy2(os.path.join(s, f), os.path.join(OUT, 'assets', d, f))
+
+# 4. search engines: robots.txt + sitemap.xml with every public page (redirect stubs and noindex pages left out)
+SITE_URL = 'https://akashfx.com/'
+listed = [p for p in PAGES if 'name="robots" content="noindex"' not in code[p]]
+with open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8', newline='\n') as f:
+    f.write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n')
+with open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n') as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    for p in listed:
+        f.write(f'  <url><loc>{SITE_URL}{"" if p == "index.html" else p}</loc></url>\n')
+    f.write('</urlset>\n')
+print('sitemap:', ', '.join(listed))
 
 n = sum(len(fs) for _, _, fs in os.walk(OUT))
 size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(OUT) for f in fs)
