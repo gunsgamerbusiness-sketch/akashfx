@@ -789,3 +789,17 @@ html,body{overflow-x:clip}   /* hero glow and hidden popup were wider than a pho
 .sum-up .sum-main{justify-content:center}
 .sum-note,.sum-note:hover{color:var(--grey)!important;cursor:default}
 @media (max-width:480px){.sum .sum-head .up-join{padding:8px 12px;font-size:12.5px}.sum-up .sum-main{flex-direction:row}}
+/* summary card in the Amethyst and Silver themes (same set as Ruby / Gold), so every tier's card takes its own colours */
+.tier-amethyst .sum{--sa:#DDD6FE;--sb:#8B5CF6;--sg:rgba(139,92,246,.35);background:linear-gradient(160deg,rgba(40,18,72,.62),rgba(10,5,20,.8) 60%);border-color:rgba(221,214,254,.14)}
+.tier-amethyst .sum::after{background:radial-gradient(120% 60% at 15% 0%,rgba(167,139,250,.15),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.06),transparent 35%)}
+.tier-amethyst .sum-out.soon,.tier-amethyst .sum-out.live{color:#DDD6FE;background:rgba(139,92,246,.12);border:1px solid rgba(196,181,253,.38)}
+.tier-amethyst .sum .up-join{color:#fff;background:linear-gradient(135deg,#C4B5FD,#8B5CF6 55%,#5B21B6);box-shadow:0 10px 26px -10px rgba(139,92,246,.75),inset 0 1px 0 rgba(255,255,255,.4)}
+.tier-amethyst .sum .up-cd div{border-color:rgba(221,214,254,.16);background:rgba(255,255,255,.035)}
+.tier-amethyst .sum .sum-bar:not(.dd) .gt-bar em{background:#C4B5FD;border-color:#0C0616;box-shadow:0 0 0 3px rgba(255,255,255,.12),0 0 12px rgba(167,139,250,.95)}
+.tier-silver .sum{--sa:#F1F5F9;--sb:#94A3B8;--sg:rgba(148,163,184,.3);background:linear-gradient(160deg,rgba(36,40,48,.62),rgba(10,12,16,.8) 60%);border-color:rgba(226,232,240,.14)}
+.tier-silver .sum::after{background:radial-gradient(120% 60% at 15% 0%,rgba(226,232,240,.12),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.06),transparent 35%)}
+.tier-silver .sum-out.soon,.tier-silver .sum-out.live{color:#E2E8F0;background:rgba(148,163,184,.1);border:1px solid rgba(226,232,240,.35)}
+.tier-silver .sum .up-join{color:#0F1115;background:linear-gradient(135deg,#F8FAFC,#CBD5E1 55%,#64748B);box-shadow:0 10px 26px -10px rgba(148,163,184,.6),inset 0 1px 0 rgba(255,255,255,.6)}
+.tier-silver .sum .up-cd div{border-color:rgba(226,232,240,.16);background:rgba(255,255,255,.035)}
+.tier-silver .up-cd b{color:#F1F5F9}
+.tier-silver .sum .sum-bar:not(.dd) .gt-bar em{background:#F8FAFC;border-color:#0A0C10;box-shadow:0 0 0 3px rgba(255,255,255,.12),0 0 12px rgba(226,232,240,.9)}
