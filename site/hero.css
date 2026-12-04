@@ -404,3 +404,11 @@ body.xm-on .xh-stage{opacity:0}
 /* grid picture = the hero crop (128 % wide, centred) while keeping the 1.07 parallax zoom: 119.6 % x 1.07 = 128 % */
 .xc.xc-grid .xc-art{left:-9.8%;width:119.6%;top:-3%}
 .xc-locked .xc-txt{bottom:20px}
+/* picture size per project (build_projects.py sets --artw / --arta on pictures that are not square); grid cards keep their 1.07 parallax zoom */
+.xc .xc-art{width:var(--artw,128%);left:calc((100% - var(--artw,128%)) / 2);aspect-ratio:var(--arta,1)}
+.xc.xc-grid .xc-art{width:calc(var(--artw,128%) / 1.07);left:calc((100% - var(--artw,128%) / 1.07) / 2)}
+/* project row: 4 cards side by side; 2 per row on tablets and phones (each card keeps its proportions via main.js zoom) */
+.season-cards{gap:18px}
+.season-cards>*{flex:0 0 calc((100% - 54px) / 4)!important;max-width:calc((100% - 54px) / 4)}
+@media (max-width:900px){ .season-cards{gap:12px} .season-cards>*{flex-basis:calc((100% - 12px) / 2)!important;max-width:calc((100% - 12px) / 2)} }
+.season-cards>.xc.xc-grid.xc-z{flex:0 0 auto!important;width:300px;max-width:none}   /* zoomed card: its own 300 px, zoom gives the column width */

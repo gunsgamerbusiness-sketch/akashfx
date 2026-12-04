@@ -27,8 +27,8 @@
       "name": "Ruby",
       "stage": "upcoming",
       "image": "ruby_trophy.jpg",
-      "start": "2027-01-01T00:00:00+06:00",
-      "goalPct": 500,
+      "start": "2026-12-15T00:00:00+06:00",
+      "goalPct": 1000,
       "dailyRisk": 25,
       "maxDD": 50,
       "oneLoss": false,
@@ -43,13 +43,15 @@
       "key": "emerald",
       "name": "Emerald",
       "stage": "soon",
-      "image": "tenk_trophy3.jpg",
+      "image": "emerald_dragon.jpg",
       "goalPct": 500,
       "dailyRisk": 20,
       "maxDD": 40,
       "oneLoss": false,
       "length": "Short sprint",
-      "tierAuto": "emerald"
+      "tierAuto": "emerald",
+      "imageZoom": 108,
+      "imageAspect": "848/1264"
     },
     {
       "key": "nova",

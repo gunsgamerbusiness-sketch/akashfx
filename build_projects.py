@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, 'site')
 REG = json.load(open(os.path.join(HERE, 'projects.json'), encoding='utf-8'))['projects']
 TPL = open(os.path.join(HERE, 'templates', 'project.html'), encoding='utf-8').read()
-V = dict(V_STYLE=31, V_HERO=50, V_TIERHERO=46, V_THEMES=2, V_MAIN=36, V_PROJECT=6, V_PAGE=11, V_ABOUT=1)
+V = dict(V_STYLE=31, V_HERO=53, V_TIERHERO=46, V_THEMES=2, V_MAIN=36, V_PROJECT=6, V_PAGE=11, V_ABOUT=1)
 
 TIERS = {  # name: (number, card class, theme colour)
     'silver': (1, 'xc-silver', '#0A0C10'), 'gold': (2, 'xc-gold', '#0A0804'), 'emerald': (3, '', '#050B08'),
@@ -98,9 +98,17 @@ def body(p, pad='        ', lazy=''):
         txt = [title, '<div class="xc-bar"><i class="xc-fill"></i><i class="xc-knob"></i></div>',
                f'<div class="xc-ends"><span class="now" data-x="now">{"+" if now > 0 else ""}{now:g}%</span><span>{g}%</span></div>']
     lines = [f'<img class="xc-bg" src="assets/{p["image"]}" alt=""{lazy}>',
-             f'<img class="xc-art" src="assets/{p["image"]}" alt="Project {html.escape(n)} trophy"{lazy}>']
+             f'<img class="xc-art" src="assets/{p["image"]}" alt="Project {html.escape(n)} trophy"{lazy}'
+             + art_style(p) + '>']
     lines += ([fx] if fx else []) + ['<div class="xc-tint"></div>', badge, tier_tag(p), '<div class="xc-txt">'] + ['  ' + t for t in txt] + ['</div>']
     return ''.join(pad + l + '\n' for l in lines)
+
+
+def art_style(p):
+    """Pictures that are not square: "imageZoom" = picture width in % of the card (default 128), "imageAspect" = its w/h (default 1).
+    Applied through CSS variables, so every card of the project (grid, hero, completed, page) shows the same crop."""
+    v = ([f'--artw:{p["imageZoom"]}%'] if p.get('imageZoom') else []) + ([f'--arta:{p["imageAspect"]}'] if p.get('imageAspect') else [])
+    return f' style="{";".join(v)}"' if v else ''
 
 
 def fill_of(p):
