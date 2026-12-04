@@ -37,7 +37,7 @@
     <section class="glass up-c up-wide up-how"><h3>How to Join</h3>
       <ol class="up-flow">
         <li><b>01</b><strong>Click Join</strong><span>${P.joinUrl ? 'Join বাটনে ক্লিক করলেই সরাসরি official copy-trading portfolio খুলবে।' : 'Join বাটনে ক্লিক করলেই সরাসরি Support Chat-এ চলে যাবেন।'}</span></li>
-        <li><b>02</b><strong>Guided Onboarding</strong><span>আমাদের Support Representative আপনাকে step-by-step guide করে project-এ successfully join করিয়ে দেবেন।</span></li>
+        <li><b>02</b><strong>Get Support</strong><span>আমাদের Support Representative আপনাকে guide করে সহজেই project-এ join করিয়ে দেবেন।</span></li>
         <li><b>03</b><strong>Track Your Progress</strong><span>Website-এ সম্পূর্ণ portfolio ও performance history দেখুন। AFX Circle-এ পাবেন regular updates ও important announcements।</span></li>
       </ol></section>`;
 
