@@ -121,7 +121,8 @@ if (S1) {
   const faceOf = g => { const href = g.dataset.href, cls = [...g.classList].find(c => TCLS.test(c)) || '';
     return { key: href.replace('.html', ''), href, cls, st: 'st-' + (cls ? cls.slice(3) : 'emerald'), img: g.querySelector('.xc-art').getAttribute('src'),
              alt: g.querySelector('.xc-art').alt, label: g.getAttribute('aria-label'), fill: +g.dataset.fill || 0,
-             badge: g.querySelector('.xc-live').outerHTML, tier: (g.querySelector('.xc-tier') || {}).outerHTML || '', txt: g.querySelector('.xc-txt').innerHTML }; };
+             badge: g.querySelector('.xc-live').outerHTML, tier: (g.querySelector('.xc-tier') || {}).outerHTML || '',
+             txt: (t => { t.querySelectorAll('.xc-cd').forEach(e => e.remove()); return t.innerHTML; })(g.querySelector('.xc-txt').cloneNode(true)) }; };   // floating card: no countdown
   const grid = [...document.querySelectorAll('.season-cards .xc-grid[data-href]')];
   const live = grid.find(g => !g.dataset.start);
   // second face = the upcoming project that starts first (upcoming grid cards carry data-start)

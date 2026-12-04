@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, 'site')
 REG = json.load(open(os.path.join(HERE, 'projects.json'), encoding='utf-8'))['projects']
 TPL = open(os.path.join(HERE, 'templates', 'project.html'), encoding='utf-8').read()
-V = dict(V_STYLE=33, V_HERO=55, V_TIERHERO=46, V_THEMES=2, V_MAIN=38, V_PROJECT=6, V_PAGE=11, V_ABOUT=1)
+V = dict(V_STYLE=33, V_HERO=55, V_TIERHERO=46, V_THEMES=2, V_MAIN=39, V_PROJECT=6, V_PAGE=11, V_ABOUT=1)
 
 TIERS = {  # name: (number, card class, theme colour)
     'silver': (1, 'xc-silver', '#0A0C10'), 'gold': (2, 'xc-gold', '#0A0804'), 'emerald': (3, '', '#050B08'),
@@ -77,7 +77,7 @@ LEVEL = {'silver': 'EASY', 'gold': 'NORMAL', 'emerald': 'MEDIUM', 'ruby': 'HARD'
 def tier_tag(p):
     return f'<div class="xc-tier">{GEM}{LEVEL[p["tier"]]}</div>'
 
-def body(p, pad='        ', lazy=''):
+def body(p, pad='        ', lazy='', cd=True):
     """Inside of a project card (xc-body): ONE skeleton per stage, used by every card of that stage:
     home grid, Completed row, hero (main.js copies the grid card) and the floating card on the project page."""
     n, g, st = p['name'], p['goalPct'], p['stage']
@@ -89,7 +89,11 @@ def body(p, pad='        ', lazy=''):
         txt = [title, '<p class="xc-cs">Coming soon</p>']
     elif st == 'upcoming':
         txt = [title, '<div class="xc-bar beat"><i class="xc-fill"></i><i class="xc-knob"></i></div>',
-               f'<div class="xc-ends"><span>0%</span><span>{g}%</span></div>']   # no countdown on cards: the page shows it
+               f'<div class="xc-ends"><span>0%</span><span>{g}%</span></div>']
+        if cd:   # project-row cards only; floating cards (hero, project page) skip it, the page summary already shows it
+            txt += [f'<div class="xc-cd" data-countdown="{p["start"]}">',
+                    '  <div><b data-cd="d">--</b><span>D</span></div><div><b data-cd="h">--</b><span>H</span></div>',
+                    '  <div><b data-cd="m">--</b><span>M</span></div><div><b data-cd="s">--</b><span>S</span></div>', '</div>']
     else:
         now = p.get('finalPct' if st == 'ended' else 'nowPct') or 0
         txt = [title, '<div class="xc-bar"><i class="xc-fill"></i><i class="xc-knob"></i></div>',
@@ -165,7 +169,7 @@ for p in REG:
     desc = html.escape(f"Project {p['name']} by Akash FX. {desc} Goal {p['goalPct']}%, {p['dailyRisk']}% daily max risk, {stop}. A goal, not a guarantee.", quote=True)
     t = TPL
     rep = dict(NAME=html.escape(p['name']), TIER=p['tier'], XC=TIERS[p['tier']][1], THEME=TIERS[p['tier']][2], IMAGE=p['image'],
-               GOAL=str(p['goalPct']), CARD_BODY=body(p), DESC=desc, CONFIG=json.dumps(cfg, ensure_ascii=False), DATA_SCRIPTS=data,
+               GOAL=str(p['goalPct']), CARD_BODY=body(p, cd=False), DESC=desc, CONFIG=json.dumps(cfg, ensure_ascii=False), DATA_SCRIPTS=data,
                ROBOTS='<meta name="robots" content="noindex">\n' if cfg['demo'] else '', **{k: str(v) for k, v in V.items()})
     for k, v in rep.items():
         t = t.replace('{{' + k + '}}', v)
