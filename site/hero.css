@@ -430,3 +430,7 @@ body.xm-on .xh-stage{opacity:0}
 /* Completed cards (user, 2026-12-05): visibly smaller than the running / upcoming cards on every screen */
 .done-row{max-width:1000px}
 @media (max-width:900px){ .done-row{grid-template-columns:repeat(2,minmax(0,1fr));max-width:78%} }
+
+/* audit 2026-12-05, phones: outcome pill on one line; less empty space between the hero card and Projects */
+@media (max-width:560px){.done-out{white-space:nowrap;font-size:10px;padding:4px 9px;gap:6px;letter-spacing:.1px}.done-out i{width:6px;height:6px}}
+@media (max-width:900px){.xh{padding-bottom:16px}.xh+.section{padding-top:44px}}

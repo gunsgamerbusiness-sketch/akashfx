@@ -21,7 +21,7 @@ for _p in REG:   # start date reached: the project is running (the 3-hourly buil
     if _p['stage'] == 'upcoming' and _p.get('start') and _dt.fromisoformat(_p['start']) <= _dt.now(_tz.utc):
         _p['stage'] = 'running'
 TPL = open(os.path.join(HERE, 'templates', 'project.html'), encoding='utf-8').read()
-V = dict(V_STYLE=44, V_HERO=58, V_TIERHERO=47, V_THEMES=2, V_MAIN=46, V_PROJECT=9, V_PAGE=16, V_ABOUT=9)
+V = dict(V_STYLE=45, V_HERO=59, V_TIERHERO=47, V_THEMES=2, V_MAIN=46, V_PROJECT=9, V_PAGE=16, V_ABOUT=9)
 
 TIERS = {  # name: (number, card class, theme colour)
     'silver': (1, 'xc-silver', '#0A0C10'), 'gold': (2, 'xc-gold', '#0A0804'), 'emerald': (3, '', '#050B08'),
@@ -192,7 +192,7 @@ for p in REG:
     t = TPL
     rep = dict(NAME=html.escape(p['name']), TIER=p['tier'], XC=TIERS[p['tier']][1], THEME=TIERS[p['tier']][2], IMAGE=p['image'],
                GOAL=str(p['goalPct']), CARD_BODY=body(p, cd=False), DESC=desc, CONFIG=json.dumps(cfg, ensure_ascii=False), DATA_SCRIPTS=data,
-               ROBOTS='<meta name="robots" content="noindex">\n' if cfg['demo'] else f'<link rel="canonical" href="https://akashfx.com/{page_of(p)}">\n', **{k: str(v) for k, v in V.items()})
+               PAGE=page_of(p), ROBOTS='<meta name="robots" content="noindex">\n' if cfg['demo'] else f'<link rel="canonical" href="https://akashfx.com/{page_of(p)}">\n', **{k: str(v) for k, v in V.items()})
     for k, v in rep.items():
         t = t.replace('{{' + k + '}}', v)
     assert '{{' not in t, (p['key'], re.findall(r'\{\{\w+\}\}', t))

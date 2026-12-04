@@ -908,3 +908,11 @@ html,body{overflow-x:clip}   /* hero glow and hidden popup were wider than a pho
 .xc-cd span{display:block;font:600 6.5px/1 var(--en);letter-spacing:.6px;color:rgba(255,255,255,.55)}
 .xc-cd span::before{content:none}
 .xc-gold .xc-cd b{color:#FDE68A}.xc-ruby .xc-cd b{color:#FECDD3}.xc-amethyst .xc-cd b{color:#DDD6FE}.xc-silver .xc-cd b{color:#F1F5F9}.xc-emerald .xc-cd b{color:#A7F3D0}
+
+/* audit 2026-12-05, phones:
+   the third summary item keeps its divider (an old 2-column rule removed it);
+   the ended card puts Peak gain / Max drawdown under the final gain so nothing runs off the screen */
+@media (max-width:640px){.sum-grid div:nth-child(3){padding-left:8px;border-left:1px solid rgba(255,255,255,.08)}}
+@media (max-width:480px){.sum-main:has(.sum-side){flex-direction:column;align-items:stretch;gap:12px}
+  .sum-main .sum-side{justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+  .sum-main .sum-side .sum-goal{text-align:left}.sum-main .sum-side .sum-goal+.sum-goal{text-align:right}}
