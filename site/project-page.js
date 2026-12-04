@@ -50,8 +50,10 @@
   const tags = { upcoming: `<span class="th-pill live"><i></i>${season}UPCOMING</span>`,
                  running: `<span class="th-pill live"><i></i>${season}LIVE</span>`,
                  ended: `<span class="th-pill"><i></i>${season}ENDED</span>` }[stage];
-  const lead = P.lead || { upcoming: 'একটা লক্ষ্য, কোনো guarantee না। শুরু হলে প্রতিটা trade আর প্রতিদিনের result এখানে public থাকবে।',
-                           running: 'একটা লক্ষ্য, কোনো guarantee না। প্রতিটা দিন, প্রতিটা trade এখানে public।',
+  // banner lead (user templates, 2026-12-04): 01 = not started, 02 = already started; goal % from projects.json
+  const tgt = `${P.goalPct}% আমাদের Target, কোনো Guaranteed Return নয়।<br>`;
+  const lead = P.lead || { upcoming: tgt + 'Project শুরু হলে সকল details ও updates এখানে দেখতে পারবেন।',
+                           running: tgt + 'Project-এর সকল details ও updates নিচে দেওয়া আছে।',
                            ended: { success: 'Project শেষ। Goal পূরণ হয়েছে, পুরো record নিচে।', partial: 'Project শেষ। Goal পূরণ হয়নি, তবে project বন্ধ হয়েছে profit-এ।',
                                     failed: 'Project শেষ। Project বন্ধ হয়েছে loss-এ; পুরো record আর কারণ নিচে।' }[outcome] }[stage];
   const GRID = `<dl class="sum-grid"><div><dt>Minimum join</dt><dd>${P.minInvest ? '$' + P.minInvest : '—'}</dd></div>
