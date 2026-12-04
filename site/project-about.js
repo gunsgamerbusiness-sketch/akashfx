@@ -1,57 +1,61 @@
-/* ===== About section: the same block at the bottom of every project page (upcoming / running / ended) =====
-   Reads window.PROJECT (generated pages) or window.PROJECT_ABOUT (hand-made pages such as nova.html); both come from projects.json.
-   Sections: what the project is → goal → rules + risk limits → risk → how to join (not on ended projects).
+/* ===== About section: one template at the bottom of every UPCOMING and RUNNING project page =====
+   Reads window.PROJECT (generated from projects.json); every number comes from that project's own data.
+   Sections (user's wording, 2026-12-04): Goal & Target + Rules & Risk Management (side by side) → Risk Disclaimer → How to Join.
+   ENDED projects get no About at all: the user's closing statement is the last thing on the page.
    The banner's bottom cue becomes "Full record ↓ · About ↓" (upcoming: "About ↓" only), so there is no extra button. */
 (function () {
   const P = window.PROJECT || window.PROJECT_ABOUT; if (!P) return;
-  const $ = s => document.querySelector(s);
-  const start = new Date(P.start);
   let stage = P.stage;
-  if (stage === 'upcoming' && Date.now() >= start) stage = 'running';
-  const tz = { timeZone: 'Asia/Dhaka' };
-  const dLong = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', ...tz });
-  const startTxt = dLong(start), endTxt = P.end ? dLong(new Date(P.end)) : '';
+  if (stage === 'ended') return;                       // rule: an ended project ends with the closing statement
+  if (stage === 'upcoming' && Date.now() >= new Date(P.start)) stage = 'running';
+  const $ = s => document.querySelector(s);
   const goal = P.goalPct, min = P.minInvest ? '$' + P.minInvest : '';
-  const stopRule = P.oneLoss ? 'প্রথম loss-এই project বন্ধ' : `${P.maxDD}% overall drawdown হলে strategy বাতিল, project সাথে সাথে বন্ধ`;
 
-  const what = {
-    upcoming: `Project ${P.name} একটা copy trading project। আমি নিজের strategy-তে trade করবো; আপনি copy করলে একই trade আপনার নিজের account-এ খুলবে।
-      শুরু ${startTxt}, Bangladesh সময়। চাইলে আজ থেকেই join করে রাখতে পারেন; শুরু হলে প্রতিটা trade আর প্রতিদিনের result এই page-এ public থাকবে।`,
-    running: `Project ${P.name} একটা copy trading project। আমি নিজের strategy-তে trade করি; আপনি copy করলে একই trade আপনার নিজের account-এ খোলে।
-      শুরু হয়েছে ${startTxt}। প্রতিটা trade আর প্রতিদিনের result উপরের record-এ public, আর এখন join করলে আজকের trade থেকেই copy শুরু হবে।`,
-    ended: `Project ${P.name} ছিল একটা copy trading project: আমার strategy-র প্রতিটা trade যারা copy করেছেন তাদের account-এ একইভাবে খুলেছে।
-      চলেছে ${startTxt}${endTxt ? ' থেকে ' + endTxt : ''} পর্যন্ত। Project এখন বন্ধ, নতুন join হয় না; পুরো record আর কেন থামলো, দুটোই উপরে আছে।
-      চলমান আর আসছে যে projects, সেগুলো <a href="index.html#seasons">home page</a>-এ।`
-  }[stage];
-  const goalTxt = stage === 'ended'
-    ? `এই project-এর target ছিল ${goal}%। Target পূরণ হলে বা stop rule hit হলে project শেষ হতো; ফলাফল উপরের summary card-এ।`
-    : `এই project-এর একটাই target। ${goal}%-এ পৌঁছালে project শেষ, আর পুরো result থাকবে home page-এর Completed section-এ।`;
-  const risk = stage === 'ended'
-    ? `আগের result ভবিষ্যতের guarantee না। ${P.oneLoss ? 'একটা loss-এই বড় অংশ হারানো যেতো।' : P.maxDD + '% পর্যন্ত drawdown হতে পারতো।'} নতুন যেকোনো project-এ শুধু ততটুকু দিয়েই join করুন, যতটুকু হারালে সমস্যা নেই।`
-    : `এটা একটা লক্ষ্য, কোনো guarantee না। ${P.oneLoss ? 'একটা loss-এই বড় অংশ হারাতে পারে।' : P.maxDD + '% পর্যন্ত drawdown হতে পারে।'} যতটুকু হারালে সমস্যা নেই, শুধু ততটুকু দিয়েই join করুন।`;
-  const how = stage === 'ended' ? '' : `
-    <section class="glass up-c up-wide up-how"><h3>Join করবেন কীভাবে</h3>
-      <ol class="up-flow"><li><b>1</b><span>উপরের <em>Join Now</em> চাপুন। ${P.joinUrl ? 'Official copy-trading portfolio খুলবে।' : 'Support chat খুলবে, message লেখা থাকবে।'}</span></li>
-        <li><b>2</b><span>Account খুলে ${min ? 'কমপক্ষে ' + min + ' দিয়ে ' : ''}strategy copy করুন।</span></li>
-        <li><b>3</b><span>${stage === 'upcoming' ? startTxt + ' থেকে trade শুরু। Record এখানে live দেখবেন।' : 'পরের trade থেকেই আপনার account-এ copy হবে। Record এখানে live দেখবেন।'}</span></li></ol></section>`;
+  // Goal & Target
+  const goalTxt = `<p>এই project-এর একটাই লক্ষ্য — ${goal}% Return Achieve করা।</p>
+    <p>Target পূরণ হলেই project officially completed হবে এবং সম্পূর্ণ performance history ও final results website-এর homepage-এর Completed Projects section-এ প্রকাশ করা হবে।</p>`;
+
+  // Rules & Risk Management (minInvest, dailyRisk, maxDD, oneLoss)
+  const rules = [
+    min ? `<li><b>${min}</b> দিয়ে project-এ join করা যাবে।</li>` : '',
+    `<li class="r-dl">প্রতিদিন সর্বোচ্চ <b>${P.dailyRisk}%</b> risk নেওয়া হবে।</li>`,
+    P.oneLoss
+      ? `<li class="r-ml">প্রথম loss-এই project শেষ, তাই সর্বোচ্চ <b>${P.maxDD}%</b> drawdown।</li>`
+      : `<li class="r-ml"><b>${P.maxDD}%</b> overall drawdown limit নির্ধারিত।</li>`,
+    `<li>Project-এর journey সম্পন্ন হবে দুটি condition-এর যেকোনো একটিতে — Target Achieved অথবা ${P.oneLoss ? 'First Loss' : P.maxDD + '% Overall Drawdown Reached'}।</li>`
+  ].join('');
+
+  // Risk Disclaimer
+  const lossLine = P.oneLoss
+    ? 'একটি বড় loss-এই আপনার capital-এর উল্লেখযোগ্য অংশ হারিয়ে যেতে পারে।'
+    : `${P.maxDD}% পর্যন্ত drawdown হতে পারে, অর্থাৎ আপনার capital-এর উল্লেখযোগ্য অংশ হারিয়ে যেতে পারে।`;
+  const risk = `<p>${goal}% Return কোনো guaranteed outcome নয়, এটি আমাদের target মাত্র।</p>
+    <p>Forex trading-এ substantial risk রয়েছে। ${lossLine} তাই শুধুমাত্র সেই পরিমাণ অর্থ দিয়েই join করুন, যতটুকু হারালে আপনার financial situation ক্ষতিগ্রস্ত হবে না।</p>`;
+
+  // How to Join: three steps joined by glowing "current" cables (CSS .up-flow li::after)
+  const circle = (document.querySelector('a[href*="t.me/"]') || {}).href;
+  const afx = circle ? `<a href="${circle}" target="_blank" rel="noopener">AFX Circle</a>` : 'AFX Circle';
+  const how = `
+    <section class="glass up-c up-wide up-how"><h3>How to Join</h3>
+      <ol class="up-flow">
+        <li><b>01</b><strong>Click Join</strong><span>${P.joinUrl ? 'Join বাটনে ক্লিক করলেই সরাসরি official copy-trading portfolio খুলবে।' : 'Join বাটনে ক্লিক করলেই সরাসরি Support Chat-এ চলে যাবেন।'}</span></li>
+        <li><b>02</b><strong>Complete Registration</strong><span>আমাদের Support Representative আপনাকে step-by-step guide করে project-এ successfully join করিয়ে দেবেন।</span></li>
+        <li><b>03</b><strong>Track Your Progress</strong><span>Website-এ সম্পূর্ণ portfolio ও performance history দেখুন। ${afx}-এ পাবেন regular updates ও important announcements।</span></li>
+      </ol></section>`;
 
   const ab = document.createElement('section');
   ab.className = 'up-details about'; ab.id = 'about';
   ab.innerHTML = `
     <div class="about-head"><p>About</p><h2>Project <span>${P.name}</span></h2></div>
-    <section class="glass up-c up-wide">
-      <h3>${stage === 'ended' ? 'এই project-এ কী হয়েছিল' : 'এই project-এ কী হবে'}</h3>
-      <p>${what}</p>
-    </section>
     <div class="up-grid">
-      <section class="glass up-c"><h3>Goal</h3><p class="up-big"><b>${goal}%</b> return</p><p>${goalTxt}</p></section>
-      <section class="glass up-c"><h3>Rules আর risk limit</h3>
-        <ul class="up-list">${min ? `<li><b>${min}</b> minimum join</li>` : ''}<li class="r-dl"><b>${P.dailyRisk}%</b> একদিনে সর্বোচ্চ risk</li>
-          <li class="r-ml">${stopRule}</li><li>Target পূরণ হলে বা stop rule hit হলে project শেষ</li></ul></section>
+      <section class="glass up-c up-goal"><h3>Goal &amp; Target</h3><p class="up-big"><b>${goal}%</b> Return</p>${goalTxt}</section>
+      <section class="glass up-c up-rules"><h3>Rules &amp; Risk Management</h3>
+        <ul class="up-list">${rules}</ul>
+        <p class="up-aim">Our goal is to achieve the target while staying within the predefined risk limits.</p></section>
     </div>
-    <section class="glass up-c up-wide up-risk"><h3>Risk</h3><p>${risk}</p></section>${how}`;
+    <section class="glass up-c up-wide up-risk"><h3>Risk Disclaimer</h3>${risk}</section>${how}`;
 
-  // place it: upcoming → it is the page body (record is hidden); running / ended → the last block of the page
+  // place it: upcoming → it is the page body (record is hidden); running → the last block of the page
   const rec = $('#record');
   if (!rec) return;
   if (stage === 'upcoming') { ab.classList.add('season'); rec.parentNode.insertBefore(ab, rec); }
