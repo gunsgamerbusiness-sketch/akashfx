@@ -897,3 +897,5 @@ html,body{overflow-x:clip}   /* hero glow and hidden popup were wider than a pho
 
 /* closing statement: the final gain in the profit green */
 .cn-text b.cn-gain{color:#4ADE80;text-shadow:0 0 14px rgba(74,222,128,.35)}
+/* phones (user, 2026-12-05): the countdown fills the card width, 4 equal boxes, never squeezed to the left */
+@media (max-width:480px){.sum-up .up-cd{flex:1;width:100%;gap:8px}.sum-up .up-cd div{flex:1 1 0;min-width:0}.sum .up-cd b{font-size:23px}}
