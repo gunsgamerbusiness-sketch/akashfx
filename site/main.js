@@ -94,7 +94,8 @@ if (S1) {
 (function () {
   const S2 = window.AFX_DATA && window.AFX_DATA.season2;
   if (!S2) return;
-  const fmt = v => (Math.abs(v) < 10 ? Math.round(v * 100) / 100 : Math.round(v * 10) / 10) + '%';   // +0.51% like Myfxbook
+  // one % format on the whole site: + / − sign, 2 decimals under 10%, else 1 decimal, trailing zeros dropped, exactly 0 = "0%"
+  const fmt = v => { const r = Math.abs(v) < 10 ? Math.round(v * 100) / 100 : Math.round(v * 10) / 10; return r === 0 ? '0%' : (r > 0 ? '+' : '−') + Math.abs(r) + '%'; };
   const pct = Math.max(0, Math.min(100, S2.nowPct / S2.goalPct * 100));
   document.querySelectorAll('[data-s2="now"]').forEach(el => el.textContent = fmt(S2.nowPct));
   document.querySelectorAll('[data-s2="goal"]').forEach(el => el.textContent = fmt(S2.goalPct));

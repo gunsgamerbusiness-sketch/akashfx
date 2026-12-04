@@ -17,12 +17,13 @@
   const shortTxt = start.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...tz });
   const sign = v => (v > 0 ? '+' : v < 0 ? '−' : '');
   const dp = v => Math.abs(v) < 10 ? 2 : 1;                       // small numbers keep 2 decimals (+0.51%, like Myfxbook)
-  const pc = (v, d = dp(v)) => sign(v) + Math.abs(+v.toFixed(d)) + '%';
+  // one % format on the whole site: + / − sign, 2 decimals under 10%, else 1 decimal, trailing zeros dropped, exactly 0 = "0%"
+  const pc = (v, d = dp(v)) => +v.toFixed(d) === 0 ? '0%' : sign(v) + Math.abs(+v.toFixed(d)) + '%';
   const arrow = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const gem = '<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>';
   const LEVEL = { silver: 'EASY', gold: 'NORMAL', emerald: 'MEDIUM', ruby: 'HARD', amethyst: 'EXTRA HARD' };   // difficulty name per tier
   const tierPill = `<span class="th-pill">${gem}${LEVEL[P.tier] || P.tier.toUpperCase()}</span>`;
-  const season = P.season ? P.season.toUpperCase() + ' · ' : '';
+  const season = '';   // no Season labels on the site (user, 2026-12-04)
   const ddCell = P.oneLoss ? '<div><dt>Stop rule</dt><dd><em class="dr">One loss</em></dd></div>'
                            : `<div><dt>Overall drawdown</dt><dd><em class="dr">${P.maxDD}%</em></dd></div>`;
   const verify = P.myfxbook ? `<a class="sum-verify" href="${P.myfxbook}" target="_blank" rel="noopener">✓ Verified on Myfxbook ↗</a>`
@@ -80,8 +81,8 @@
   if (stage === 'ended') card = `
     <div class="sum">
       <div class="sum-head"><span class="sum-out ${outcome === 'failed' ? 'failed' : outcome}"><i></i>${outTxt}</span></div>
-      <div class="sum-main"><div class="sum-big"><b class="${now < 0 ? 'neg' : ''}">${pc(now, 0)}</b><span>Final gain (compounded)</span></div>
-        <div class="sum-side"><div class="sum-goal"><span>Peak gain</span><b class="pos">${S ? pc(S.peak, 0) : '—'}</b></div>${ddBox}</div></div>
+      <div class="sum-main"><div class="sum-big"><b class="${now < 0 ? 'neg' : ''}">${pc(now)}</b><span>Final gain (compounded)</span></div>
+        <div class="sum-side"><div class="sum-goal"><span>Peak gain</span><b class="pos">${S ? pc(S.peak) : '—'}</b></div>${ddBox}</div></div>
       ${bar('Goal', `<b>${goal}%</b>`, '', 'data-g')}
       ${ddBar}
       ${GRID}

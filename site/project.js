@@ -4,7 +4,9 @@
   const NS = 'http://www.w3.org/2000/svg';
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const sign = v => (v > 0 ? '+' : v < 0 ? '−' : '');
-  const pct = (v, d = 2) => sign(v) + Math.abs(v).toFixed(d) + '%';
+  const pct = (v, d = 2) => sign(v) + Math.abs(v).toFixed(d) + '%';      // record tables: fixed decimals
+  // one % format on the whole site: + / − sign, 2 decimals under 10%, else 1 decimal, trailing zeros dropped, exactly 0 = "0%"
+  const F = v => { const d = Math.abs(v) < 10 ? 2 : 1, r = +v.toFixed(d); return r === 0 ? '0%' : sign(r) + Math.abs(r) + '%'; };
   const usd = v => sign(v) + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const cls = v => (v > 0 ? 'pos' : v < 0 ? 'neg' : '');
   const dkey = s => s.slice(0, 10);
@@ -45,7 +47,7 @@
 
   // ---------- banner: card bar + milestones ----------
   const goal = (window.PROJECT && window.PROJECT.goalPct) || X.goalPct, nowFrac = Math.max(0, Math.min(1, now / goal));
-  $$('[data-x="now"]').forEach(e => e.textContent = (Math.abs(now) < 10 ? Math.round(now * 100) / 100 : Math.round(now * 10) / 10) + '%');
+  $$('[data-x="now"]').forEach(e => e.textContent = F(now));
   setTimeout(() => { const f = $('#thc .xc-fill'), k = $('#thc .xc-knob');
     if (f) { f.style.width = nowFrac * 100 + '%'; k.style.left = nowFrac * 100 + '%'; } }, 500);
   const ms = $('[data-milestones]');
@@ -61,8 +63,8 @@
 
   // ---------- KPIs ----------
   const put = (k, v) => $$(`[data-k="${k}"]`).forEach(e => e.textContent = v);
-  put('total', pct(now, Math.abs(now) < 10 ? 2 : 1)); put('win', Math.round(tradeWins / allTrades * 100) + '%');
-  put('winSub', `${tradeWins} of ${allTrades} trades`); put('dd', '−' + Math.abs(mdd * 100).toFixed(Math.abs(mdd * 100) < 10 ? 2 : 1) + '%');
+  put('total', F(now)); put('win', Math.round(tradeWins / allTrades * 100) + '%');
+  put('winSub', `${tradeWins} of ${allTrades} trades`); put('dd', F(-Math.abs(mdd * 100)));
   put('days', days.length); put('daysSub', `${green} green · ${days.length - green} red days`);
   const C = 2 * Math.PI * 50, ring = (k, f) => { const r = $(`[data-ring="${k}"]`); if (r) { r.style.strokeDasharray = C; r.style.strokeDashoffset = C * (1 - Math.max(0, Math.min(1, f))); } };
   ring('win', tradeWins / allTrades); ring('dd', Math.abs(mdd));

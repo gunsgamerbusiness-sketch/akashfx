@@ -21,7 +21,7 @@ for _p in REG:   # start date reached: the project is running (the 3-hourly buil
     if _p['stage'] == 'upcoming' and _p.get('start') and _dt.fromisoformat(_p['start']) <= _dt.now(_tz.utc):
         _p['stage'] = 'running'
 TPL = open(os.path.join(HERE, 'templates', 'project.html'), encoding='utf-8').read()
-V = dict(V_STYLE=40, V_HERO=55, V_TIERHERO=47, V_THEMES=2, V_MAIN=41, V_PROJECT=8, V_PAGE=14, V_ABOUT=8)
+V = dict(V_STYLE=40, V_HERO=55, V_TIERHERO=47, V_THEMES=2, V_MAIN=42, V_PROJECT=9, V_PAGE=15, V_ABOUT=8)
 
 TIERS = {  # name: (number, card class, theme colour)
     'silver': (1, 'xc-silver', '#0A0C10'), 'gold': (2, 'xc-gold', '#0A0804'), 'emerald': (3, '', '#050B08'),
@@ -101,7 +101,7 @@ def body(p, pad='        ', lazy='', cd=True):
     else:
         now = p.get('finalPct' if st == 'ended' else 'nowPct') or 0
         txt = [title, '<div class="xc-bar"><i class="xc-fill"></i><i class="xc-knob"></i></div>',
-               f'<div class="xc-ends"><span class="now" data-x="now">{"+" if now > 0 else ""}{now:g}%</span><span>{g}%</span></div>']
+               f'<div class="xc-ends"><span class="now" data-x="now">{pfmt(now)}</span><span>{g}%</span></div>']
     lines = [f'<img class="xc-bg" src="assets/{p["image"]}" alt=""{lazy}>',
              f'<img class="xc-art" src="assets/{p["image"]}" alt="Project {html.escape(n)} trophy"{lazy}'
              + art_style(p) + '>']
@@ -114,6 +114,12 @@ def art_style(p):
     Applied through CSS variables, so every card of the project (grid, hero, completed, page) shows the same crop."""
     v = ([f'--artw:{p["imageZoom"]}%'] if p.get('imageZoom') else []) + ([f'--arta:{p["imageAspect"]}'] if p.get('imageAspect') else [])
     return f' style="{";".join(v)}"' if v else ''
+
+
+def pfmt(v):
+    """the site's one % format: + / − sign, 2 decimals under 10%, else 1, trailing zeros dropped, 0 = "0%" (same as the JS)"""
+    r = round(v, 2 if abs(v) < 10 else 1)
+    return '0%' if r == 0 else ('+' if r > 0 else '−') + f'{abs(r):g}%'
 
 
 def fill_of(p):
