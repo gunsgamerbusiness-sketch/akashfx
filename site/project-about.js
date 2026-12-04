@@ -33,14 +33,12 @@
     <p>Forex trading-এ substantial risk রয়েছে। ${lossLine} তাই শুধুমাত্র সেই পরিমাণ অর্থ দিয়েই join করুন, যতটুকু হারালে আপনার financial situation ক্ষতিগ্রস্ত হবে না।</p>`;
 
   // How to Join: three steps joined by glowing "current" cables (CSS .up-flow li::after)
-  const circle = (document.querySelector('a[href*="t.me/"]') || {}).href;
-  const afx = circle ? `<a href="${circle}" target="_blank" rel="noopener">AFX Circle</a>` : 'AFX Circle';
   const how = `
     <section class="glass up-c up-wide up-how"><h3>How to Join</h3>
       <ol class="up-flow">
         <li><b>01</b><strong>Click Join</strong><span>${P.joinUrl ? 'Join বাটনে ক্লিক করলেই সরাসরি official copy-trading portfolio খুলবে।' : 'Join বাটনে ক্লিক করলেই সরাসরি Support Chat-এ চলে যাবেন।'}</span></li>
-        <li><b>02</b><strong>Complete Registration</strong><span>আমাদের Support Representative আপনাকে step-by-step guide করে project-এ successfully join করিয়ে দেবেন।</span></li>
-        <li><b>03</b><strong>Track Your Progress</strong><span>Website-এ সম্পূর্ণ portfolio ও performance history দেখুন। ${afx}-এ পাবেন regular updates ও important announcements।</span></li>
+        <li><b>02</b><strong>Guided Onboarding</strong><span>আমাদের Support Representative আপনাকে step-by-step guide করে project-এ successfully join করিয়ে দেবেন।</span></li>
+        <li><b>03</b><strong>Track Your Progress</strong><span>Website-এ সম্পূর্ণ portfolio ও performance history দেখুন। AFX Circle-এ পাবেন regular updates ও important announcements।</span></li>
       </ol></section>`;
 
   const ab = document.createElement('section');
