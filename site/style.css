@@ -894,3 +894,6 @@ html,body{overflow-x:clip}   /* hero glow and hidden popup were wider than a pho
 
 /* footer: optional gain-method note above the one risk warning */
 .foot-note{margin-bottom:10px}
+
+/* closing statement: the final gain in the profit green */
+.cn-text b.cn-gain{color:#4ADE80;text-shadow:0 0 14px rgba(74,222,128,.35)}
