@@ -65,7 +65,7 @@
   const put = (k, v) => $$(`[data-k="${k}"]`).forEach(e => e.textContent = v);
   put('total', F(now)); put('win', Math.round(tradeWins / allTrades * 100) + '%');
   put('winSub', `${tradeWins} of ${allTrades} trades`); put('dd', F(-Math.abs(mdd * 100)));
-  put('days', days.length); put('daysSub', `${green} green · ${days.length - green} red days`);
+  put('days', days.length); put('daysSub', `${green} green · ${days.length - green} red ${days.length - green === 1 ? 'day' : 'days'}`);
   const C = 2 * Math.PI * 50, ring = (k, f) => { const r = $(`[data-ring="${k}"]`); if (r) { r.style.strokeDasharray = C; r.style.strokeDashoffset = C * (1 - Math.max(0, Math.min(1, f))); } };
   ring('win', tradeWins / allTrades); ring('dd', Math.abs(mdd));
   if (X.updated) put('updated', new Date(X.updated).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));

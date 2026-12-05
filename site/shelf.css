@@ -1,0 +1,54 @@
+/* Completed = Trophy Shelf (2026-12-05)
+   One row that slides sideways on a glass shelf, newest first, so the section never grows taller.
+   A summary strip above it counts the outcomes and filters the shelf. Cards themselves are unchanged. */
+
+/* ---- summary strip: one compact glass bar, same look as the Day / Week / Month / Year switch ---- */
+.ts-strip{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:2px;padding:4px;margin:0 0 20px;border-radius:12px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(196,181,253,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.ts-strip::-webkit-scrollbar{display:none}
+.ts-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:0;border-radius:9px;background:none;cursor:pointer;
+  font:600 13px var(--en);color:var(--grey);white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+.ts-chip:hover{color:#fff}
+.ts-chip b{font:700 12px var(--en);color:var(--muted);font-variant-numeric:tabular-nums;transition:color .2s}
+.ts-chip i{width:6px;height:6px;border-radius:50%;background:var(--c,#C4B5FD);box-shadow:0 0 8px var(--c,#C4B5FD)}
+.ts-chip[data-f="success"]{--c:#4ADE80}.ts-chip[data-f="partial"]{--c:#FCD34D}.ts-chip[data-f="failed"]{--c:#F87171}
+.ts-chip.on{color:#fff;background:linear-gradient(135deg,var(--violet-l,#8B5CF6),var(--violet,#7C3AED));box-shadow:0 4px 14px rgba(124,58,237,.45)}
+.ts-chip.on b{color:rgba(255,255,255,.8)}
+.ts-chip.on i{background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8)}
+
+/* ---- the shelf ---- */
+.shelf{position:relative;--n:6;--gap:16px}
+.shelf .done-row{display:flex!important;gap:var(--gap);max-width:none!important;overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:14px 2px 30px;margin:-14px -2px 0;
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%);
+          mask:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%)}
+.shelf .done-row::-webkit-scrollbar{display:none}
+.shelf .done-item{flex:0 0 calc((100% - (var(--n) - 1) * var(--gap)) / var(--n));scroll-snap-align:start;min-width:0}
+.shelf .done-item.ts-hide{display:none}
+.shelf.more-l{--fl:42px}.shelf.more-r{--fr:42px}
+/* glass ledge the trophies stand on */
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:14px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(60% 100% at 50% 0,rgba(196,181,253,.22),transparent 70%);filter:blur(2px)}
+.shelf::before{content:"";position:absolute;left:4%;right:4%;bottom:12px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(196,181,253,.45),transparent)}
+/* arrows */
+.ts-arr{position:absolute;top:calc(50% - 30px);z-index:3;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  color:#fff;background:rgba(20,12,36,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(196,181,253,.28);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);
+  transition:opacity .3s,transform .3s cubic-bezier(.22,1,.36,1),border-color .3s}
+.ts-arr:hover{transform:scale(1.08);border-color:rgba(196,181,253,.6)}
+.ts-arr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ts-prev{left:-21px}.ts-next{right:-21px}
+.ts-arr[disabled]{opacity:0;pointer-events:none;transform:scale(.8)}
+/* position bar */
+.ts-bar{position:relative;height:3px;max-width:180px;margin:6px auto 0;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.ts-bar i{position:absolute;top:0;bottom:0;left:0;border-radius:3px;background:linear-gradient(90deg,#7C3AED,#C4B5FD);box-shadow:0 0 10px rgba(139,92,246,.6);
+  transition:left .2s,width .2s}
+.shelf.fits .ts-bar,.shelf.fits .ts-arr{display:none}
+.ts-empty{display:none;padding:40px 0;text-align:center;color:var(--muted);font:500 14px var(--en)}
+
+/* sizes: desktop 6, small laptop 5, tablet 4.4, phone 2.4 (a part of the next card shows there is more) */
+@media (max-width:1100px){.shelf{--n:5}}
+@media (max-width:900px){.shelf{--n:4.4;--gap:14px}.ts-arr{display:none}}
+@media (max-width:560px){.shelf{--n:2.35;--gap:12px}.ts-strip{margin-bottom:16px}
+  .ts-chip{padding:6px 9px;font-size:11.5px;gap:5px}.ts-chip b{font-size:11px}}
