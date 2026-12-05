@@ -21,7 +21,7 @@ for _p in REG:   # start date reached: the project is running (the 3-hourly buil
     if _p['stage'] == 'upcoming' and _p.get('start') and _dt.fromisoformat(_p['start']) <= _dt.now(_tz.utc):
         _p['stage'] = 'running'
 TPL = open(os.path.join(HERE, 'templates', 'project.html'), encoding='utf-8').read()
-V = dict(V_STYLE=45, V_HERO=59, V_TIERHERO=47, V_THEMES=2, V_MAIN=46, V_PROJECT=9, V_PAGE=17, V_ABOUT=9)
+V = dict(V_STYLE=45, V_HERO=61, V_TIERHERO=47, V_THEMES=2, V_MAIN=46, V_PROJECT=10, V_PAGE=17, V_ABOUT=9)
 
 TIERS = {  # name: (number, card class, theme colour)
     'silver': (1, 'xc-silver', '#0A0C10'), 'gold': (2, 'xc-gold', '#0A0804'), 'emerald': (3, '', '#050B08'),

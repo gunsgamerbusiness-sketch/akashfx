@@ -434,3 +434,7 @@ body.xm-on .xh-stage{opacity:0}
 /* audit 2026-12-05, phones: outcome pill on one line; less empty space between the hero card and Projects */
 @media (max-width:560px){.done-out{white-space:nowrap;font-size:10px;padding:4px 9px;gap:6px;letter-spacing:.1px}.done-out i{width:6px;height:6px}}
 @media (max-width:900px){.xh{padding-bottom:16px}.xh+.section{padding-top:44px}}
+
+/* final audit 2026-12-05: tablet sections line up with the header logo; the big top card shows it is clickable */
+@media (min-width:641px) and (max-width:1180px){#seasons,#completed,.footer{padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}}
+.xh .xc[role="button"]{cursor:pointer}

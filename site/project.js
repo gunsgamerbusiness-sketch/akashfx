@@ -109,7 +109,7 @@
   }
 
   // ---------- gain bars (shared gainbars.js; compounded like the broker) ----------
-  window.GainBars && GainBars({ days: days.map(d => ({ date: d.date, pct: d.pct, usd: d.profit })), compound: true });
+  window.GainBars && GainBars({ days: days.map(d => ({ date: d.date, pct: d.pct, usd: d.profit })), compound: true, ended: !!(window.PROJECT && window.PROJECT.stage === 'ended') });
 
   // ---------- history: one row per day, arrow opens that day's trades ----------
   const list = $('[data-hist]'); const PAGE = 10; let shown = PAGE;

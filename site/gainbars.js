@@ -5,7 +5,8 @@
      Month = Jan–Dec of one year, ‹ › moves year by year
      Year  = 10 years from the first year
    Days without trading (weekends, future days) stay as empty slots.
-   Use: GainBars({ days:[{date, pct, usd}], compound:true|false })
+   Day view skips the days before the record starts and, on an ended project (ended:true), the days after it ends.
+   Use: GainBars({ days:[{date, pct, usd}], compound:true|false, ended:true|false })
    compound: true  = period % is chained (balance grows with profit, Crown)
              false = period % is summed (fixed base, profit withdrawn, 5K) */
 window.GainBars = function (opt) {
@@ -42,9 +43,11 @@ window.GainBars = function (opt) {
   function slots() {
     if (mode === 'day') {
       const { y, m } = st.day, n = new Date(y, m + 1, 0).getDate();
-      return { title: `${MON[m]} ${y}`, list: Array.from({ length: n }, (_, i) => {
-        const d = new Date(y, m, i + 1), r = byKey[k10(d)];
-        return { label: String(i + 1), tip: d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }), v: r ? join([r]) : null };
+      const same = d => d.getFullYear() === y && d.getMonth() === m;
+      const d0 = same(first) ? first.getDate() : 1, d1 = opt.ended && same(lastD) ? lastD.getDate() : n;
+      return { title: `${MON[m]} ${y}`, list: Array.from({ length: d1 - d0 + 1 }, (_, i) => {
+        const d = new Date(y, m, d0 + i), r = byKey[k10(d)];
+        return { label: String(d0 + i), tip: d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }), v: r ? join([r]) : null };
       }), canPrev: new Date(y, m, 1) > first, canNext: new Date(y, m + 1, 1) <= lastD };
     }
     if (mode === 'week') {
@@ -96,7 +99,8 @@ window.GainBars = function (opt) {
     });
     // x labels: every slot when they fit, otherwise evenly spaced (day view: 1, 5, 10 … last)
     let idx;
-    if (mode === 'day') idx = (small ? [1, 10, 20] : [1, 5, 10, 15, 20, 25]).map(n => n - 1).concat(G.length - 1);
+    if (mode === 'day') { const want = small ? [1, 10, 20] : [1, 5, 10, 15, 20, 25];
+      idx = G.map((g, i) => i).filter(i => i === 0 || i === G.length - 1 || (want.includes(+G[i].label) && +G[i].label - +G[0].label >= 3 && +G[G.length - 1].label - +G[i].label >= 3)); }
     else { const every = Math.ceil(G.length / Math.max(1, Math.floor((W - L - R) / (small ? 46 : 58)))); idx = G.map((_, i) => i).filter(i => i % every === 0); }
     idx.forEach(i => el('text', { x: L + step * (i + .5), y: H - 8, class: 'axis', 'text-anchor': 'middle' }, svg).textContent = G[i].label);
     const tip = document.createElement('div'); tip.className = 'bar-tip'; box.appendChild(tip); let cur = -1;
