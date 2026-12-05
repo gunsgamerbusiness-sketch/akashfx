@@ -190,7 +190,7 @@ for p in REG:
             'ended': 'Ended copy trading project: the full record.'}[p['stage']]
     desc = html.escape(f"Project {p['name']} by Akash FX. {desc} Goal {p['goalPct']}%, {p['dailyRisk']}% daily max risk, {stop}. A goal, not a guarantee.", quote=True)
     t = TPL
-    rep = dict(NAME=html.escape(p['name']), TIER=p['tier'], XC=TIERS[p['tier']][1], THEME=TIERS[p['tier']][2], IMAGE=p['image'],
+    rep = dict(NAME=html.escape(p['name']), TIER=p['tier'], XC=TIERS[p['tier']][1], THEME=TIERS[p['tier']][2], IMAGE=p['image'], OG=f"og-{p['key']}.jpg" if os.path.isfile(os.path.join(SITE, 'assets', 'og', f"og-{p['key']}.jpg")) else 'og-home.jpg',
                GOAL=str(p['goalPct']), CARD_BODY=body(p, cd=False), DESC=desc, CONFIG=json.dumps(cfg, ensure_ascii=False), DATA_SCRIPTS=data,
                PAGE=page_of(p), ROBOTS='<meta name="robots" content="noindex">\n' if cfg['demo'] else f'<link rel="canonical" href="https://akashfx.com/{page_of(p)}">\n', **{k: str(v) for k, v in V.items()})
     for k, v in rep.items():

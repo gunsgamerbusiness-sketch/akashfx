@@ -21,7 +21,7 @@ def read(p):
 # 1. pages and every css/js they load
 files = set(PAGES) | {'404.html'}   # GitHub Pages shows 404.html for any missing address
 for p in PAGES:
-    files.update(re.findall(r'(?:href|src)="([\w./-]+\.(?:css|js))(?:\?[^"]*)?"', read(p)))
+    files.update(re.findall(r'(?:href|src)="([\w./-]+\.(?:css|js|webmanifest))(?:\?[^"]*)?"', read(p)))
 code = {f: read(f) for f in files}
 
 # 2. pictures named anywhere in that code; gem folders are loaded by name pattern, so copy them whole
@@ -36,9 +36,10 @@ for p in PAGES + ['404.html']:
         if link not in PAGES:
             sys.exit(f'{p} links to {link}, which is not in PAGES. Fix the link or add the page.')
 
-if os.path.isdir(OUT):
-    shutil.rmtree(OUT)
-os.makedirs(OUT)
+if os.path.isdir(OUT):   # empty it but keep the folder itself (a shell or server sitting in it locks the folder on Windows)
+    for e in os.scandir(OUT):
+        shutil.rmtree(e.path) if e.is_dir() and not e.is_symlink() else os.remove(e.path)
+os.makedirs(OUT, exist_ok=True)
 # Clean addresses on the live site (user, 2026-12-05): akashfx.com/gold, not /gold.html. GitHub Pages serves gold.html
 # for /gold, so only the links change. site/ keeps .html links for the local preview server; the rewrite happens here.
 NAMES = sorted({p[:-5] for p in PAGES} | {'404'}, key=len, reverse=True)
