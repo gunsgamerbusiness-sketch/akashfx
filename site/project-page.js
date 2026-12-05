@@ -55,7 +55,7 @@
   const tgt = `${P.goalPct}% আমাদের Target, কোনো Guaranteed Return নয়।<br>`;
   const lead = P.lead || { upcoming: tgt + 'Project শুরু হলে সকল details ও updates এখানে দেখতে পারবেন।',
                            running: tgt + 'Project-এর সকল details ও updates নিচে দেওয়া আছে।',
-                           ended: { success: 'Project শেষ। Goal পূরণ হয়েছে, পুরো record নিচে।', partial: 'Project শেষ। Goal পূরণ হয়নি, তবে project বন্ধ হয়েছে profit-এ।',
+                           ended: { success: 'Project শেষ। Goal পূরণ হয়েছে, পুরো record নিচে।', partial: 'Project শেষ। Goal পূরণ হয়নি, তবে শেষ হয়েছে Profit-এ।',
                                     failed: 'Project শেষ। Project বন্ধ হয়েছে loss-এ; পুরো record আর কারণ নিচে।' }[outcome] }[stage];
   const GRID = `<dl class="sum-grid"><div><dt>Minimum join</dt><dd>${P.minInvest ? '$' + P.minInvest : '—'}</dd></div>
         <div><dt>Daily max risk</dt><dd><em class="lr">${P.dailyRisk}%</em></dd></div>${ddCell}</dl>`;
@@ -149,7 +149,7 @@
   const disc = $('[data-disclaimer]');
   if (disc && stage !== 'upcoming') {
     disc.textContent = (P.demo ? 'Demo page: all figures are randomly generated placeholders. ' : '') +
-      'Gain is shown compounded (time-weighted), the way the broker and Myfxbook report it, so profit withdrawals do not change the %. Every result on this site is shown in %.';
+      'সব Result % হিসেবে দেখানো, Broker ও Myfxbook-এর মতো Compounded (time-weighted)। তাই Profit Withdraw করলে % বদলায় না।';
     disc.hidden = false;
   }
 })();
