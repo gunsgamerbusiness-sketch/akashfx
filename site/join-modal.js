@@ -10,6 +10,10 @@
     gold: {
       ib:   'https://vantageapp.onelink.me/tag0?af_dp=com.vttech.VantageFX%3A%2F%2F&af_force_deeplink=true&af_xp=custom&pid=CopyTrading_Offer&deep_link_value=DWEWC3DAJYIAA===',
       noib: 'https://vantageapp.onelink.me/tag0?af_dp=com.vttech.VantageFX%3A%2F%2F&af_force_deeplink=true&af_xp=custom&pid=CopyTrading_Offer&deep_link_value=DVVTFFYFBAIAA==='
+    },
+    amethyst: {
+      ib:   'https://vantageapp.onelink.me/tag0?af_dp=com.vttech.VantageFX%3A%2F%2F&af_force_deeplink=true&af_xp=custom&pid=CopyTrading_Offer&deep_link_value=DWFWRZLWUAIAA===',
+      noib: 'https://vantageapp.onelink.me/tag0?af_dp=com.vttech.VantageFX%3A%2F%2F&af_force_deeplink=true&af_xp=custom&pid=CopyTrading_Offer&deep_link_value=DWFWRZLY4AIAA==='
     }
   };
   window.AFX_JOIN = { hasLinks: key => !!(LINKS[key] && LINKS[key].ib && LINKS[key].noib) };   // used by project-about.js (How to Join)
