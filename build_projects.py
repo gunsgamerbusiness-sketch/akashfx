@@ -241,6 +241,15 @@ for old, new in REDIRECTS.items():
         f'<link rel="canonical" href="https://akashfx.com/{new}"><meta name="robots" content="noindex">'
         f'<meta http-equiv="refresh" content="0; url={new}"></head><body><a href="{new}">Continue</a></body></html>\n')
 pages += list(REDIRECTS)
+# a coming-soon project has no page; its address (e.g. a Ruby link shared while it was upcoming) goes to the home
+# Projects section instead of a 404. When the project goes upcoming again, its real page replaces this stub.
+for p in REG:
+    if p['stage'] == 'soon' and not p.get('page') and page_of(p) not in pages:
+        open(os.path.join(SITE, page_of(p)), 'w', encoding='utf-8').write(
+            '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Akash FX</title>'
+            '<link rel="canonical" href="https://akashfx.com/"><meta name="robots" content="noindex">'
+            '<meta http-equiv="refresh" content="0; url=index.html#seasons"></head><body><a href="index.html#seasons">Continue</a></body></html>\n')
+        pages.append(page_of(p))
 json.dump(pages, open(os.path.join(HERE, 'pages.json'), 'w'), indent=1)
 print('tiers:', ', '.join(f"{p['name']}={p['tier']}" for p in REG))
 print('pages written:', ', '.join(written) or '-')
