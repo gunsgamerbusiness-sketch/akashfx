@@ -1,6 +1,7 @@
 /* ===== About section: one template at the bottom of every UPCOMING and RUNNING project page =====
    Reads window.PROJECT (generated from projects.json); every number comes from that project's own data.
-   Sections (user's wording, 2026-12-04): Goal & Target + Rules & Risk Management (side by side) → Risk Disclaimer → How to Join.
+   Sections (user's wording, 2026-12-04): Goal & Target + Rules & Risk Management (side by side) → Risk Disclaimer.
+   How to Join was removed for good on 2026-12-06 (user): the Join popup (join-modal.js) now explains joining itself.
    ENDED projects get no About at all: the user's closing statement is the last thing on the page.
    The banner's bottom cue becomes "Full record ↓ · About ↓" (upcoming: "About ↓" only), so there is no extra button. */
 (function () {
@@ -32,17 +33,6 @@
   const risk = `<p>${goal}% Return কোনো guaranteed outcome নয়, এটি আমাদের target মাত্র।</p>
     <p>Forex trading-এ substantial risk রয়েছে। ${lossLine} তাই শুধুমাত্র সেই পরিমাণ অর্থ দিয়েই join করুন, যতটুকু হারালে আপনার financial situation ক্ষতিগ্রস্ত হবে না।</p>`;
 
-  // How to Join: three steps joined by glowing "current" cables (CSS .up-flow li::after)
-  const how = `
-    <section class="glass up-c up-wide up-how"><h3>How to Join</h3>
-      <ol class="up-flow">
-        <li><b>01</b><strong>Choose Your Plan</strong><span>Join চাপুন, তারপর plan বেছে নিন: আমার IB partner হলে 20% profit share, অন্যদের জন্য 30%।</span></li>
-        ${window.AFX_JOIN && AFX_JOIN.hasLinks(P.key)
-          ? `<li><b>02</b><strong>Copy on Vantage</strong><span>Risk note পড়ে টিক দিন, Continue চাপুন। Vantage-এ এই project-এর portfolio খুলবে। Copy করার সময় Stop Loss ${P.maxDD}% দিন।</span></li>`
-          : `<li><b>02</b><strong>Get Support</strong><span>Continue চাপলে Support Chat খুলবে, আপনার plan লেখা থাকবে। আমাদের Support Representative join link দিয়ে step by step guide করবেন।</span></li>`}
-        <li><b>03</b><strong>Track Your Progress</strong><span>Website-এ সম্পূর্ণ portfolio ও performance history দেখুন। AFX Circle-এ পাবেন regular updates ও important announcements।</span></li>
-      </ol></section>`;
-
   const ab = document.createElement('section');
   ab.className = 'up-details about'; ab.id = 'about';
   ab.innerHTML = `
@@ -53,7 +43,7 @@
         <ul class="up-list">${rules}</ul>
         <p class="up-aim">Our goal is to achieve the target while staying within the predefined risk limits.</p></section>
     </div>
-    <section class="glass up-c up-wide up-risk"><h3>Risk Disclaimer</h3>${risk}</section>${how}`;
+    <section class="glass up-c up-wide up-risk"><h3>Risk Disclaimer</h3>${risk}</section>`;
 
   // place it: upcoming → it is the page body (record is hidden); running → the last block of the page
   const rec = $('#record');
