@@ -10,7 +10,7 @@ window.AFX_DATA = {
     name: "Project Gold",
     start: "2026-12-07",
     goalPct: 1000,
-    nowPct: 0,             // ⚠️ real current return in % (e.g. 12.5); 0 until you send it
+    nowPct: 0.51,             // ⚠️ real current return in % (e.g. 12.5); 0 until you send it
   },
   season1: {
     start: "2026-01-23",      // real Day 1 (Fri), verified against the Exness summary: Jan 23 – Feb 12 bars = days 1–15, net $566.94

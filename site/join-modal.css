@@ -1,0 +1,70 @@
+/* Join popup in the project's tier colours (set by join-modal.js as --rgb / --al / --ap / --g / --b1 / --b2 / --bt).
+   Same premium glass as the site's summary cards: gradient border, one light travelling the edge, top sheen. */
+@property --jang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.jm-ov{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:rgba(4,3,6,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .3s ease}
+.jm-ov.on{opacity:1}
+.jm{position:relative;isolation:isolate;width:min(400px,100%);border-radius:20px;padding:26px 24px 22px;color:#fff;font-family:var(--en,Inter,system-ui,sans-serif);
+  background:linear-gradient(160deg,rgba(var(--g),.92) 0%,rgba(var(--g),.86) 45%,rgba(6,5,8,.95) 100%);border:1px solid rgba(var(--rgb),.14);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.9),0 0 60px -18px rgba(var(--rgb),.45),inset 0 1px 0 rgba(255,255,255,.1);
+  transform:scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.jm::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.2px;pointer-events:none;z-index:3;   /* travelling edge light */
+  background:conic-gradient(from var(--jang),transparent 0deg,transparent 40deg,var(--b2) 75deg,#fff 90deg,var(--b1) 105deg,transparent 150deg,transparent 360deg),
+    linear-gradient(140deg,rgba(var(--rgb),.55),rgba(var(--rgb),.12) 35%,rgba(255,255,255,.04) 60%,rgba(var(--rgb),.35));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:jmspin 7s linear infinite}
+.jm::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;   /* light from the top-left + sheen */
+  background:radial-gradient(120% 55% at 12% 0%,rgba(var(--rgb),.16),transparent 55%),linear-gradient(115deg,rgba(255,255,255,.07),transparent 38%)}
+@keyframes jmspin{to{--jang:360deg}}
+.jm-ov.on .jm{transform:none}
+.jm-agr b{color:rgba(255,255,255,.82);font-weight:600}
+.jm-v{transition:opacity .18s ease,transform .18s ease}
+.jm-v.out{opacity:0;transform:translateX(-8px)}
+.jm-v.in{opacity:0;transform:translateX(8px)}
+.jm-x{position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;border:0;background:none;color:rgba(255,255,255,.45);font-size:20px;line-height:1;cursor:pointer}
+.jm-x:hover{color:#fff}
+.jm h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.3px}
+.jm-sub{margin:4px 0 18px;font-size:13px;color:rgba(255,255,255,.5)}
+.jm-opts{display:grid;gap:8px}
+.jm-opt{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-radius:12px;cursor:pointer;font:inherit;color:#fff;text-align:left;
+  background:rgba(255,255,255,.03);border:1px solid rgba(var(--rgb),.16);transition:border-color .2s,background .2s}
+.jm-opt:hover{border-color:rgba(var(--rgb),.4)}
+.jm-opt.sel{border-color:var(--al);background:rgba(var(--rgb),.13)}
+.jm-opt .r{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid rgba(var(--rgb),.45)}
+.jm-opt.sel .r{border-color:var(--ap);background:radial-gradient(circle,var(--ap) 0 3px,transparent 4px)}
+.jm-opt .t{font-size:14.5px;font-weight:700;line-height:1.25}
+.jm-opt .t small{display:block;font-size:11.5px;font-weight:500;color:rgba(255,255,255,.45);margin-top:2px}
+.jm-ib .t small{color:var(--al)}
+.jm-opt .pct{margin-left:auto;text-align:right;line-height:1}
+.jm-opt .pct b{display:block;font-size:22px;font-weight:800;letter-spacing:-.5px}
+.jm-opt .pct small{display:block;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.45);margin-top:3px;letter-spacing:.2px}
+.jm-opt.sel .pct b{color:var(--ap)}
+/* IB plan (bottom row): a red discount tag pinned to its bottom border under "20% profit share", swaying (join-modal.js swing()) */
+.jm-ib{position:relative;z-index:2;overflow:visible}
+
+/* drawn once as its own layer, then only rotated: the text no longer re-renders (and shimmers) on every frame of the swing */
+.jm-tag{position:absolute;left:0;top:0;width:40px;height:66px;margin:-4px 0 0 -20px;transform-origin:20px 4px;pointer-events:none;z-index:1;
+  will-change:transform;backface-visibility:hidden}
+.jm-tag svg{display:block;filter:drop-shadow(0 4px 5px rgba(0,0,0,.4))}
+.jm-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:10px;min-height:52px}
+.jm-link{display:inline-flex;align-items:center;gap:6px;padding:4px 0;border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;color:var(--al);cursor:pointer}
+.jm-link svg{width:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.jm-link:hover svg{transform:translateX(3px)}
+.jm-cap{font-size:12px;color:rgba(255,255,255,.42)}
+.jm-agr{margin:16px 0 0;font-size:12px;line-height:1.6;color:rgba(255,255,255,.45)}
+.jm-chk{display:flex;align-items:center;gap:9px;margin-top:12px;cursor:pointer;font-size:13.5px;font-weight:600;user-select:none}
+.jm-chk input{position:absolute;opacity:0}
+.jm-chk .bx{flex:none;width:18px;height:18px;border-radius:5px;border:2px solid rgba(var(--rgb),.45);transition:.2s}
+.jm-chk input:checked+.bx{background:var(--b2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--b2)}
+.jm-chk input:focus-visible+.bx{outline:2px solid var(--ap);outline-offset:2px}
+.jm-go{display:block;margin-top:18px;padding:13px;border-radius:12px;text-align:center;text-decoration:none;font-weight:700;font-size:15px;color:var(--bt);
+  background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 8px 24px rgba(var(--rgb),.28),inset 0 1px 0 rgba(255,255,255,.35);transition:opacity .2s,filter .2s}
+.jm-go:hover{filter:brightness(1.08)}
+.jm-go.dis{opacity:.3;pointer-events:none;box-shadow:none}
+.jm-back{display:grid;place-items:center;width:30px;height:30px;margin:-6px 0 12px -6px;border-radius:50%;border:0;background:none;color:rgba(255,255,255,.55);cursor:pointer}
+.jm-back:hover{color:#fff;background:rgba(255,255,255,.06)}
+.jm-back svg{width:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.jm-lead{margin-bottom:4px;font-size:14px;line-height:1.55}
+.jm-c{display:block;text-align:center;margin-top:10px}
+body.jm-lock{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.jm,.jm-ov,.jm-v{transition:none!important}.jm::before{animation:none}}
