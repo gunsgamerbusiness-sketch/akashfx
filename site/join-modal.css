@@ -68,3 +68,55 @@
 .jm-c{display:block;text-align:center;margin-top:10px}
 body.jm-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.jm,.jm-ov,.jm-v{transition:none!important}.jm::before{animation:none}}
+
+/* ---- IB partner guide (DEMO) ---- */
+.jm-lead b{color:var(--ap)}
+.jm-seg{display:flex;gap:2px;margin:14px 0 14px;padding:4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(var(--rgb),.16)}
+.jm-seg button{flex:1;padding:8px 10px;border:0;border-radius:9px;background:none;cursor:pointer;font:600 13px var(--bn,'Hind Siliguri'),var(--en,Inter),sans-serif;color:rgba(255,255,255,.5);transition:background .2s,color .2s,box-shadow .2s}
+.jm-seg button:hover{color:#fff}
+.jm-seg button.on{color:var(--bt);background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 4px 14px rgba(var(--rgb),.35)}
+.jm-steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.jm-steps[start="3"]{counter-reset:s 2}
+.jm-steps li{position:relative;padding:0 0 10px 32px;font:500 13.5px/1.55 var(--bn,'Hind Siliguri'),var(--en,Inter),sans-serif;color:rgba(255,255,255,.72)}
+.jm-steps li b{color:#fff;font-weight:700}
+.jm-steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  font:700 11.5px var(--en,Inter),sans-serif;color:var(--ap);background:rgba(var(--rgb),.14);border:1px solid rgba(var(--rgb),.38)}
+.jm-ibp .jm-go{margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px}
+.jm-ibp .jm-go svg{width:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.jm-ibp .jm-cap{font-family:var(--bn,'Hind Siliguri'),var(--en,Inter),sans-serif;line-height:1.5}
+.jm-fields{display:grid;gap:6px;margin:2px 0 12px 32px}
+.jm-f{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px;padding:9px 10px 9px 12px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid rgba(var(--rgb),.16)}
+.jm-f .l{grid-column:1;font:600 10.5px var(--en,Inter),sans-serif;letter-spacing:.3px;color:rgba(255,255,255,.42);text-transform:uppercase}
+.jm-f .v{grid-column:1;font:700 14px var(--en,Inter),sans-serif;color:#fff;margin-top:2px;user-select:all}
+.jm-f .v.mute{font:500 13px var(--bn,'Hind Siliguri'),sans-serif;color:rgba(255,255,255,.5);user-select:text}
+.jm-cp{grid-column:2;grid-row:1/3;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;cursor:pointer;color:var(--al);
+  background:rgba(var(--rgb),.1);border:1px solid rgba(var(--rgb),.28);transition:background .2s,color .2s}
+.jm-cp:hover{background:rgba(var(--rgb),.2)}
+.jm-cp svg{width:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jm-cp.ok{color:#4ADE80;border-color:rgba(74,222,128,.5)}
+.jm-cp.ok svg{display:none}.jm-cp.ok::after{content:"✓";font:700 15px var(--en,Inter)}
+.jm-help{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);
+  font:600 12.5px var(--bn,'Hind Siliguri'),var(--en,Inter),sans-serif;color:var(--al);text-decoration:none}
+.jm-help svg{width:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.jm-help:hover svg{transform:translateX(3px)}
+.jm-f .v em{font:500 11.5px var(--bn,'Hind Siliguri'),sans-serif;font-style:normal;color:rgba(255,255,255,.42);margin-left:4px}
+.jm-code{margin-top:10px}
+.jm{max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.jm::-webkit-scrollbar{display:none}
+/* copy v2: each step = bold English title + Bangla-English line */
+.jm-ibp>.jm-lead{margin:0 0 14px}
+.jm-steps li b{display:block;font:700 13.5px/1.35 var(--en,Inter),sans-serif;color:#fff}
+.jm-steps li span{display:block;margin-top:2px;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.6)}
+.jm-steps li i{font-style:normal;font-weight:700;color:var(--ap)}
+.jm-steps li code{display:inline-block;margin-top:6px;padding:5px 9px;border-radius:7px;font:600 12px var(--en,Inter),sans-serif;color:var(--ap);
+  background:rgba(var(--rgb),.12);border:1px solid rgba(var(--rgb),.3)}
+.jm-ibp .jm-help{text-align:center;line-height:1.45}
+.jm-ibp .jm-help{display:block;font-size:12px}.jm-ibp .jm-help svg{display:inline-block;vertical-align:-2px;margin-left:4px}
+.jm-steps li code{display:table;margin-top:5px}
+.jm-seg{margin-top:0}
+.jm-url{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ap)!important;text-decoration:underline;text-decoration-color:rgba(var(--rgb),.45);text-underline-offset:3px;user-select:text}
+.jm-url:hover{text-decoration-color:var(--ap)}
+.jm-code2{margin-top:6px}
+.jm-url{color:var(--al)!important;text-decoration-color:var(--al);text-decoration-thickness:1.5px}
+.jm-url:hover{color:var(--ap)!important}
+.jm-ibp>.jm-steps+.jm-code{margin-top:4px}
+.jm-url{white-space:normal;word-break:break-all}

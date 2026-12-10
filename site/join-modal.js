@@ -16,6 +16,17 @@
       noib: 'https://vantageapp.onelink.me/tag0?af_dp=com.vttech.VantageFX%3A%2F%2F&af_force_deeplink=true&af_xp=custom&pid=CopyTrading_Offer&deep_link_value=DWFWRZLWUAIAA==='
     }
   };
+  // IB partner guide: Akash's Vantage referral (given 2026-12-08). Same for every project.
+  // Existing clients: My Profile → Transfer IB/CPA/Sales → these 3 fields (names as in the Vantage portal) → 2 ticks → Submit
+  const IB = {
+    link: 'https://vigco.co/la-com-inv/EfESd2r3',
+    code: 'EfESd2r3',
+    fields: [
+      { label: 'Partnership Type', value: 'IB', note: 'list থেকে select করুন' },
+      { label: 'Affiliate Code', value: 'EfESd2r3', copy: true },
+      { label: 'Reason for Transfer', value: 'Signal and Support', copy: true }
+    ]
+  };
   window.AFX_JOIN = { hasLinks: key => !!(LINKS[key] && LINKS[key].ib && LINKS[key].noib) };   // used by project-about.js (How to Join)
   // same colours as tier-themes.css / tier-hero.css: accent, light, pale, glass ground, button gradient + text
   const THEME = {
@@ -48,7 +59,7 @@
     const C = typeof CONFIG !== 'undefined' ? CONFIG : {}, sup = (C.links && C.links.support) || 'AkashFX_SP';
     return `https://t.me/${sup}?text=${encodeURIComponent(msg)}`;
   };
-  const supportUrl = name => tg(`Hi 👋\nআমি ${name}-এ join করতে চাই 🚀\nআমি আপনার IB-এর under-এ আসতে চাই। কিভাবে আসবো, step by step একটু help করবেন please? 🙏\nThank you! 😊`);
+  const supportUrl = () => tg(`Hi 👋\nআমি আপনার IB-এর under-এ আসতে চাই 🤝\nএকটু help করবেন please? 🙏`);
   const planUrl = (btn, name, plan) => {
     const key = (P && P.key) || (btn && btn.dataset.join), own = LINKS[key];
     if (own && own[plan]) return own[plan];
@@ -119,10 +130,39 @@
   </div>
   <div class="jm-v" data-view="ib" hidden>
     <button class="jm-back" data-to="plan" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-    <h2>Message our support</h2>
-    <p class="jm-sub jm-lead">Our support team will guide you step by step to become my IB partner.</p>
-    <a class="jm-go" href="${supportUrl(name)}" target="_blank" rel="noopener">Ask Support</a>
-    <p class="jm-cap jm-c">Your message is ready. Just tap Send.</p>
+    <h2>Become My IB Partner</h2>
+    <p class="jm-sub">IB Partner হলে Profit Share মাত্র <b>20%</b>। আপনার account অনুযায়ী বেছে নিন।</p>
+    <div class="jm-seg" role="tablist">
+      <button class="on" data-ib="new" role="tab" aria-selected="true">নতুন Account</button>
+      <button data-ib="have" role="tab" aria-selected="false">Existing Account</button>
+    </div>
+    <div class="jm-ibp" data-ibp="new">
+      <ol class="jm-steps">
+        <li><b>Open an Account</b><span>নিচের link দিয়ে Vantage account খুলুন।</span></li>
+        <li><b>Verify</b><span>Verification শেষে আপনি আমার IB-তে যুক্ত হবেন।</span></li>
+      </ol>
+      <div class="jm-f jm-code"><span class="l">Registration Link</span><a class="v jm-url" href="${IB.link}" target="_blank" rel="noopener">${IB.link}</a>
+        <button class="jm-cp" data-cp="${IB.link}" aria-label="Copy registration link"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div>
+      <div class="jm-f jm-code jm-code2"><span class="l">Referral Code</span><span class="v">${IB.code}</span>
+        <button class="jm-cp" data-cp="${IB.code}" aria-label="Copy referral code"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div>
+      <p class="jm-cap jm-c">Manual registration-এ এই code দিন।</p>
+      <a class="jm-help" href="${supportUrl(name)}" target="_blank" rel="noopener">সমস্যা হলে Support ${arrow}</a>
+    </div>
+    <div class="jm-ibp" data-ibp="have" hidden>
+      <ol class="jm-steps">
+        <li><b>Open Transfer IB</b><span>Vantage-এ login করে উপরে ডানে আপনার account-এ click করুন, তারপর:</span><code>My Profile → Transfer IB/CPA/Sales</code></li>
+        <li><b>Fill in the details</b><span>Form-এর ৩টা ঘরে এগুলো দিন। Copy button চেপে paste করুন।</span></li>
+      </ol>
+      <div class="jm-fields">${IB.fields.map(f => `
+        <div class="jm-f"><span class="l">${f.label}</span><span class="v">${f.value}${f.note ? ` <em>${f.note}</em>` : ''}</span>${f.copy
+          ? `<button class="jm-cp" data-cp="${f.value}" aria-label="Copy ${f.label}"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>` : ''}</div>`).join('')}
+      </div>
+      <ol class="jm-steps" start="3">
+        <li><b>Submit</b><span>নিচের ২টা box-এ tick দিয়ে Submit চাপুন। তার আগে সব open trade close করে নিন।</span></li>
+        <li><b>Wait for Confirmation</b><span>Request প্রথমে <i>Pending</i> দেখাবে। <i>Confirmed</i> হলেই transfer সম্পন্ন।</span></li>
+      </ol>
+      <a class="jm-help" href="${supportUrl(name)}" target="_blank" rel="noopener">সমস্যা হলে Support ${arrow}</a>
+    </div>
   </div>
 </div>`;
     return ov;
@@ -151,6 +191,16 @@
       cur.classList.add('out');
       setTimeout(() => { cur.hidden = true; cur.classList.remove('out'); nxt.hidden = false; nxt.classList.add('in');
         requestAnimationFrame(() => requestAnimationFrame(() => nxt.classList.remove('in'))); }, 180);
+    }));
+    // IB guide: new account / already have one
+    ov.querySelectorAll('[data-ib]').forEach(b => b.addEventListener('click', () => {
+      ov.querySelectorAll('[data-ib]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+      ov.querySelectorAll('[data-ibp]').forEach(p => { p.hidden = p.dataset.ibp !== b.dataset.ib; });
+    }));
+    ov.querySelectorAll('[data-cp]').forEach(b => b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.cp); } catch (e) {
+        const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); getSelection().removeAllRanges(); }
+      b.classList.add('ok'); setTimeout(() => b.classList.remove('ok'), 1400);
     }));
     const stopSwing = swing($('.jm-ib'));
     const close = () => { stopSwing(); ov.classList.remove('on'); document.body.classList.remove('jm-lock'); removeEventListener('keydown', esc); setTimeout(() => ov.remove(), 300); open = null; };
