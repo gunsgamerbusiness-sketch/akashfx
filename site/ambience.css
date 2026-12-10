@@ -110,3 +110,9 @@ body.tier-amethyst .th h1{filter:drop-shadow(0 2px 18px rgba(7,4,13,.7))}
 /* silver pieces: cool white glow */
 .amb-silver .amb-crys{filter:drop-shadow(0 0 8px rgba(226,232,240,.35));animation-name:amb-crock,amb-sglow}
 @keyframes amb-sglow{0%{filter:drop-shadow(0 0 5px rgba(226,232,240,.2)) brightness(.95)}100%{filter:drop-shadow(0 0 14px rgba(241,245,249,.55)) brightness(1.1)}}
+
+/* BAKED sky (2026-12-10): one pre-rendered loop per tier replaces the generated stars/dust/glints/rays/embers/blobs (see ambience.js) */
+.amb-bg,.amb-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center;pointer-events:none}
+.amb-vid{opacity:0;transition:opacity .6s}
+.amb-vid.on{opacity:1}
+.amb-baked::after{display:none}   /* the vignette is already inside the baked picture */

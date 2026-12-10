@@ -71,6 +71,14 @@ for d in gem_dirs:
             os.makedirs(os.path.join(OUT, 'assets', d), exist_ok=True)
             shutil.copy2(os.path.join(s, f), os.path.join(OUT, 'assets', d, f))
 
+# baked tier backgrounds (ambience.js builds their names from the tier): copy webm/mp4/webp whole
+amb_dir = os.path.join(SRC, 'assets', 'ambience')
+if os.path.isdir(amb_dir):
+    os.makedirs(os.path.join(OUT, 'assets', 'ambience'), exist_ok=True)
+    for f in os.listdir(amb_dir):
+        if f.endswith(('.webm', '.mp4', '.webp')):
+            shutil.copy2(os.path.join(amb_dir, f), os.path.join(OUT, 'assets', 'ambience', f))
+
 # 4. search engines: robots.txt + sitemap.xml with every public page (redirect stubs and noindex pages left out)
 SITE_URL = 'https://akashfx.com/'
 listed = [p for p in PAGES if 'name="robots" content="noindex"' not in code[p]]
