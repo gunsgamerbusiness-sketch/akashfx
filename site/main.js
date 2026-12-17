@@ -13,7 +13,7 @@ const CONFIG = {
     amethyst: "Hi 👋\nআমি Project Amethyst-এ join করতে চাই, আমি অনেক interested 🚀\nকিভাবে join করবো, step by step একটু guide করবেন please? 🙏\nThank you! 😊",
   },
   season2: {
-    start: "2026-12-07", // Season 2 Day 1 (YYYY-MM-DD); the Day counter on the card updates itself
+    start: "2027-01-05", // Season 2 Day 1 (YYYY-MM-DD); the Day counter on the card updates itself
     page: "gold.html",  // Project Gold page; the Gold cards open it (empty = show the old popup instead)
   },
 };

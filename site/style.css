@@ -916,3 +916,9 @@ html,body{overflow-x:clip}   /* hero glow and hidden popup were wider than a pho
 @media (max-width:480px){.sum-main:has(.sum-side){flex-direction:column;align-items:stretch;gap:12px}
   .sum-main .sum-side{justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
   .sum-main .sum-side .sum-goal{text-align:left}.sum-main .sum-side .sum-goal+.sum-goal{text-align:right}}
+
+/* gold (upcoming): the Upcoming pill takes the gold colours (it fell back to the default rose) */
+.tier-gold .sum-out.soon{color:#FDE68A;background:rgba(245,196,81,.1);border:1px solid rgba(245,196,81,.38)}
+.tier-gold .sum .up-cd div{border-color:rgba(253,233,176,.16);background:rgba(255,255,255,.035)}
+.tier-gold .sum-soon .sum-bar .gt-bar.big em{box-shadow:0 0 0 3px rgba(255,255,255,.12),0 0 12px rgba(252,211,77,.95)}
+.tier-gold .th-pill.live i{box-shadow:0 0 8px #F5C451}.tier-ruby .th-pill.live i{box-shadow:0 0 8px #F43F5E}.tier-amethyst .th-pill.live i{box-shadow:0 0 8px #A78BFA}
