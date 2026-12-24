@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(HERE, 'site'), os.path.join(HERE, 'dist')
 import json
 PAGES = json.load(open(os.path.join(HERE, 'pages.json')))   # written by build_projects.py: home + upcoming/running/ended pages
+PAGES += [p for p in ['community.html'] if p not in PAGES]   # AFX Circle landing page (FB auto-DM + TikTok bio link)
 
 def read(p):
     with open(os.path.join(SRC, p), encoding='utf-8') as f:
