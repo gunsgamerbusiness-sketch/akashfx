@@ -26,7 +26,7 @@ main .xh-glow{z-index:-1}
 .ck{font:700 13px var(--en);letter-spacing:3px;color:var(--lav)}
 main h1{font:800 48px/1.05 var(--en);letter-spacing:-1px;margin-top:8px}
 main h1 span{color:var(--lav)}
-.cl{margin:14px auto 0;max-width:400px;color:#DDD6FE;font-size:18px;line-height:1.6}.cl b{color:#fff}
+.cl{margin:14px auto 0;max-width:400px;color:#DDD6FE;font-size:18px;line-height:1.6}.cl b{color:#fff}.cl{text-wrap:balance}
 .cj{position:relative;overflow:hidden;margin-top:26px;padding:18px 34px;font-size:18px;width:100%;max-width:380px}
 .cj svg{transition:transform .25s}.cj:hover svg{transform:translateX(4px)}
 .cj::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-90px;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);animation:cs 4.5s ease-in-out infinite}
@@ -52,7 +52,7 @@ main h1 span{color:var(--lav)}
 @keyframes mg{0%,45%{left:-140px}80%,100%{left:120%}}
 
 /* violet stage: --w picture width, --sx/--sy where the stone stage sits inside the picture, --st where it must sit in .cb-s */
-.cb-s{isolation:isolate;--w:1500px;--ar:.5652;--sx:.512;--sy:.757;--st:478px;--sw:430px}
+.cb-s{isolation:isolate;--w:1500px;--ar:.5652;--sx:.512;--sy:.757;--st:492px;--sw:430px}
 .cb-t{position:relative;z-index:1}
 .stg{position:absolute;z-index:-3;left:50%;top:calc(var(--st) - var(--w)*var(--ar)*var(--sy));width:var(--w);transform:translateX(calc(var(--sx)*-100%));pointer-events:none;animation:br 6s ease-in-out infinite}
 .stg img{width:100%;max-width:none;display:block;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 46%,rgba(0,0,0,.35) 66%,transparent 75%),linear-gradient(#000 72%,transparent 99%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14%,#000 46%,rgba(0,0,0,.35) 66%,transparent 75%),linear-gradient(#000 72%,transparent 99%);mask-composite:intersect}
@@ -67,19 +67,25 @@ main h1 span{color:var(--lav)}
 .rf b{display:block;padding-top:30px;font:800 40px/1.15 var(--en);letter-spacing:-.8px;transform:scaleY(-1) translateY(-30px);padding:0}
 .du{z-index:-1;top:-40px;width:560px;height:600px;margin-left:-280px}
 .cb-t h1,.cb-t .cl{text-shadow:0 2px 18px rgba(11,6,20,.9)}
+/* phones: the first screen is exactly one screen tall. --u is the picture unit: (screen height - text block) / 450,
+   so card, stage and gaps grow or shrink together; the risk text sits below the fold */
 @media (max-width:820px){
-  .cb-s{--w:610px;--ar:1.7692;--sx:.507;--sy:.668;--st:398px;--sw:305px}
-  .stg img{-webkit-mask:linear-gradient(#000 60%,rgba(0,0,0,.42) 74%,transparent 97%);mask:linear-gradient(#000 60%,rgba(0,0,0,.42) 74%,transparent 97%)}
-  .rf{top:calc(var(--st) + 26px);width:230px;margin-left:-115px;height:64px;opacity:.3}.rf b{display:none}.sd{width:210px;margin-left:-105px}.du{width:400px;margin-left:-200px;height:480px}
-  .cr{padding-top:20px}.cj{margin-top:20px}.cl{font-size:17px;margin-top:10px}
-  .cb{grid-template-columns:minmax(0,1fr);gap:0;padding:6px 16px 0;min-height:0}.cb-s{height:430px;zoom:.88}.mc{zoom:.86;margin-top:-50px}
-  .cb .xh-podium{width:380px;bottom:0;zoom:.8}.cb h1{font-size:38px}.cb-t{padding-top:16px}
+  .cb{--h:100vh;--u:clamp(.6px,calc((var(--h) - 312px)/450),1.25px);display:flex;flex-direction:column;justify-content:space-between;gap:0;min-height:var(--h);padding:0 16px 10px}
+  .cb-s{width:100%;height:calc(436*var(--u));flex:none;display:block;--w:max(calc(580*var(--u)),108vw);--ar:1.7692;--sx:.507;--sy:.668;--st:calc(388*var(--u));--sw:calc(var(--w)*.5)}
+  .stg img{-webkit-mask:linear-gradient(#000 62%,rgba(0,0,0,.42) 76%,transparent 97%);mask:linear-gradient(#000 62%,rgba(0,0,0,.42) 76%,transparent 97%)}
+  .mc{width:calc(209*var(--u));height:calc(290*var(--u));margin:0 auto;top:calc(48*var(--u));border-radius:calc(20*var(--u))}
+  .mc::before{border-radius:calc(21*var(--u))}.mc-in{border-radius:calc(20*var(--u))}
+  .mc-in img{width:calc(251*var(--u));top:calc(15*var(--u))}
+  .mc-top{left:calc(14*var(--u));right:calc(14*var(--u));top:calc(12*var(--u));font-size:max(10px,calc(10.5*var(--u)))}.mc-top .cp{font-size:inherit;gap:4px}.mc-top svg{width:12px;height:12px}
+  .mc-t{bottom:calc(20*var(--u))}.mc-t small{font-size:max(8px,calc(8.500*var(--u)));letter-spacing:3px}.mc-t b{font-size:calc(28*var(--u))}
+  .sd{top:calc(var(--st) - 8*var(--u));width:calc(180*var(--u));height:calc(20*var(--u));margin-left:calc(-90*var(--u))}
+  .rf{display:none}.du{top:0;width:100vw;margin-left:-50vw;height:calc(400*var(--u))}
+  .cb h1{font-size:36px}.cl{font-size:17px;margin-top:8px}.cj{margin-top:18px}.ch{margin-top:8px}.cr{padding-top:26px}
 }
+@supports (height:100svh){@media (max-width:820px){.cb{--h:100svh}}}
 /* tablets: the portrait picture is narrower than the screen, so its sides fade out */
-@media (min-width:500px) and (max-width:820px){.stg{-webkit-mask:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}}
+@media (min-width:640px) and (max-width:820px){.stg{-webkit-mask:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}}
 body{min-height:100vh}
-/* short phone screens and in-app browsers: smaller card, so the Join button is always in view */
-@media (max-width:820px) and (max-height:740px){.cb-s{zoom:.66}.cb-t{padding-top:10px}.cb h1{font-size:32px}.cl{font-size:16px;margin-top:8px}.cj{margin-top:14px;padding:16px 30px}.ch{margin-top:6px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
 </head>
@@ -92,7 +98,7 @@ body{min-height:100vh}
 <div class="mc-top"><span>AKASH FX</span><span class="cp"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2.200.8 3.500 2.800 3.500 5.500"/></svg>680+</span></div>
 <div class="mc-t"><small>COMMUNITY</small><b>AFX Circle</b></div><i class="mc-g"></i></div></div></div>
 <div class="cb-t"><p class="ck">AKASH FX COMMUNITY</p><h1>Welcome to<br>the <span>Circle</span></h1>
-<p class="cl">আমার trading journey, copy trading আর project-এর সব update এখানেই।</p><a class="btn cj" href="https://t.me/akashfxpro">Join the Community <svg viewBox="0 0 24 24" width="20" height="20" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ch" href="https://t.me/AkashFX_SP">প্রশ্ন আছে? <b>Ask Support</b></a></div>
+<p class="cl">আমার trading journey, copy trading আর <span style="white-space:nowrap">project-এর</span> সব update এখানেই।</p><a class="btn cj" href="https://t.me/akashfxpro">Join the Community <svg viewBox="0 0 24 24" width="20" height="20" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ch" href="https://t.me/AkashFX_SP">প্রশ্ন আছে? <b>Ask Support</b></a></div>
 </main><p class="cr">Trading and copy trading carry a high level of risk. You can lose some or all of your deposit. Past performance does not guarantee future results. Not financial advice.<br>© 2026 Akash FX</p>
 <script>
 /* dust drifting in the spotlight: 80 soft specks, about 30 fps, stops when the tab is hidden */
